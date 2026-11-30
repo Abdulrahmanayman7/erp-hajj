@@ -25,6 +25,8 @@ class PilgrimResource extends JsonResource
             'full_name' => $pilgrim->full_name,
             'gender' => $pilgrim->gender?->value,
             'nationality' => $pilgrim->nationality,
+            'city' => $pilgrim->city,
+            'date_of_birth' => $pilgrim->date_of_birth?->toDateString(),
             'phone' => $pilgrim->phone,
             'notes' => $pilgrim->notes,
             'created_at' => $pilgrim->created_at?->toIso8601String(),

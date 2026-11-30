@@ -154,5 +154,5 @@ Applied under F1–F35. Items marked *assumption* need business confirmation.
 - **Season deletion**: only Draft, never activated, without participations.
 - **External deletion references** (ADR-0018 T10): Season, Program, Pilgrim Group, and Family Group hard deletes also consult tagged `SeasonResourceDeletionChecker`s and fail with `SEASON_RESOURCE_REFERENCED` when another context holds history. Deactivation is never blocked.
 - **Pilgrim deletion** (approved in hardening pass): hard delete only with **zero** participations; no cascade (`PILGRIM_IN_USE`, DB `RESTRICT`).
-- **Identity document types**: `passport`, `national_id`, `residence_permit` are the currently supported values. No generic/speculative types. Date of birth and document expiry are out of scope.
+- **Identity document types**: `passport`, `national_id`, `residence_permit` are the currently supported values. No generic/speculative types. Document expiry remains out of scope. Date of birth and city are stored on `pilgrims` (Owner CR 2026-11-30 supervisor-sheet import).
 - **Closing readiness**: contributors return OK / WARNING / BLOCKING; BLOCKING prevents close. The foundation contributor only warns about open (registered/active) participations.

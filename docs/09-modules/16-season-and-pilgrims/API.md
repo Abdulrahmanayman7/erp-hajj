@@ -26,6 +26,8 @@ Season-scoped routes use the `season.context` middleware:
 | POST | `/seasons/{season}/activate` · `/close` · `/reopen` (reason) | `seasons.activate` / `seasons.close` / `seasons.reopen` |
 | GET | `/seasons/{season}/closing-readiness` | `seasons.view` |
 | GET/POST | `/pilgrims` (`?search=` name or exact normalized document number) | `pilgrims.view` / `pilgrims.create` |
+| GET | `/pilgrims/import/template.xlsx` | `pilgrims.import` (+ register/family/group manage per Policy) |
+| POST | `/pilgrims/import` (`season_id` + `.xlsx` file) | `pilgrims.import` (+ related Policy checks) |
 | GET/PATCH/DELETE | `/pilgrims/{pilgrim}` | `pilgrims.view` / `pilgrims.update` / `pilgrims.delete` |
 | POST | `/pilgrims/{pilgrim}/identity-documents` | `pilgrims.manage_identity_documents` |
 | PATCH/DELETE | `/pilgrim-identity-documents/{identity_document}` | `pilgrims.manage_identity_documents` |

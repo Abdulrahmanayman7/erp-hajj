@@ -4,14 +4,18 @@ namespace App\Modules\SeasonPilgrims\Controllers;
 
 use App\Core\Shared\ApiResponse;
 use App\Modules\SeasonPilgrims\Actions\Pilgrims\AddIdentityDocument;
+use App\Modules\SeasonPilgrims\Actions\Pilgrims\BuildSupervisorSheetTemplate;
 use App\Modules\SeasonPilgrims\Actions\Pilgrims\CreatePilgrim;
 use App\Modules\SeasonPilgrims\Actions\Pilgrims\DeleteIdentityDocument;
 use App\Modules\SeasonPilgrims\Actions\Pilgrims\DeletePilgrim;
+use App\Modules\SeasonPilgrims\Actions\Pilgrims\ImportPilgrimsFromSupervisorSheet;
 use App\Modules\SeasonPilgrims\Actions\Pilgrims\ListPilgrims;
 use App\Modules\SeasonPilgrims\Actions\Pilgrims\UpdateIdentityDocument;
 use App\Modules\SeasonPilgrims\Actions\Pilgrims\UpdatePilgrim;
 use App\Modules\SeasonPilgrims\Models\Pilgrim;
 use App\Modules\SeasonPilgrims\Models\PilgrimIdentityDocument;
+use App\Modules\SeasonPilgrims\Models\Season;
+use App\Modules\SeasonPilgrims\Requests\ImportPilgrimsRequest;
 use App\Modules\SeasonPilgrims\Requests\StoreIdentityDocumentRequest;
 use App\Modules\SeasonPilgrims\Requests\StorePilgrimRequest;
 use App\Modules\SeasonPilgrims\Requests\UpdateIdentityDocumentRequest;
@@ -21,6 +25,7 @@ use App\Modules\SeasonPilgrims\Resources\PilgrimResource;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class PilgrimController
 {
@@ -56,6 +61,32 @@ class PilgrimController
             data: (new PilgrimResource($pilgrim))->resolve(),
             message: 'تم تسجيل الحاج بنجاح',
             status: 201,
+        );
+    }
+
+    public function importTemplate(BuildSupervisorSheetTemplate $action): StreamedResponse
+    {
+        $this->authorize('import', Pilgrim::class);
+
+        return $action->execute();
+    }
+
+    public function import(ImportPilgrimsRequest $request, ImportPilgrimsFromSupervisorSheet $action): JsonResponse
+    {
+        $this->authorize('import', Pilgrim::class);
+
+        /** @var Season $season */
+        $season = Season::query()->whereKey((int) $request->validated('season_id'))->firstOrFail();
+        $file = $request->file('file');
+        assert($file !== null);
+
+        $result = $action->execute($request->user(), $season, $file, $request);
+
+        return ApiResponse::success(
+            data: $result,
+            message: $result['failed_count'] > 0
+                ? 'اكتمل الاستيراد مع أخطاء في بعض الصفوف'
+                : 'تم استيراد الحجاج بنجاح',
         );
     }
 

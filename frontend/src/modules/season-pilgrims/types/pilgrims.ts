@@ -15,6 +15,8 @@ export interface Pilgrim {
   full_name: string
   gender: PilgrimGender | null
   nationality: string | null
+  city: string | null
+  date_of_birth: string | null
   phone: string | null
   notes: string | null
   identity_documents?: PilgrimIdentityDocument[]
@@ -40,6 +42,8 @@ export interface CreatePilgrimPayload {
   full_name: string
   gender?: PilgrimGender | null
   nationality?: string | null
+  city?: string | null
+  date_of_birth?: string | null
   phone?: string | null
   notes?: string | null
 }
@@ -48,6 +52,8 @@ export interface UpdatePilgrimPayload {
   full_name?: string
   gender?: PilgrimGender | null
   nationality?: string | null
+  city?: string | null
+  date_of_birth?: string | null
   phone?: string | null
   notes?: string | null
 }
@@ -56,6 +62,24 @@ export interface PilgrimFormState {
   full_name: string
   gender: PilgrimGender | ''
   nationality: string
+  city: string
+  date_of_birth: string
   phone: string
   notes: string
+}
+
+export interface PilgrimImportResult {
+  season_id: number
+  imported_count: number
+  skipped_count?: number
+  failed_count: number
+  total_rows: number
+  /** Base64 XLSX of failed rows only (same template + سبب الخطأ). */
+  failed_rows_xlsx_base64?: string | null
+  errors: Array<{
+    row: number
+    code: string
+    message: string
+    columns?: string[]
+  }>
 }

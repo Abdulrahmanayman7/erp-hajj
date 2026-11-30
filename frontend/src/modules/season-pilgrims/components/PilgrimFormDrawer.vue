@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
+import AppDateInput from '@/shared/components/AppDateInput.vue'
 import AppFormDrawer from '@/shared/components/AppFormDrawer.vue'
 import AppPhoneInput from '@/shared/components/AppPhoneInput.vue'
 import { useCaptureOnOpen, useFormDirty } from '@/shared/composables/useFormDirty'
@@ -124,6 +125,34 @@ function onOpenUpdate(value: boolean): void {
       <span class="text-xs text-brand-text-muted">{{ t('pilgrims.fields.nationalityHint') }}</span>
       <span v-if="fieldMessage('nationality')" class="block text-xs text-red-600">{{
         fieldMessage('nationality')
+      }}</span>
+    </label>
+
+    <label class="app-field">
+      <span class="app-field__label">{{ t('pilgrims.fields.city') }}</span>
+      <input
+        :value="form.city"
+        type="text"
+        maxlength="120"
+        class="app-field__control app-field__control--input"
+        :disabled="submitting"
+        @input="patch({ city: ($event.target as HTMLInputElement).value })"
+      />
+      <span v-if="fieldMessage('city')" class="text-xs text-red-600">{{
+        fieldMessage('city')
+      }}</span>
+    </label>
+
+    <label class="app-field">
+      <span class="app-field__label">{{ t('pilgrims.fields.dateOfBirth') }}</span>
+      <AppDateInput
+        :model-value="form.date_of_birth"
+        :disabled="submitting"
+        :invalid="Boolean(fieldMessage('date_of_birth'))"
+        @update:model-value="patch({ date_of_birth: $event })"
+      />
+      <span v-if="fieldMessage('date_of_birth')" class="text-xs text-red-600">{{
+        fieldMessage('date_of_birth')
       }}</span>
     </label>
 
