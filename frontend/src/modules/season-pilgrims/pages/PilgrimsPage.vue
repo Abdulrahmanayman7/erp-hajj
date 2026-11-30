@@ -2,7 +2,16 @@
 import { computed, reactive, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
-import { ChevronLeft, ChevronRight, Pencil, Plus, Search, UserPlus, UserRound } from 'lucide-vue-next'
+import {
+  ChevronLeft,
+  ChevronRight,
+  FileSpreadsheet,
+  Pencil,
+  Plus,
+  Search,
+  UserPlus,
+  UserRound,
+} from 'lucide-vue-next'
 import { storeToRefs } from 'pinia'
 
 import { useAccommodationSeasonStore } from '@/modules/accommodation/stores/seasonContextStore'
@@ -15,15 +24,20 @@ import { useDebouncedRef } from '@/shared/composables/useDebouncedRef'
 import { usePermissions } from '@/shared/composables/usePermissions'
 import { useToast } from '@/shared/composables/useToast'
 
+import { triggerBrowserDownload } from '@/modules/documents/api/documentsApi'
+
 import EnrollPilgrimDrawer from '../components/EnrollPilgrimDrawer.vue'
 import PilgrimFormDrawer from '../components/PilgrimFormDrawer.vue'
+import PilgrimImportDrawer from '../components/PilgrimImportDrawer.vue'
+import { downloadPilgrimImportTemplate } from '../api/pilgrimsApi'
 import {
   useCreatePilgrimMutation,
+  useImportPilgrimsMutation,
   useUpdatePilgrimMutation,
 } from '../mutations/usePilgrimMutations'
 import { usePilgrimsQuery, useSeasonPilgrimsQuery } from '../queries/usePilgrimsQuery'
 import { useSeasonsQuery } from '../queries/useSeasonsQuery'
-import type { Pilgrim, PilgrimFormState } from '../types/pilgrims'
+import type { Pilgrim, PilgrimFormState, PilgrimImportResult } from '../types/pilgrims'
 import type { SeasonPilgrim } from '../types/seasonPilgrims'
 import {
   emptyPilgrimForm,
@@ -67,6 +81,7 @@ const seasonsQuery = useSeasonsQuery({ per_page: 100 })
 
 const createMutation = useCreatePilgrimMutation()
 const updateMutation = useUpdatePilgrimMutation()
+const importMutation = useImportPilgrimsMutation()
 
 const activeQuery = computed(() => (seasonMode.value ? seasonPilgrimsQuery : pilgrimsQuery))
 const rows = computed(() => activeQuery.value.data.value?.data ?? [])
@@ -89,6 +104,8 @@ const seasonOptions = computed<AppSelectOption[]>(() => [
 ])
 
 const drawerOpen = ref(false)
+const importOpen = ref(false)
+const importResult = ref<PilgrimImportResult | null>(null)
 const enrollOpen = ref(false)
 const enrollPreset = ref<Pilgrim | null>(null)
 const editing = ref<Pilgrim | null>(null)
@@ -143,6 +160,8 @@ function asPilgrim(row: Pilgrim | SeasonPilgrim): Pilgrim | null {
     full_name: sp.pilgrim.full_name,
     gender: null,
     nationality: null,
+    city: null,
+    date_of_birth: null,
     phone: null,
     notes: null,
     created_at: null,
@@ -176,6 +195,8 @@ function openEdit(pilgrim: Pilgrim): void {
     full_name: pilgrim.full_name,
     gender: pilgrim.gender ?? '',
     nationality: pilgrim.nationality ?? '',
+    city: pilgrim.city ?? '',
+    date_of_birth: pilgrim.date_of_birth ?? '',
     phone: pilgrim.phone ?? '',
     notes: pilgrim.notes ?? '',
   })
@@ -224,6 +245,8 @@ async function submitForm(): Promise<void> {
     full_name: form.full_name.trim(),
     gender: form.gender === '' ? null : form.gender,
     nationality: form.nationality.trim() ? form.nationality.trim().toUpperCase() : null,
+    city: form.city.trim() || null,
+    date_of_birth: form.date_of_birth.trim() || null,
     phone: form.phone.trim() || null,
     notes: form.notes.trim() || null,
   }
@@ -253,6 +276,67 @@ async function submitForm(): Promise<void> {
 function refetch(): void {
   void activeQuery.value.refetch()
 }
+
+function openImport(): void {
+  importResult.value = null
+  importOpen.value = true
+}
+
+async function onDownloadImportTemplate(): Promise<void> {
+  try {
+    await downloadPilgrimImportTemplate()
+    toast.success(t('pilgrims.import.templateDownloaded'))
+  } catch {
+    toast.error(t('pilgrims.import.templateFailed'))
+  }
+}
+
+async function onImportSubmit(payload: { seasonId: number; file: File }): Promise<void> {
+  try {
+    const result = await importMutation.mutateAsync(payload)
+    importResult.value = result
+    if (result.failed_count === 0) {
+      toast.success(
+        t('pilgrims.import.success', {
+          imported: result.imported_count,
+          total: result.total_rows,
+        }),
+      )
+    } else {
+      toast.error(
+        t('pilgrims.import.partial', {
+          imported: result.imported_count,
+          failed: result.failed_count,
+        }),
+      )
+    }
+    refetch()
+  } catch (error) {
+    const message =
+      error instanceof ApiError ? error.message || t('pilgrims.import.failed') : t('pilgrims.import.failed')
+    toast.error(message)
+  }
+}
+
+function onDownloadImportErrors(): void {
+  if (!importResult.value?.errors.length) return
+  const header = ['row', 'code', 'message', 'columns']
+  const lines = [
+    header.join(','),
+    ...importResult.value.errors.map((error) =>
+      [
+        error.row,
+        error.code,
+        `"${error.message.replaceAll('"', '""')}"`,
+        `"${(error.columns ?? []).join('|')}"`,
+      ].join(','),
+    ),
+  ]
+  const blob = new Blob(['\uFEFF' + lines.join('\n')], {
+    type: 'text/csv;charset=utf-8',
+  })
+  triggerBrowserDownload(blob, 'pilgrim-import-errors.csv')
+}
 </script>
 
 <template>
@@ -271,6 +355,16 @@ function refetch(): void {
           >
             <UserPlus class="h-4 w-4" />
             <span>{{ t('pilgrims.enroll.cta') }}</span>
+          </button>
+        </PermissionGuard>
+        <PermissionGuard permission="pilgrims.import">
+          <button
+            type="button"
+            class="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-brand-border bg-brand-surface px-4 text-sm font-semibold text-brand-text sm:w-auto"
+            @click="openImport"
+          >
+            <FileSpreadsheet class="h-4 w-4" />
+            <span>{{ t('pilgrims.importExcel') }}</span>
           </button>
         </PermissionGuard>
         <PermissionGuard permission="pilgrims.create">
@@ -597,6 +691,17 @@ function refetch(): void {
       :preset-pilgrim="enrollPreset"
       @close="enrollOpen = false"
       @enrolled="() => refetch()"
+    />
+
+    <PilgrimImportDrawer
+      :open="importOpen"
+      :seasons="seasonsQuery.data.value?.data ?? []"
+      :submitting="importMutation.isPending.value"
+      :result="importResult"
+      @close="importOpen = false"
+      @submit="onImportSubmit"
+      @download-template="onDownloadImportTemplate"
+      @download-errors="onDownloadImportErrors"
     />
   </div>
 </template>

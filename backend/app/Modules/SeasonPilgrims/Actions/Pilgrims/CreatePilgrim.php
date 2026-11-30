@@ -33,6 +33,8 @@ final class CreatePilgrim
                 'full_name' => trim((string) $data['full_name']),
                 'gender' => $data['gender'] ?? null,
                 'nationality' => isset($data['nationality']) ? mb_strtoupper((string) $data['nationality']) : null,
+                'city' => isset($data['city']) ? trim((string) $data['city']) : null,
+                'date_of_birth' => $data['date_of_birth'] ?? null,
                 'phone' => $data['phone'] ?? null,
                 'notes' => $data['notes'] ?? null,
                 'created_by' => $actor->id,

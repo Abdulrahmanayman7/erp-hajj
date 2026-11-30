@@ -21,6 +21,8 @@ class PilgrimFactory extends Factory
             'full_name' => fake()->name(),
             'gender' => null,
             'nationality' => null,
+            'city' => null,
+            'date_of_birth' => null,
             'phone' => null,
             'notes' => null,
             'created_by' => null,

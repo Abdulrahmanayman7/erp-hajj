@@ -22,6 +22,8 @@ class StorePilgrimRequest extends FormRequest
             'full_name' => ['required', 'string', 'max:255'],
             'gender' => ['nullable', 'string', Rule::in(PilgrimGender::values())],
             'nationality' => ['nullable', 'string', 'regex:/^[A-Za-z]{2,3}$/'],
+            'city' => ['nullable', 'string', 'max:120'],
+            'date_of_birth' => ['nullable', 'date', 'before:today'],
             'phone' => ['nullable', 'string', 'max:32'],
             'notes' => ['nullable', 'string', 'max:5000'],
         ];

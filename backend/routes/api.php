@@ -555,6 +555,8 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
 
             Route::get('/pilgrims', [PilgrimController::class, 'index'])->name('pilgrims.index');
             Route::post('/pilgrims', [PilgrimController::class, 'store'])->name('pilgrims.store');
+            Route::get('/pilgrims/import/template.xlsx', [PilgrimController::class, 'importTemplate'])->name('pilgrims.import.template');
+            Route::post('/pilgrims/import', [PilgrimController::class, 'import'])->name('pilgrims.import');
             Route::get('/pilgrims/{pilgrim}', [PilgrimController::class, 'show'])->name('pilgrims.show');
             Route::patch('/pilgrims/{pilgrim}', [PilgrimController::class, 'update'])->name('pilgrims.update');
             Route::delete('/pilgrims/{pilgrim}', [PilgrimController::class, 'destroy'])->name('pilgrims.destroy');

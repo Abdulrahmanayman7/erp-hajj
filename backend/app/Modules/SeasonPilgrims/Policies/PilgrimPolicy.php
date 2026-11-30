@@ -36,4 +36,17 @@ class PilgrimPolicy extends TenantPermissionPolicy
     {
         return $this->allows($actor, 'pilgrims.manage_identity_documents', $pilgrim);
     }
+
+    public function import(User $actor): bool
+    {
+        return $this->allows($actor, 'pilgrims.import')
+            && $this->allows($actor, 'season_pilgrims.register')
+            && $this->allows($actor, 'season_family_groups.manage')
+            && $this->allows($actor, 'season_family_groups.assign_members')
+            && $this->allows($actor, 'season_pilgrim_groups.manage')
+            && $this->allows($actor, 'season_pilgrim_groups.assign_members')
+            && $this->allows($actor, 'pilgrims.create')
+            && $this->allows($actor, 'pilgrims.update')
+            && $this->allows($actor, 'pilgrims.manage_identity_documents');
+    }
 }
