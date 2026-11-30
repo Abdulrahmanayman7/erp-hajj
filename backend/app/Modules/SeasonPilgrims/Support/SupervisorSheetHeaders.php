@@ -25,6 +25,9 @@ final class SupervisorSheetHeaders
 
     public const BUS = 'الباص';
 
+    /** Optional trailing column in repair workbooks (ignored on import). */
+    public const ERROR_REASON = 'سبب الخطأ';
+
     /**
      * @return list<string>
      */

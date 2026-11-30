@@ -30,6 +30,7 @@ const emit = defineEmits<{
   submit: [payload: { seasonId: number; file: File }]
   'download-template': []
   'download-errors': []
+  'download-failed-rows': []
 }>()
 
 const { t } = useI18n()
@@ -37,9 +38,11 @@ const { t } = useI18n()
 const seasonId = ref<number | ''>('')
 const file = ref<File | null>(null)
 const fileInput = ref<HTMLInputElement | null>(null)
+const dropzoneRef = ref<HTMLButtonElement | null>(null)
 const localError = ref('')
 const dragOver = ref(false)
 const showCompletion = ref(false)
+const retryMode = ref(false)
 
 const writableSeasonOptions = computed<AppSelectOption[]>(() =>
   props.seasons
@@ -82,6 +85,7 @@ watch(
     localError.value = ''
     dragOver.value = false
     showCompletion.value = false
+    retryMode.value = false
     if (fileInput.value) fileInput.value.value = ''
   },
 )
@@ -160,6 +164,22 @@ function onSubmit(): void {
 function dismissCompletion(): void {
   showCompletion.value = false
 }
+
+function prepareRetryUpload(): void {
+  retryMode.value = true
+  showCompletion.value = false
+  file.value = null
+  localError.value = ''
+  if (fileInput.value) fileInput.value.value = ''
+  // Keep season_id from last successful/partial import when available.
+  if (props.result?.season_id) {
+    seasonId.value = props.result.season_id
+  }
+  requestAnimationFrame(() => {
+    dropzoneRef.value?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    dropzoneRef.value?.focus()
+  })
+}
 </script>
 
 <template>
@@ -218,7 +238,15 @@ function dismissCompletion(): void {
         :disabled="submitting"
         @change="onFileChange"
       />
+      <div
+        v-if="retryMode"
+        class="mb-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-950"
+      >
+        <p class="font-semibold">{{ t('pilgrims.import.retryModeTitle') }}</p>
+        <p class="mt-0.5 text-xs">{{ t('pilgrims.import.retryModeHint') }}</p>
+      </div>
       <button
+        ref="dropzoneRef"
         type="button"
         class="group relative flex w-full flex-col items-center justify-center gap-3 overflow-hidden rounded-2xl border-2 border-dashed px-5 py-8 text-center transition"
         :class="
@@ -226,7 +254,9 @@ function dismissCompletion(): void {
             ? 'border-brand-primary bg-brand-primary/5 shadow-[0_0_0_4px_rgba(15,107,75,0.08)]'
             : file
               ? 'border-brand-primary/40 bg-[#F3F8F5]'
-              : 'border-brand-border bg-brand-bg hover:border-brand-primary/50 hover:bg-[#F7FAF8]'
+              : retryMode
+                ? 'border-amber-300 bg-amber-50/40 hover:border-amber-400'
+                : 'border-brand-border bg-brand-bg hover:border-brand-primary/50 hover:bg-[#F7FAF8]'
         "
         :disabled="submitting"
         @click="pickFile"
@@ -373,6 +403,12 @@ function dismissCompletion(): void {
               {{ t('pilgrims.import.statImported', { n: result.imported_count }) }}
             </span>
             <span
+              v-if="(result.skipped_count ?? 0) > 0"
+              class="inline-flex h-8 items-center rounded-full bg-sky-100 px-3 text-xs font-semibold text-sky-950"
+            >
+              {{ t('pilgrims.import.statSkipped', { n: result.skipped_count }) }}
+            </span>
+            <span
               class="inline-flex h-8 items-center rounded-full bg-brand-bg px-3 text-xs font-semibold text-brand-text"
             >
               {{ t('pilgrims.import.statTotal', { n: result.total_rows }) }}
@@ -395,22 +431,51 @@ function dismissCompletion(): void {
         </button>
       </div>
 
-      <div v-if="result.errors.length" class="mt-4 space-y-2 border-t border-emerald-100 pt-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h3 class="text-sm font-semibold text-brand-text">{{ t('pilgrims.import.failedTitle') }}</h3>
+      <div
+        v-if="result.failed_count > 0"
+        class="mt-4 space-y-3 rounded-2xl border border-amber-200 bg-amber-50/70 p-4"
+      >
+        <div>
+          <h3 class="text-sm font-bold text-amber-950">{{ t('pilgrims.import.repairTitle') }}</h3>
+          <p class="mt-1 text-xs text-amber-900/90">{{ t('pilgrims.import.repairHint') }}</p>
+        </div>
+        <ol class="space-y-1 text-xs font-medium text-amber-950">
+          <li>{{ t('pilgrims.import.repairStep1') }}</li>
+          <li>{{ t('pilgrims.import.repairStep2') }}</li>
+          <li>{{ t('pilgrims.import.repairStep3') }}</li>
+        </ol>
+        <div class="flex flex-col gap-2 sm:flex-row">
           <button
             type="button"
-            class="inline-flex h-9 items-center gap-2 rounded-xl border border-brand-border bg-white px-3 text-xs font-semibold"
+            class="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-brand-primary-dark px-4 text-sm font-semibold text-white"
+            :disabled="!result.failed_rows_xlsx_base64"
+            @click="emit('download-failed-rows')"
+          >
+            <Download class="h-4 w-4" />
+            {{ t('pilgrims.import.downloadFailedRows') }}
+          </button>
+          <button
+            type="button"
+            class="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-amber-300 bg-white px-4 text-sm font-semibold text-amber-950"
+            @click="prepareRetryUpload"
+          >
+            <Upload class="h-4 w-4" />
+            {{ t('pilgrims.import.readyToRetry') }}
+          </button>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 border-t border-amber-200/80 pt-3">
+          <h4 class="text-xs font-semibold text-amber-950">{{ t('pilgrims.import.failedTitle') }}</h4>
+          <button
+            type="button"
+            class="inline-flex h-8 items-center gap-1.5 rounded-lg border border-amber-200 bg-white px-2.5 text-[11px] font-semibold text-amber-950"
             @click="emit('download-errors')"
           >
-            <Upload class="h-3.5 w-3.5" />
             {{ t('pilgrims.import.downloadErrors') }}
           </button>
         </div>
-        <ul class="max-h-48 space-y-1 overflow-auto text-xs text-brand-text-secondary">
+        <ul class="max-h-40 space-y-1 overflow-auto text-xs text-amber-950/90">
           <li v-for="error in result.errors" :key="`${error.row}-${error.code}`">
             {{ t('pilgrims.import.row', { n: error.row }) }} — {{ error.message }}
-            <span class="text-brand-text-muted">({{ error.code }})</span>
           </li>
         </ul>
       </div>

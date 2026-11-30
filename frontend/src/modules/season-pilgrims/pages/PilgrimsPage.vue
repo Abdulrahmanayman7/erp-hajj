@@ -352,6 +352,24 @@ async function onImportSubmit(payload: { seasonId: number; file: File }): Promis
   }
 }
 
+function onDownloadFailedRows(): void {
+  const base64 = importResult.value?.failed_rows_xlsx_base64
+  if (!base64) {
+    toast.error(t('pilgrims.import.failedFileMissing'))
+    return
+  }
+  const binary = atob(base64)
+  const bytes = new Uint8Array(binary.length)
+  for (let i = 0; i < binary.length; i += 1) {
+    bytes[i] = binary.charCodeAt(i)
+  }
+  const blob = new Blob([bytes], {
+    type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  })
+  triggerBrowserDownload(blob, 'صفوف-فاشلة-للإصلاح.xlsx')
+  toast.success(t('pilgrims.import.failedFileDownloaded'))
+}
+
 function onDownloadImportErrors(): void {
   if (!importResult.value?.errors.length) return
   const header = ['row', 'code', 'message', 'columns']
@@ -743,6 +761,7 @@ function onDownloadImportErrors(): void {
       @submit="onImportSubmit"
       @download-template="onDownloadImportTemplate"
       @download-errors="onDownloadImportErrors"
+      @download-failed-rows="onDownloadFailedRows"
     />
   </div>
 </template>

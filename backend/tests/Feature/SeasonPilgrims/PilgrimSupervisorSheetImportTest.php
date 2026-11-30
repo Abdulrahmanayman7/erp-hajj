@@ -111,7 +111,7 @@ it('imports supervisor sheet rows into the selected season with family and bus g
     });
 });
 
-it('keeps valid rows when a duplicate registration fails', function (): void {
+it('skips already registered pilgrims and imports the rest', function (): void {
     $season = spActiveSeason();
 
     spaPostPilgrimImport([
@@ -130,8 +130,53 @@ it('keeps valid rows when a duplicate registration fails', function (): void {
     ])->assertOk()->json('data');
 
     expect($again['imported_count'])->toBe(1)
-        ->and($again['failed_count'])->toBe(1)
-        ->and($again['errors'][0]['code'])->toBe('SEASON_PILGRIM_ALREADY_REGISTERED');
+        ->and($again['skipped_count'])->toBe(1)
+        ->and($again['failed_count'])->toBe(0)
+        ->and($again['failed_rows_xlsx_base64'])->toBeNull();
+});
+
+it('returns a repair xlsx for failed rows that can be re-imported', function (): void {
+    $season = spActiveSeason();
+
+    $result = spaPostPilgrimImport([
+        'season_id' => $season['id'],
+        'file' => supervisorSheetUpload([
+            supervisorRow('10', '1999111001', 'حاج صالح', 'ذكر', 'باص أ'),
+            [
+                ...supervisorRow('11', '1999111002', 'حاج فاشل', '???', 'باص أ'),
+            ],
+        ]),
+    ])->assertOk()->json('data');
+
+    expect($result['imported_count'])->toBe(1)
+        ->and($result['failed_count'])->toBe(1)
+        ->and($result['failed_rows_xlsx_base64'])->not->toBeNull();
+
+    $binary = base64_decode((string) $result['failed_rows_xlsx_base64'], true);
+    expect($binary)->not->toBeFalse();
+
+    $path = tempnam(sys_get_temp_dir(), 'pilgrim_repair_').'.xlsx';
+    file_put_contents($path, $binary);
+
+    $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load($path);
+    $sheet = $spreadsheet->getActiveSheet();
+    // Fix invalid gender in the repair workbook.
+    $sheet->setCellValue([6, 2], 'ذكر');
+    (new Xlsx($spreadsheet))->save($path);
+
+    $retry = spaPostPilgrimImport([
+        'season_id' => $season['id'],
+        'file' => new UploadedFile(
+            $path,
+            'repair.xlsx',
+            'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+            null,
+            true,
+        ),
+    ])->assertOk()->json('data');
+
+    expect($retry['imported_count'])->toBe(1)
+        ->and($retry['failed_count'])->toBe(0);
 });
 
 it('rejects import without permission', function (): void {

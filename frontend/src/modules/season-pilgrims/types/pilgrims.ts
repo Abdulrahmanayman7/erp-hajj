@@ -71,8 +71,11 @@ export interface PilgrimFormState {
 export interface PilgrimImportResult {
   season_id: number
   imported_count: number
+  skipped_count?: number
   failed_count: number
   total_rows: number
+  /** Base64 XLSX of failed rows only (same template + سبب الخطأ). */
+  failed_rows_xlsx_base64?: string | null
   errors: Array<{
     row: number
     code: string

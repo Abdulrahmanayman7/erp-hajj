@@ -49,6 +49,7 @@ final class ImportPilgrimsFromSupervisorSheet
         private readonly RegisterSeasonPilgrim $registerSeasonPilgrim,
         private readonly SetSeasonPilgrimFamilyGroup $setFamilyGroup,
         private readonly SetFamilyPrimaryMember $setFamilyPrimaryMember,
+        private readonly BuildFailedSupervisorSheet $buildFailedSheet,
         private readonly AuthorizationSecurity $security,
     ) {}
 
@@ -56,8 +57,10 @@ final class ImportPilgrimsFromSupervisorSheet
      * @return array{
      *   season_id: int,
      *   imported_count: int,
+     *   skipped_count: int,
      *   failed_count: int,
      *   total_rows: int,
+     *   failed_rows_xlsx_base64: ?string,
      *   errors: list<array{row: int, code: string, message: string, columns?: list<string>}>
      * }
      */
@@ -83,28 +86,52 @@ final class ImportPilgrimsFromSupervisorSheet
         $busCache = [];
 
         $imported = 0;
+        $skipped = 0;
         $errors = [];
+        /** @var list<array{values: array<string, mixed>, message: string}> $failedForSheet */
+        $failedForSheet = [];
 
         foreach ($rows as $rowNumber => $raw) {
             try {
                 $this->importRow($actor, $season, $raw, $request, $familyCache, $busCache);
                 $imported++;
             } catch (SeasonPilgrimDomainException $e) {
+                if ($e->errorCode() === 'SEASON_PILGRIM_ALREADY_REGISTERED') {
+                    $skipped++;
+
+                    continue;
+                }
+
+                $values = $this->exportableValues($raw);
                 $errors[] = [
                     'row' => $rowNumber,
                     'code' => $e->errorCode(),
                     'message' => $e->getMessage(),
                     'columns' => array_keys($e->errors()),
                 ];
+                $failedForSheet[] = [
+                    'values' => $values,
+                    'message' => $e->getMessage(),
+                ];
             } catch (Throwable $e) {
+                $values = $this->exportableValues($raw);
+                $message = 'تعذر استيراد الصف: '.$e->getMessage();
                 $errors[] = [
                     'row' => $rowNumber,
                     'code' => 'PILGRIM_IMPORT_ROW_FAILED',
-                    'message' => 'تعذر استيراد الصف: '.$e->getMessage(),
+                    'message' => $message,
                     'columns' => [],
+                ];
+                $failedForSheet[] = [
+                    'values' => $values,
+                    'message' => $message,
                 ];
             }
         }
+
+        $failedBase64 = $failedForSheet !== []
+            ? $this->buildFailedSheet->toBase64($failedForSheet)
+            : null;
 
         $this->security->record(AuthorizationSecurityEvent::PILGRIM_IMPORT_COMPLETED, [
             'tenant_id' => $tenant->id,
@@ -112,6 +139,7 @@ final class ImportPilgrimsFromSupervisorSheet
             'metadata' => [
                 'season_id' => $season->id,
                 'imported_count' => $imported,
+                'skipped_count' => $skipped,
                 'failed_count' => count($errors),
                 'total_rows' => count($rows),
             ],
@@ -120,10 +148,38 @@ final class ImportPilgrimsFromSupervisorSheet
         return [
             'season_id' => (int) $season->id,
             'imported_count' => $imported,
+            'skipped_count' => $skipped,
             'failed_count' => count($errors),
             'total_rows' => count($rows),
+            'failed_rows_xlsx_base64' => $failedBase64,
             'errors' => $errors,
         ];
+    }
+
+    /**
+     * @param  array<string, mixed>  $raw
+     * @return array<string, string>
+     */
+    private function exportableValues(array $raw): array
+    {
+        $out = [];
+        foreach (SupervisorSheetHeaders::ordered() as $header) {
+            $value = $raw[$header] ?? null;
+            if ($value === null || $value === '') {
+                $out[$header] = '';
+
+                continue;
+            }
+            if (is_numeric($value) && $header === SupervisorSheetHeaders::DATE_OF_BIRTH) {
+                $normalized = $this->normalizeDate($value);
+                $out[$header] = $normalized ?? (string) $value;
+
+                continue;
+            }
+            $out[$header] = trim((string) $value);
+        }
+
+        return $out;
     }
 
     /**
@@ -432,6 +488,7 @@ final class ImportPilgrimsFromSupervisorSheet
         $headers = array_map(static fn ($v) => trim((string) $v), $headerRow ?? []);
         $expected = SupervisorSheetHeaders::ordered();
 
+        // Exact ordered match for the official 9 columns; trailing extras (e.g. سبب الخطأ) are allowed.
         foreach ($expected as $index => $name) {
             if (($headers[$index] ?? null) !== $name) {
                 throw new SeasonPilgrimDomainException(
