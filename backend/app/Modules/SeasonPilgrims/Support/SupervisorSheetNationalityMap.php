@@ -57,4 +57,24 @@ final class SupervisorSheetNationalityMap
 
         return self::MAP[$raw] ?? null;
     }
+
+    /**
+     * Preferred Arabic label for a stored ISO code (first matching map entry).
+     */
+    public static function toArabic(?string $iso): ?string
+    {
+        $code = mb_strtoupper(trim((string) $iso));
+        if ($code === '') {
+            return null;
+        }
+
+        $alpha2 = mb_substr($code, 0, 2);
+        foreach (self::MAP as $label => $mapped) {
+            if ($mapped === $code || $mapped === $alpha2) {
+                return $label;
+            }
+        }
+
+        return null;
+    }
 }

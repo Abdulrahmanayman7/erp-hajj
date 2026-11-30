@@ -17,7 +17,12 @@ final class ListSeasonPilgrims
     {
         $query = SeasonPilgrim::query()
             ->where('season_id', $season->id)
-            ->with(['pilgrim', 'program', 'pilgrimGroup', 'familyGroup']);
+            ->with([
+                'pilgrim.identityDocuments',
+                'program',
+                'pilgrimGroup',
+                'familyGroup',
+            ]);
 
         $search = isset($filters['search']) ? trim((string) $filters['search']) : '';
         if ($search !== '') {

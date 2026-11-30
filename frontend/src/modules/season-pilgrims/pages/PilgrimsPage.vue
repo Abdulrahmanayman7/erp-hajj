@@ -39,6 +39,7 @@ import { usePilgrimsQuery, useSeasonPilgrimsQuery } from '../queries/usePilgrims
 import { useSeasonsQuery } from '../queries/useSeasonsQuery'
 import type { Pilgrim, PilgrimFormState, PilgrimImportResult } from '../types/pilgrims'
 import type { SeasonPilgrim } from '../types/seasonPilgrims'
+import { nationalityLabelAr } from '../utils/nationalityLabel'
 import {
   emptyPilgrimForm,
   resolvePilgrimsListState,
@@ -159,14 +160,41 @@ function asPilgrim(row: Pilgrim | SeasonPilgrim): Pilgrim | null {
     id: sp.pilgrim.id,
     full_name: sp.pilgrim.full_name,
     gender: null,
-    nationality: null,
-    city: null,
+    nationality: sp.pilgrim.nationality ?? null,
+    city: sp.pilgrim.city ?? null,
     date_of_birth: null,
     phone: null,
     notes: null,
     created_at: null,
     updated_at: null,
   }
+}
+
+function identityNumber(row: Pilgrim | SeasonPilgrim): string {
+  if ('reference_number' in row) {
+    return (row as SeasonPilgrim).pilgrim?.identity_document_number ?? '—'
+  }
+  const docs = (row as Pilgrim).identity_documents
+  return docs?.[0]?.document_number ?? '—'
+}
+
+function rowCity(row: Pilgrim | SeasonPilgrim): string {
+  if ('reference_number' in row) {
+    return (row as SeasonPilgrim).pilgrim?.city ?? '—'
+  }
+  return (row as Pilgrim).city ?? '—'
+}
+
+function rowNationality(row: Pilgrim | SeasonPilgrim): string {
+  if ('reference_number' in row) {
+    return nationalityLabelAr((row as SeasonPilgrim).pilgrim?.nationality)
+  }
+  return nationalityLabelAr((row as Pilgrim).nationality)
+}
+
+function rowBooking(row: Pilgrim | SeasonPilgrim): string {
+  if (!('reference_number' in row)) return '—'
+  return (row as SeasonPilgrim).family_group?.name ?? '—'
 }
 
 function rowName(row: Pilgrim | SeasonPilgrim): string {
@@ -297,17 +325,23 @@ async function onImportSubmit(payload: { seasonId: number; file: File }): Promis
     importResult.value = result
     if (result.failed_count === 0) {
       toast.success(
-        t('pilgrims.import.success', {
-          imported: result.imported_count,
-          total: result.total_rows,
-        }),
+        t('pilgrims.import.completeTitle') +
+          ' — ' +
+          t('pilgrims.import.success', {
+            imported: result.imported_count,
+            total: result.total_rows,
+          }),
+        6500,
       )
     } else {
       toast.error(
-        t('pilgrims.import.partial', {
-          imported: result.imported_count,
-          failed: result.failed_count,
-        }),
+        t('pilgrims.import.partialTitle') +
+          ' — ' +
+          t('pilgrims.import.partial', {
+            imported: result.imported_count,
+            failed: result.failed_count,
+          }),
+        6500,
       )
     }
     refetch()
@@ -471,6 +505,27 @@ function onDownloadImportErrors(): void {
                   {{ t('pilgrims.columns.fullName') }}
                 </th>
                 <th
+                  v-if="seasonMode"
+                  class="whitespace-nowrap border-b border-brand-border px-5 py-3.5 text-center text-xs font-bold tracking-wide text-brand-text-muted"
+                >
+                  {{ t('pilgrims.columns.booking') }}
+                </th>
+                <th
+                  class="whitespace-nowrap border-b border-brand-border px-5 py-3.5 text-center text-xs font-bold tracking-wide text-brand-text-muted"
+                >
+                  {{ t('pilgrims.columns.identityNumber') }}
+                </th>
+                <th
+                  class="whitespace-nowrap border-b border-brand-border px-5 py-3.5 text-center text-xs font-bold tracking-wide text-brand-text-muted"
+                >
+                  {{ t('pilgrims.columns.nationality') }}
+                </th>
+                <th
+                  class="whitespace-nowrap border-b border-brand-border px-5 py-3.5 text-center text-xs font-bold tracking-wide text-brand-text-muted"
+                >
+                  {{ t('pilgrims.columns.city') }}
+                </th>
+                <th
                   v-if="!seasonMode"
                   class="whitespace-nowrap border-b border-brand-border px-5 py-3.5 text-center text-xs font-bold tracking-wide text-brand-text-muted"
                 >
@@ -480,37 +535,19 @@ function onDownloadImportErrors(): void {
                   v-if="!seasonMode"
                   class="whitespace-nowrap border-b border-brand-border px-5 py-3.5 text-center text-xs font-bold tracking-wide text-brand-text-muted"
                 >
-                  {{ t('pilgrims.columns.nationality') }}
-                </th>
-                <th
-                  v-if="!seasonMode"
-                  class="whitespace-nowrap border-b border-brand-border px-5 py-3.5 text-center text-xs font-bold tracking-wide text-brand-text-muted"
-                >
                   {{ t('pilgrims.columns.phone') }}
-                </th>
-                <th
-                  v-if="!seasonMode"
-                  class="whitespace-nowrap border-b border-brand-border px-5 py-3.5 text-center text-xs font-bold tracking-wide text-brand-text-muted"
-                >
-                  {{ t('pilgrims.columns.documents') }}
-                </th>
-                <th
-                  v-if="seasonMode"
-                  class="whitespace-nowrap border-b border-brand-border px-5 py-3.5 text-center text-xs font-bold tracking-wide text-brand-text-muted"
-                >
-                  {{ t('pilgrims.columns.reference') }}
-                </th>
-                <th
-                  v-if="seasonMode"
-                  class="whitespace-nowrap border-b border-brand-border px-5 py-3.5 text-center text-xs font-bold tracking-wide text-brand-text-muted"
-                >
-                  {{ t('pilgrims.columns.seasonStatus') }}
                 </th>
                 <th
                   v-if="seasonMode"
                   class="whitespace-nowrap border-b border-brand-border px-5 py-3.5 text-center text-xs font-bold tracking-wide text-brand-text-muted"
                 >
                   {{ t('pilgrims.columns.group') }}
+                </th>
+                <th
+                  v-if="seasonMode"
+                  class="whitespace-nowrap border-b border-brand-border px-5 py-3.5 text-center text-xs font-bold tracking-wide text-brand-text-muted"
+                >
+                  {{ t('pilgrims.columns.seasonStatus') }}
                 </th>
                 <th
                   class="w-40 whitespace-nowrap border-b border-brand-border px-5 py-3.5 text-center text-xs font-bold tracking-wide text-brand-text-muted"
@@ -532,17 +569,33 @@ function onDownloadImportErrors(): void {
                   {{ rowName(row) }}
                 </td>
                 <td
+                  v-if="seasonMode"
+                  class="border-b border-brand-border/80 px-5 py-3.5 text-center font-mono text-xs text-brand-text-secondary group-hover:bg-[#EEF2F0]"
+                  dir="ltr"
+                >
+                  {{ rowBooking(row) }}
+                </td>
+                <td
+                  class="border-b border-brand-border/80 px-5 py-3.5 text-center font-mono text-xs text-brand-text-secondary group-hover:bg-[#EEF2F0]"
+                  dir="ltr"
+                >
+                  {{ identityNumber(row) }}
+                </td>
+                <td
+                  class="border-b border-brand-border/80 px-5 py-3.5 text-center text-brand-text-secondary group-hover:bg-[#EEF2F0]"
+                >
+                  {{ rowNationality(row) }}
+                </td>
+                <td
+                  class="border-b border-brand-border/80 px-5 py-3.5 text-center text-brand-text-secondary group-hover:bg-[#EEF2F0]"
+                >
+                  {{ rowCity(row) }}
+                </td>
+                <td
                   v-if="!seasonMode"
                   class="border-b border-brand-border/80 px-5 py-3.5 text-center text-brand-text-secondary group-hover:bg-[#EEF2F0]"
                 >
                   {{ genderLabel((row as Pilgrim).gender) }}
-                </td>
-                <td
-                  v-if="!seasonMode"
-                  class="border-b border-brand-border/80 px-5 py-3.5 text-center font-mono text-xs text-brand-text-secondary group-hover:bg-[#EEF2F0]"
-                  dir="ltr"
-                >
-                  {{ (row as Pilgrim).nationality ?? '—' }}
                 </td>
                 <td
                   v-if="!seasonMode"
@@ -552,33 +605,16 @@ function onDownloadImportErrors(): void {
                   {{ (row as Pilgrim).phone ?? '—' }}
                 </td>
                 <td
-                  v-if="!seasonMode"
+                  v-if="seasonMode"
                   class="border-b border-brand-border/80 px-5 py-3.5 text-center text-brand-text-secondary group-hover:bg-[#EEF2F0]"
                 >
-                  {{
-                    (row as Pilgrim).has_identity_documents
-                      ? t('pilgrims.docs.yes')
-                      : t('pilgrims.docs.no')
-                  }}
-                </td>
-                <td
-                  v-if="seasonMode"
-                  class="border-b border-brand-border/80 px-5 py-3.5 text-center font-mono text-xs group-hover:bg-[#EEF2F0]"
-                  dir="ltr"
-                >
-                  {{ (row as SeasonPilgrim).reference_number }}
+                  {{ (row as SeasonPilgrim).pilgrim_group?.name ?? '—' }}
                 </td>
                 <td
                   v-if="seasonMode"
                   class="border-b border-brand-border/80 px-5 py-3.5 text-center group-hover:bg-[#EEF2F0]"
                 >
                   {{ t(`pilgrims.seasonStatus.${(row as SeasonPilgrim).status}`) }}
-                </td>
-                <td
-                  v-if="seasonMode"
-                  class="border-b border-brand-border/80 px-5 py-3.5 text-center text-brand-text-secondary group-hover:bg-[#EEF2F0]"
-                >
-                  {{ (row as SeasonPilgrim).pilgrim_group?.name ?? '—' }}
                 </td>
                 <td
                   class="border-b border-brand-border/80 px-5 py-3.5 text-center group-hover:bg-[#EEF2F0]"
@@ -617,13 +653,18 @@ function onDownloadImportErrors(): void {
           class="rounded-2xl border border-brand-border bg-brand-surface p-4"
         >
           <h3 class="font-semibold text-brand-text">{{ rowName(row) }}</h3>
-          <p v-if="seasonMode" class="mt-1 text-xs text-brand-text-muted" dir="ltr">
-            {{ (row as SeasonPilgrim).reference_number }} ·
-            {{ t(`pilgrims.seasonStatus.${(row as SeasonPilgrim).status}`) }}
+          <p class="mt-1 text-xs text-brand-text-muted">
+            <span dir="ltr">{{ identityNumber(row) }}</span>
+            · {{ rowNationality(row) }}
+            · {{ rowCity(row) }}
+          </p>
+          <p v-if="seasonMode" class="mt-1 text-xs text-brand-text-muted">
+            {{ t('pilgrims.columns.booking') }}:
+            <span dir="ltr">{{ rowBooking(row) }}</span>
+            · {{ t(`pilgrims.seasonStatus.${(row as SeasonPilgrim).status}`) }}
           </p>
           <p v-else class="mt-1 text-xs text-brand-text-muted">
-            {{ genderLabel((row as Pilgrim).gender) }} ·
-            {{ (row as Pilgrim).nationality ?? '—' }}
+            {{ genderLabel((row as Pilgrim).gender) }}
           </p>
           <div class="mt-3 flex gap-2">
             <button

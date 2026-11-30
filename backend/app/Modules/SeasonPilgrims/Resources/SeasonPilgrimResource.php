@@ -29,6 +29,11 @@ class SeasonPilgrimResource extends JsonResource
             'pilgrim' => $sp->relationLoaded('pilgrim') && $sp->pilgrim !== null ? [
                 'id' => $sp->pilgrim->id,
                 'full_name' => $sp->pilgrim->full_name,
+                'nationality' => $sp->pilgrim->nationality,
+                'city' => $sp->pilgrim->city,
+                'identity_document_number' => $sp->pilgrim->relationLoaded('identityDocuments')
+                    ? ($sp->pilgrim->identityDocuments->first()?->document_number)
+                    : null,
             ] : null,
             'program' => $sp->relationLoaded('program') && $sp->program !== null ? [
                 'id' => $sp->program->id,
