@@ -1,0 +1,216 @@
+# Phase 3 — Technical Traceability (S00.4)
+
+> Maps each frozen requirement to design artifacts. Coverage is **design documentation**, not implementation.
+
+| Requirement | Module | Primary design refs |
+|---|---|---|
+| P3-REQ-G001 | G | PHASE3_TECHNICAL_ARCHITECTURE.md; SHARED_CONTRACTS; SECURITY |
+| P3-REQ-G002 | G | PHASE3_TECHNICAL_ARCHITECTURE.md; SHARED_CONTRACTS; SECURITY |
+| P3-REQ-G003 | G | PHASE3_TECHNICAL_ARCHITECTURE.md; SHARED_CONTRACTS; SECURITY |
+| P3-REQ-G004 | G | PHASE3_TECHNICAL_ARCHITECTURE.md; SHARED_CONTRACTS; SECURITY |
+| P3-REQ-G005 | G | PHASE3_TECHNICAL_ARCHITECTURE.md; SHARED_CONTRACTS; SECURITY |
+| P3-REQ-G006 | G | PHASE3_TECHNICAL_ARCHITECTURE.md; SHARED_CONTRACTS; SECURITY |
+| P3-REQ-G007 | G | PHASE3_TECHNICAL_ARCHITECTURE.md; SHARED_CONTRACTS; SECURITY |
+| P3-REQ-G008 | G | PHASE3_TECHNICAL_ARCHITECTURE.md; SHARED_CONTRACTS; SECURITY |
+| P3-REQ-G009 | G | PHASE3_TECHNICAL_ARCHITECTURE.md; SHARED_CONTRACTS; SECURITY |
+| P3-REQ-G010 | G | PHASE3_TECHNICAL_ARCHITECTURE.md; SHARED_CONTRACTS; SECURITY |
+| P3-REQ-G011 | G | PHASE3_TECHNICAL_ARCHITECTURE.md; SHARED_CONTRACTS; SECURITY |
+| P3-REQ-G012 | G | PHASE3_TECHNICAL_ARCHITECTURE.md; SHARED_CONTRACTS; SECURITY |
+| P3-REQ-M01-001 | M01 | phase3-design/P3-M01.md; ARCH; API; DB; AC map |
+| P3-REQ-M01-002 | M01 | phase3-design/P3-M01.md; ARCH; API; DB; AC map |
+| P3-REQ-M01-003 | M01 | phase3-design/P3-M01.md; ARCH; API; DB; AC map |
+| P3-REQ-M01-004 | M01 | phase3-design/P3-M01.md; ARCH; API; DB; AC map |
+| P3-REQ-M01-005 | M01 | phase3-design/P3-M01.md; ARCH; API; DB; AC map |
+| P3-REQ-M01-006 | M01 | phase3-design/P3-M01.md; ARCH; API; DB; AC map |
+| P3-REQ-M01-007 | M01 | phase3-design/P3-M01.md; ARCH; API; DB; AC map |
+| P3-REQ-M01-008 | M01 | phase3-design/P3-M01.md; ARCH; API; DB; AC map |
+| P3-REQ-M01-009 | M01 | phase3-design/P3-M01.md; ARCH; API; DB; AC map |
+| P3-REQ-M01-010 | M01 | phase3-design/P3-M01.md; ARCH; API; DB; AC map |
+| P3-REQ-M01-011 | M01 | phase3-design/P3-M01.md; ARCH; API; DB; AC map |
+| P3-REQ-M01-012 | M01 | phase3-design/P3-M01.md; ARCH; API; DB; AC map |
+| P3-REQ-M01-013 | M01 | phase3-design/P3-M01.md; ARCH; API; DB; AC map |
+| P3-REQ-M01-014 | M01 | phase3-design/P3-M01.md; ARCH; API; DB; AC map |
+| P3-REQ-M01-015 | M01 | phase3-design/P3-M01.md; ARCH; API; DB; AC map |
+| P3-REQ-M01-016 | M01 | phase3-design/P3-M01.md; ARCH; API; DB; AC map |
+| P3-REQ-M01-017 | M01 | phase3-design/P3-M01.md; ARCH; API; DB; AC map |
+| P3-REQ-M01-018 | M01 | phase3-design/P3-M01.md; ARCH; API; DB; AC map |
+| P3-REQ-M01-019 | M01 | phase3-design/P3-M01.md; ARCH; API; DB; AC map |
+| P3-REQ-M01-020 | M01 | phase3-design/P3-M01.md; ARCH; API; DB; AC map |
+| P3-REQ-M01-021 | M01 | phase3-design/P3-M01.md; ARCH; API; DB; AC map |
+| P3-REQ-M02-001 | M02 | phase3-design/P3-M02.md; ARCH; API; DB; AC map |
+| P3-REQ-M02-002 | M02 | phase3-design/P3-M02.md; ARCH; API; DB; AC map |
+| P3-REQ-M02-003 | M02 | phase3-design/P3-M02.md; ARCH; API; DB; AC map |
+| P3-REQ-M02-004 | M02 | phase3-design/P3-M02.md; ARCH; API; DB; AC map |
+| P3-REQ-M02-005 | M02 | phase3-design/P3-M02.md; ARCH; API; DB; AC map |
+| P3-REQ-M02-006 | M02 | phase3-design/P3-M02.md; ARCH; API; DB; AC map |
+| P3-REQ-M02-007 | M02 | phase3-design/P3-M02.md; ARCH; API; DB; AC map |
+| P3-REQ-M02-008 | M02 | phase3-design/P3-M02.md; ARCH; API; DB; AC map |
+| P3-REQ-M02-009 | M02 | phase3-design/P3-M02.md; ARCH; API; DB; AC map |
+| P3-REQ-M02-010 | M02 | phase3-design/P3-M02.md; ARCH; API; DB; AC map |
+| P3-REQ-M02-011 | M02 | phase3-design/P3-M02.md; ARCH; API; DB; AC map |
+| P3-REQ-M02-012 | M02 | phase3-design/P3-M02.md; ARCH; API; DB; AC map |
+| P3-REQ-M02-013 | M02 | phase3-design/P3-M02.md; ARCH; API; DB; AC map |
+| P3-REQ-M02-014 | M02 | phase3-design/P3-M02.md; ARCH; API; DB; AC map |
+| P3-REQ-M02-015 | M02 | phase3-design/P3-M02.md; ARCH; API; DB; AC map |
+| P3-REQ-M02-016 | M02 | phase3-design/P3-M02.md; ARCH; API; DB; AC map |
+| P3-REQ-M02-017 | M02 | phase3-design/P3-M02.md; ARCH; API; DB; AC map |
+| P3-REQ-M02-018 | M02 | phase3-design/P3-M02.md; ARCH; API; DB; AC map |
+| P3-REQ-M02-019 | M02 | phase3-design/P3-M02.md; ARCH; API; DB; AC map |
+| P3-REQ-M02-020 | M02 | phase3-design/P3-M02.md; ARCH; API; DB; AC map |
+| P3-REQ-M02-021 | M02 | phase3-design/P3-M02.md; ARCH; API; DB; AC map |
+| P3-REQ-M02-022 | M02 | phase3-design/P3-M02.md; ARCH; API; DB; AC map |
+| P3-REQ-M02-023 | M02 | phase3-design/P3-M02.md; ARCH; API; DB; AC map |
+| P3-REQ-M02-024 | M02 | phase3-design/P3-M02.md; ARCH; API; DB; AC map |
+| P3-REQ-M02-025 | M02 | phase3-design/P3-M02.md; ARCH; API; DB; AC map |
+| P3-REQ-M02-026 | M02 | phase3-design/P3-M02.md; ARCH; API; DB; AC map |
+| P3-REQ-M02-027 | M02 | phase3-design/P3-M02.md; ARCH; API; DB; AC map |
+| P3-REQ-M02-028 | M02 | phase3-design/P3-M02.md; ARCH; API; DB; AC map |
+| P3-REQ-M02-029 | M02 | phase3-design/P3-M02.md; ARCH; API; DB; AC map |
+| P3-REQ-M02-030 | M02 | phase3-design/P3-M02.md; ARCH; API; DB; AC map |
+| P3-REQ-M02-031 | M02 | phase3-design/P3-M02.md; ARCH; API; DB; AC map |
+| P3-REQ-M02-032 | M02 | phase3-design/P3-M02.md; ARCH; API; DB; AC map |
+| P3-REQ-M02-033 | M02 | phase3-design/P3-M02.md; ARCH; API; DB; AC map |
+| P3-REQ-M02-034 | M02 | phase3-design/P3-M02.md; ARCH; API; DB; AC map |
+| P3-REQ-M02-035 | M02 | phase3-design/P3-M02.md; ARCH; API; DB; AC map |
+| P3-REQ-M02-036 | M02 | phase3-design/P3-M02.md; ARCH; API; DB; AC map |
+| P3-REQ-M02-037 | M02 | phase3-design/P3-M02.md; ARCH; API; DB; AC map |
+| P3-REQ-M02-038 | M02 | phase3-design/P3-M02.md; ARCH; API; DB; AC map |
+| P3-REQ-M03-001 | M03 | phase3-design/P3-M03.md; ARCH; API; DB; AC map |
+| P3-REQ-M03-002 | M03 | phase3-design/P3-M03.md; ARCH; API; DB; AC map |
+| P3-REQ-M03-003 | M03 | phase3-design/P3-M03.md; ARCH; API; DB; AC map |
+| P3-REQ-M03-004 | M03 | phase3-design/P3-M03.md; ARCH; API; DB; AC map |
+| P3-REQ-M03-005 | M03 | phase3-design/P3-M03.md; ARCH; API; DB; AC map |
+| P3-REQ-M03-006 | M03 | phase3-design/P3-M03.md; ARCH; API; DB; AC map |
+| P3-REQ-M03-007 | M03 | phase3-design/P3-M03.md; ARCH; API; DB; AC map |
+| P3-REQ-M03-008 | M03 | phase3-design/P3-M03.md; ARCH; API; DB; AC map |
+| P3-REQ-M03-009 | M03 | phase3-design/P3-M03.md; ARCH; API; DB; AC map |
+| P3-REQ-M03-010 | M03 | phase3-design/P3-M03.md; ARCH; API; DB; AC map |
+| P3-REQ-M03-011 | M03 | phase3-design/P3-M03.md; ARCH; API; DB; AC map |
+| P3-REQ-M03-012 | M03 | phase3-design/P3-M03.md; ARCH; API; DB; AC map |
+| P3-REQ-M03-013 | M03 | phase3-design/P3-M03.md; ARCH; API; DB; AC map |
+| P3-REQ-M03-014 | M03 | phase3-design/P3-M03.md; ARCH; API; DB; AC map |
+| P3-REQ-M03-015 | M03 | phase3-design/P3-M03.md; ARCH; API; DB; AC map |
+| P3-REQ-M03-016 | M03 | phase3-design/P3-M03.md; ARCH; API; DB; AC map |
+| P3-REQ-M03-017 | M03 | phase3-design/P3-M03.md; ARCH; API; DB; AC map |
+| P3-REQ-M03-018 | M03 | phase3-design/P3-M03.md; ARCH; API; DB; AC map |
+| P3-REQ-M03-019 | M03 | phase3-design/P3-M03.md; ARCH; API; DB; AC map |
+| P3-REQ-M03-020 | M03 | phase3-design/P3-M03.md; ARCH; API; DB; AC map |
+| P3-REQ-M03-021 | M03 | phase3-design/P3-M03.md; ARCH; API; DB; AC map |
+| P3-REQ-M03-022 | M03 | phase3-design/P3-M03.md; ARCH; API; DB; AC map |
+| P3-REQ-M03-023 | M03 | phase3-design/P3-M03.md; ARCH; API; DB; AC map |
+| P3-REQ-M03-024 | M03 | phase3-design/P3-M03.md; ARCH; API; DB; AC map |
+| P3-REQ-M03-025 | M03 | phase3-design/P3-M03.md; ARCH; API; DB; AC map |
+| P3-REQ-M04-001 | M04 | phase3-design/P3-M04.md; ARCH; API; DB; AC map |
+| P3-REQ-M04-002 | M04 | phase3-design/P3-M04.md; ARCH; API; DB; AC map |
+| P3-REQ-M04-003 | M04 | phase3-design/P3-M04.md; ARCH; API; DB; AC map |
+| P3-REQ-M04-004 | M04 | phase3-design/P3-M04.md; ARCH; API; DB; AC map |
+| P3-REQ-M04-005 | M04 | phase3-design/P3-M04.md; ARCH; API; DB; AC map |
+| P3-REQ-M04-006 | M04 | phase3-design/P3-M04.md; ARCH; API; DB; AC map |
+| P3-REQ-M04-007 | M04 | phase3-design/P3-M04.md; ARCH; API; DB; AC map |
+| P3-REQ-M04-008 | M04 | phase3-design/P3-M04.md; ARCH; API; DB; AC map |
+| P3-REQ-M04-009 | M04 | phase3-design/P3-M04.md; ARCH; API; DB; AC map |
+| P3-REQ-M04-010 | M04 | phase3-design/P3-M04.md; ARCH; API; DB; AC map |
+| P3-REQ-M04-011 | M04 | phase3-design/P3-M04.md; ARCH; API; DB; AC map |
+| P3-REQ-M04-012 | M04 | phase3-design/P3-M04.md; ARCH; API; DB; AC map |
+| P3-REQ-M04-013 | M04 | phase3-design/P3-M04.md; ARCH; API; DB; AC map |
+| P3-REQ-M04-014 | M04 | phase3-design/P3-M04.md; ARCH; API; DB; AC map |
+| P3-REQ-M04-015 | M04 | phase3-design/P3-M04.md; ARCH; API; DB; AC map |
+| P3-REQ-M04-016 | M04 | phase3-design/P3-M04.md; ARCH; API; DB; AC map |
+| P3-REQ-M05-001 | M05 | phase3-design/P3-M05.md; ARCH; API; DB; AC map |
+| P3-REQ-M05-002 | M05 | phase3-design/P3-M05.md; ARCH; API; DB; AC map |
+| P3-REQ-M05-003 | M05 | phase3-design/P3-M05.md; ARCH; API; DB; AC map |
+| P3-REQ-M05-004 | M05 | phase3-design/P3-M05.md; ARCH; API; DB; AC map |
+| P3-REQ-M05-005 | M05 | phase3-design/P3-M05.md; ARCH; API; DB; AC map |
+| P3-REQ-M05-006 | M05 | phase3-design/P3-M05.md; ARCH; API; DB; AC map |
+| P3-REQ-M05-007 | M05 | phase3-design/P3-M05.md; ARCH; API; DB; AC map |
+| P3-REQ-M05-008 | M05 | phase3-design/P3-M05.md; ARCH; API; DB; AC map |
+| P3-REQ-M05-009 | M05 | phase3-design/P3-M05.md; ARCH; API; DB; AC map |
+| P3-REQ-M05-010 | M05 | phase3-design/P3-M05.md; ARCH; API; DB; AC map |
+| P3-REQ-M05-011 | M05 | phase3-design/P3-M05.md; ARCH; API; DB; AC map |
+| P3-REQ-M05-012 | M05 | phase3-design/P3-M05.md; ARCH; API; DB; AC map |
+| P3-REQ-M05-013 | M05 | phase3-design/P3-M05.md; ARCH; API; DB; AC map |
+| P3-REQ-M05-014 | M05 | phase3-design/P3-M05.md; ARCH; API; DB; AC map |
+| P3-REQ-M05-015 | M05 | phase3-design/P3-M05.md; ARCH; API; DB; AC map |
+| P3-REQ-M05-016 | M05 | phase3-design/P3-M05.md; ARCH; API; DB; AC map |
+| P3-REQ-M05-017 | M05 | phase3-design/P3-M05.md; ARCH; API; DB; AC map |
+| P3-REQ-M05-018 | M05 | phase3-design/P3-M05.md; ARCH; API; DB; AC map |
+| P3-REQ-M05-019 | M05 | phase3-design/P3-M05.md; ARCH; API; DB; AC map |
+| P3-REQ-M05-020 | M05 | phase3-design/P3-M05.md; ARCH; API; DB; AC map |
+| P3-REQ-M05-021 | M05 | phase3-design/P3-M05.md; ARCH; API; DB; AC map |
+| P3-REQ-M05-022 | M05 | phase3-design/P3-M05.md; ARCH; API; DB; AC map |
+| P3-REQ-M05-023 | M05 | phase3-design/P3-M05.md; ARCH; API; DB; AC map |
+| P3-REQ-M05-024 | M05 | phase3-design/P3-M05.md; ARCH; API; DB; AC map |
+| P3-REQ-M05-025 | M05 | phase3-design/P3-M05.md; ARCH; API; DB; AC map |
+| P3-REQ-M05-026 | M05 | phase3-design/P3-M05.md; ARCH; API; DB; AC map |
+| P3-REQ-M05-027 | M05 | phase3-design/P3-M05.md; ARCH; API; DB; AC map |
+| P3-REQ-M05-028 | M05 | phase3-design/P3-M05.md; ARCH; API; DB; AC map |
+| P3-REQ-M06-001 | M06 | phase3-design/P3-M06.md; ARCH; API; DB; AC map |
+| P3-REQ-M06-002 | M06 | phase3-design/P3-M06.md; ARCH; API; DB; AC map |
+| P3-REQ-M06-003 | M06 | phase3-design/P3-M06.md; ARCH; API; DB; AC map |
+| P3-REQ-M06-004 | M06 | phase3-design/P3-M06.md; ARCH; API; DB; AC map |
+| P3-REQ-M06-005 | M06 | phase3-design/P3-M06.md; ARCH; API; DB; AC map |
+| P3-REQ-M06-006 | M06 | phase3-design/P3-M06.md; ARCH; API; DB; AC map |
+| P3-REQ-M06-007 | M06 | phase3-design/P3-M06.md; ARCH; API; DB; AC map |
+| P3-REQ-M06-008 | M06 | phase3-design/P3-M06.md; ARCH; API; DB; AC map |
+| P3-REQ-M06-009 | M06 | phase3-design/P3-M06.md; ARCH; API; DB; AC map |
+| P3-REQ-M06-010 | M06 | phase3-design/P3-M06.md; ARCH; API; DB; AC map |
+| P3-REQ-M06-011 | M06 | phase3-design/P3-M06.md; ARCH; API; DB; AC map |
+| P3-REQ-M06-012 | M06 | phase3-design/P3-M06.md; ARCH; API; DB; AC map |
+| P3-REQ-M06-013 | M06 | phase3-design/P3-M06.md; ARCH; API; DB; AC map |
+| P3-REQ-M06-014 | M06 | phase3-design/P3-M06.md; ARCH; API; DB; AC map |
+| P3-REQ-M06-015 | M06 | phase3-design/P3-M06.md; ARCH; API; DB; AC map |
+| P3-REQ-M06-016 | M06 | phase3-design/P3-M06.md; ARCH; API; DB; AC map |
+| P3-REQ-M06-017 | M06 | phase3-design/P3-M06.md; ARCH; API; DB; AC map |
+| P3-REQ-M06-018 | M06 | phase3-design/P3-M06.md; ARCH; API; DB; AC map |
+| P3-REQ-M06-019 | M06 | phase3-design/P3-M06.md; ARCH; API; DB; AC map |
+| P3-REQ-M06-020 | M06 | phase3-design/P3-M06.md; ARCH; API; DB; AC map |
+| P3-REQ-M06-021 | M06 | phase3-design/P3-M06.md; ARCH; API; DB; AC map |
+| P3-REQ-M06-022 | M06 | phase3-design/P3-M06.md; ARCH; API; DB; AC map |
+| P3-REQ-M06-023 | M06 | phase3-design/P3-M06.md; ARCH; API; DB; AC map |
+| P3-REQ-M07-001 | M07 | phase3-design/P3-M07.md; ARCH; API; DB; AC map |
+| P3-REQ-M07-002 | M07 | phase3-design/P3-M07.md; ARCH; API; DB; AC map |
+| P3-REQ-M07-003 | M07 | phase3-design/P3-M07.md; ARCH; API; DB; AC map |
+| P3-REQ-M07-004 | M07 | phase3-design/P3-M07.md; ARCH; API; DB; AC map |
+| P3-REQ-M07-005 | M07 | phase3-design/P3-M07.md; ARCH; API; DB; AC map |
+| P3-REQ-M07-006 | M07 | phase3-design/P3-M07.md; ARCH; API; DB; AC map |
+| P3-REQ-M07-007 | M07 | phase3-design/P3-M07.md; ARCH; API; DB; AC map |
+| P3-REQ-M07-008 | M07 | phase3-design/P3-M07.md; ARCH; API; DB; AC map |
+| P3-REQ-M07-009 | M07 | phase3-design/P3-M07.md; ARCH; API; DB; AC map |
+| P3-REQ-M07-010 | M07 | phase3-design/P3-M07.md; ARCH; API; DB; AC map |
+| P3-REQ-M07-011 | M07 | phase3-design/P3-M07.md; ARCH; API; DB; AC map |
+| P3-REQ-M07-012 | M07 | phase3-design/P3-M07.md; ARCH; API; DB; AC map |
+| P3-REQ-M07-013 | M07 | phase3-design/P3-M07.md; ARCH; API; DB; AC map |
+| P3-REQ-M07-014 | M07 | phase3-design/P3-M07.md; ARCH; API; DB; AC map |
+| P3-REQ-M07-015 | M07 | phase3-design/P3-M07.md; ARCH; API; DB; AC map |
+| P3-REQ-M07-016 | M07 | phase3-design/P3-M07.md; ARCH; API; DB; AC map |
+| P3-REQ-M07-017 | M07 | phase3-design/P3-M07.md; ARCH; API; DB; AC map |
+| P3-REQ-M07-018 | M07 | phase3-design/P3-M07.md; ARCH; API; DB; AC map |
+| P3-REQ-M07-019 | M07 | phase3-design/P3-M07.md; ARCH; API; DB; AC map |
+| P3-REQ-M07-020 | M07 | phase3-design/P3-M07.md; ARCH; API; DB; AC map |
+| P3-REQ-M07-021 | M07 | phase3-design/P3-M07.md; ARCH; API; DB; AC map |
+| P3-REQ-M07-022 | M07 | phase3-design/P3-M07.md; ARCH; API; DB; AC map |
+| P3-REQ-M08-001 | M08 | phase3-design/P3-M08.md; ARCH; API; DB; AC map |
+| P3-REQ-M08-002 | M08 | phase3-design/P3-M08.md; ARCH; API; DB; AC map |
+| P3-REQ-M08-003 | M08 | phase3-design/P3-M08.md; ARCH; API; DB; AC map |
+| P3-REQ-M08-004 | M08 | phase3-design/P3-M08.md; ARCH; API; DB; AC map |
+| P3-REQ-M08-005 | M08 | phase3-design/P3-M08.md; ARCH; API; DB; AC map |
+| P3-REQ-M08-006 | M08 | phase3-design/P3-M08.md; ARCH; API; DB; AC map |
+| P3-REQ-M08-007 | M08 | phase3-design/P3-M08.md; ARCH; API; DB; AC map |
+| P3-REQ-M08-008 | M08 | phase3-design/P3-M08.md; ARCH; API; DB; AC map |
+| P3-REQ-M08-009 | M08 | phase3-design/P3-M08.md; ARCH; API; DB; AC map |
+| P3-REQ-M08-010 | M08 | phase3-design/P3-M08.md; ARCH; API; DB; AC map |
+| P3-REQ-M08-011 | M08 | phase3-design/P3-M08.md; ARCH; API; DB; AC map |
+| P3-REQ-M08-012 | M08 | phase3-design/P3-M08.md; ARCH; API; DB; AC map |
+| P3-REQ-M08-013 | M08 | phase3-design/P3-M08.md; ARCH; API; DB; AC map |
+| P3-REQ-M08-014 | M08 | phase3-design/P3-M08.md; ARCH; API; DB; AC map |
+| P3-REQ-M08-015 | M08 | phase3-design/P3-M08.md; ARCH; API; DB; AC map |
+| P3-REQ-M08-016 | M08 | phase3-design/P3-M08.md; ARCH; API; DB; AC map |
+| P3-REQ-M08-017 | M08 | phase3-design/P3-M08.md; ARCH; API; DB; AC map |
+| P3-REQ-M08-018 | M08 | phase3-design/P3-M08.md; ARCH; API; DB; AC map |
+| P3-REQ-M08-019 | M08 | phase3-design/P3-M08.md; ARCH; API; DB; AC map |
+| P3-REQ-M08-020 | M08 | phase3-design/P3-M08.md; ARCH; API; DB; AC map |
+| P3-REQ-M08-021 | M08 | phase3-design/P3-M08.md; ARCH; API; DB; AC map |
+| P3-REQ-M08-022 | M08 | phase3-design/P3-M08.md; ARCH; API; DB; AC map |
+| P3-REQ-M08-023 | M08 | phase3-design/P3-M08.md; ARCH; API; DB; AC map |
+
+**TECHNICAL_REQUIREMENT_COVERAGE = 100%** (208/208 requirements referenced in design docs).
