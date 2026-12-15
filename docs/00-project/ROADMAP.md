@@ -1,7 +1,7 @@
 # Roadmap
 
 > **Status:** Draft (delivery order aligned to completed / next sprints)
-> **Last updated:** 2026-11-17 (develop @ `e447c0f` = PR #68 MERGED atop GPS hub `f3c4c44`; engineering completion package prepared; S05–S07/S12 Owner acceptance **PENDING**; G4/G5/U03 **BLOCKED**; production **NOT_AUTHORIZED**; [PHASE2_ENGINEERING_COMPLETION_2026-11-17.md](PHASE2_ENGINEERING_COMPLETION_2026-11-17.md))
+> **Last updated:** 2026-12-15 (S00.2: Phase 3 owner packages 10/10 recorded for design-prep on docs branch from `origin/develop` @ `013a4c4` — **implementation NOT authorized**; S05–S07/S12 Owner acceptance **PENDING**; G4/G5/U03 **BLOCKED**; production **NOT_AUTHORIZED**; see [PHASE3_BASELINE_RECONCILIATION.md](PHASE3_BASELINE_RECONCILIATION.md))
 > **Phase 2 product scope:** [ADR-0020](../10-decisions/ADR-0020-FULL-PHASE2-OPERATIONAL-SCOPE.md) (Full Phase 2 Operational Scope Adoption). Matrix: [PHASE2_SCOPE_MATRIX.md](PHASE2_SCOPE_MATRIX.md). Reconciliation: [PHASE2_SCOPE_RECONCILIATION.md](PHASE2_SCOPE_RECONCILIATION.md).
 > **Status vocabulary (S08-D09):** distinguish **Implemented** / **Merged** / **Tested** / **Owner Accepted** — merge ≠ automatic Owner acceptance.
 
@@ -93,17 +93,23 @@ Transportation business rules for S01–S02 remain ADR-0018. GPS is **product-in
 
 Sprint closure rules: ADR-0020 §9 + [DEFINITION_OF_DONE.md](DEFINITION_OF_DONE.md). Sprint 0 is governance alignment only — **not closed as a delivery sprint**.
 
-## Later — Phase 3 / Future Vision (NOT part of the MVP; NOT in Full Phase 2 unless a later CR says so)
+## Later — Phase 3 / Intelligence & Control
 
-See [OUT_OF_SCOPE.md](OUT_OF_SCOPE.md) for the deferred list. Representative exclusions: native/pilgrim mobile apps, full finance/accounting, advanced SOS/crisis suite, advanced command center, AI/predictive analytics, government integrations, full offline platform mode, full dynamic builders.
+> **2026-12-16 (S00.4):** Owner **approved final Phase 3 Scope Freeze** (10 packages · 92 decisions · 208 requirements · 63 ACs · 8 modules). Record: [PHASE3_SCOPE_FREEZE_APPROVED.md](PHASE3_SCOPE_FREEZE_APPROVED.md).  
+> **Technical design documentation** authorized; **implementation / migrations / production / push / merge:** **NOT authorized**.  
+> Index: [PHASE3_OWNER_APPROVAL.md](PHASE3_OWNER_APPROVAL.md) · [CHANGE_REQUEST_PHASE3_INTELLIGENCE_AND_CONTROL.md](CHANGE_REQUEST_PHASE3_INTELLIGENCE_AND_CONTROL.md) · [PHASE3_SCOPE_MATRIX.md](PHASE3_SCOPE_MATRIX.md) · [PHASE3_SCOPE_FREEZE_APPROVED.md](PHASE3_SCOPE_FREEZE_APPROVED.md)
 
-**GPS / live tracking:** in Phase 2 product scope (ADR-0021). G0–G3 foundation plus multi-provider Integration Hub (PR #66) and auth permission-refresh (PR #68) are **delivered** (DEMO + fail-closed outbound). **G4 Live** and **G5 retention** remain **BLOCKED Phase 2 carryover** — do **not** relocate them to Phase 3. Do not treat DEMO/simulator as Live. Pilgrim mobile GPS/SOS remain Phase 3.
+Approved product direction (not implemented): P3-M01 Dynamic Configuration · P3-M02 Operational Finance · P3-M03 Emergency · P3-M04 Operations Room · P3-M05 Pilgrim Portal **PWA** (no native apps) · P3-M06 Offline/Sync · P3-M07 Command & Control (extends Executive Dashboard) · P3-M08 AI Decision Support.
 
-Authentication-related future items (not Sprint 005): MFA, SSO, email verification, Bearer/PAT login for mobile, `logout-all`.
+Still excluded unless a later Owner/CR says otherwise: native store apps · full statutory double-entry / live ZATCA / live bank · unauthorized live government integrations · microservices split · unrestricted low-code builders.
+
+**GPS / live tracking:** in Phase 2 product scope (ADR-0021). G0–G3 foundation plus multi-provider Integration Hub (PR #66) and auth permission-refresh (PR #68) are **delivered** (DEMO + fail-closed outbound). **G4 Live** and **G5 retention** remain **BLOCKED Phase 2 carryover** — do **not** relocate them to Phase 3. Do not treat DEMO/simulator as Live. Pilgrim Portal SOS/location are Phase 3 product direction (design prep only until implementation is authorized).
+
+Authentication-related future items (not Sprint 005): MFA, SSO, email verification, Bearer/PAT login for mobile staff, `logout-all`. Pilgrim phone+OTP is Phase 3 direction (package 06) — not Sprint 005.
 
 ## Rules
 
-- Nothing in the Phase 3 / “Later” section may be implemented during MVP or Phase 2 without a new approved Change Request.
+- Phase 3 **application implementation** still requires a separate Owner implementation authorization after scope freeze and design approval. Design-prep documentation is covered by [CHANGE_REQUEST_PHASE3_INTELLIGENCE_AND_CONTROL.md](CHANGE_REQUEST_PHASE3_INTELLIGENCE_AND_CONTROL.md).
 - Moving an item into the MVP “Now” list requires an approved Change Request and an update to [MVP_SCOPE.md](MVP_SCOPE.md).
 - Phase 2 does not expand the 21-module MVP.
 - Product-scope approval (ADR-0020) is not implementation authorization for S04–S10 code without stream design and engineering change control.
