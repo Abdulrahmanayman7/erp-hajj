@@ -1,7 +1,7 @@
 # Roadmap
 
 > **Status:** Draft (delivery order aligned to completed / next sprints)
-> **Last updated:** 2026-12-16 (S00.5: Phase 3 technical design **conditionally approved**; sprint planning docs pending Owner review — **implementation NOT authorized**; S05–S07/S12 Owner acceptance **PENDING**; G4/G5/U03 **BLOCKED**; production **NOT_AUTHORIZED**; see [PHASE3_TECHNICAL_DESIGN_APPROVAL.md](PHASE3_TECHNICAL_DESIGN_APPROVAL.md))
+> **Last updated:** 2026-12-16 (S00.5 closure: 15-sprint plan approval conditions satisfied; S01 technically READY — **implementation NOT authorized**; S05–S07/S12 Owner acceptance **PENDING**; G4/G5/U03 **BLOCKED**; production **NOT_AUTHORIZED**; see [PHASE3_SPRINT_PLAN_APPROVAL.md](PHASE3_SPRINT_PLAN_APPROVAL.md))
 > **Phase 2 product scope:** [ADR-0020](../10-decisions/ADR-0020-FULL-PHASE2-OPERATIONAL-SCOPE.md) (Full Phase 2 Operational Scope Adoption). Matrix: [PHASE2_SCOPE_MATRIX.md](PHASE2_SCOPE_MATRIX.md). Reconciliation: [PHASE2_SCOPE_RECONCILIATION.md](PHASE2_SCOPE_RECONCILIATION.md).
 > **Status vocabulary (S08-D09):** distinguish **Implemented** / **Merged** / **Tested** / **Owner Accepted** — merge ≠ automatic Owner acceptance.
 
@@ -96,8 +96,8 @@ Sprint closure rules: ADR-0020 §9 + [DEFINITION_OF_DONE.md](DEFINITION_OF_DONE.
 ## Later — Phase 3 / Intelligence & Control
 
 > **2026-12-16 (S00.4):** Owner **approved final Phase 3 Scope Freeze** (10 packages · 92 decisions · 208 requirements · 63 ACs · 8 modules). Record: [PHASE3_SCOPE_FREEZE_APPROVED.md](PHASE3_SCOPE_FREEZE_APPROVED.md).  
-> **2026-12-16 (S00.5):** Owner **conditionally approved** S00.4 technical design (deferred engineering details must close before affected sprint implementation). Sprint planning pending Owner review — **implementation / migrations / production / push / merge:** **NOT authorized**. Records: [PHASE3_TECHNICAL_DESIGN_APPROVAL.md](PHASE3_TECHNICAL_DESIGN_APPROVAL.md) · [PHASE3_DEFERRED_DESIGN_REGISTER.md](PHASE3_DEFERRED_DESIGN_REGISTER.md).  
-> Index: [PHASE3_OWNER_APPROVAL.md](PHASE3_OWNER_APPROVAL.md) · [CHANGE_REQUEST_PHASE3_INTELLIGENCE_AND_CONTROL.md](CHANGE_REQUEST_PHASE3_INTELLIGENCE_AND_CONTROL.md) · [PHASE3_SCOPE_MATRIX.md](PHASE3_SCOPE_MATRIX.md) · [PHASE3_SCOPE_FREEZE_APPROVED.md](PHASE3_SCOPE_FREEZE_APPROVED.md)
+> **2026-12-16 (S00.5):** Technical design **conditionally approved**. **15-sprint plan** conditionally approved with conditions satisfied (deps/CPM corrected; S01 gaps closed). Records: [PHASE3_SPRINT_PLAN_APPROVAL.md](PHASE3_SPRINT_PLAN_APPROVAL.md) · [PHASE3_TECHNICAL_DESIGN_APPROVAL.md](PHASE3_TECHNICAL_DESIGN_APPROVAL.md). **Implementation / migrations / production / push / merge:** **NOT authorized**.  
+> Index: [PHASE3_OWNER_APPROVAL.md](PHASE3_OWNER_APPROVAL.md) · [CHANGE_REQUEST_PHASE3_INTELLIGENCE_AND_CONTROL.md](CHANGE_REQUEST_PHASE3_INTELLIGENCE_AND_CONTROL.md) · [PHASE3_SCOPE_MATRIX.md](PHASE3_SCOPE_MATRIX.md) · [PHASE3_SCOPE_FREEZE_APPROVED.md](PHASE3_SCOPE_FREEZE_APPROVED.md) · [PHASE3_DOCUMENTATION_INTEGRATION_PROCEDURE.md](PHASE3_DOCUMENTATION_INTEGRATION_PROCEDURE.md)
 
 Approved product direction (not implemented): P3-M01 Dynamic Configuration · P3-M02 Operational Finance · P3-M03 Emergency · P3-M04 Operations Room · P3-M05 Pilgrim Portal **PWA** (no native apps) · P3-M06 Offline/Sync · P3-M07 Command & Control (extends Executive Dashboard) · P3-M08 AI Decision Support.
 

@@ -6,11 +6,11 @@
 
 | Gap ID | Module | Missing detail | Affected (representative) | Sprint | Blocks sprint entry | Blocks implementation | Blocks release | Evidence required |
 |---|---|---|---|---|---|---|---|---|
-| P3-GAP-001 | Shared | Event payload JSON schemas for catalogued events | Event catalog; G012 | P3-S01 | YES | YES | NO | Schema doc + review |
-| P3-GAP-002 | Shared | Idempotency-Key storage schema + TTL | Shared contracts; payments/SOS/sync | P3-S01 | YES | YES | NO | DDL + API notes |
-| P3-GAP-003 | Shared | Feature activation flag naming + storage | Module activation | P3-S01 | YES | YES | NO | Flag registry |
-| P3-GAP-004 | Shared | Notification port signatures + delivery status enum | Notifications | P3-S01 | YES | YES | NO | Interface doc |
-| P3-GAP-034 | Shared | Tenant/season index conventions for every new table | All NEW tables | P3-S01 | YES | YES | NO | Convention checklist |
+| P3-GAP-001 | Shared | Event payload JSON schemas for catalogued events | Event catalog; G012 | P3-S01 | CLOSED | CLOSED | NO | [P3-S01/GAP_CLOSURE.md](phase3-sprints/P3-S01/GAP_CLOSURE.md) + SHARED_CONTRACTS |
+| P3-GAP-002 | Shared | Idempotency-Key storage schema + TTL | Shared contracts; payments/SOS/sync | P3-S01 | CLOSED | CLOSED | NO | P3-S01/DATABASE.md + API_AND_INTERNAL_CONTRACTS |
+| P3-GAP-003 | Shared | Feature activation flag naming + storage | Module activation | P3-S01 | CLOSED | CLOSED | NO | P3-S01/DATABASE.md + SHARED_CONTRACTS |
+| P3-GAP-004 | Shared | Notification port signatures + delivery status enum | Notifications | P3-S01 | CLOSED | CLOSED | NO | P3-S01/SHARED_CONTRACTS.md |
+| P3-GAP-034 | Shared | Tenant/season index conventions for every new table | All NEW tables | P3-S01 | CLOSED | CLOSED | NO | P3-S01/SHARED_CONTRACTS.md §indexes |
 | P3-GAP-005 | M01 | Per-column DDL for `dyn_*` + FK/unique/index | M01 tables | P3-S02 | YES | YES | NO | Column sheets |
 | P3-GAP-006 | M01 | Config publish API request/response schemas | Config APIs | P3-S02 | YES | YES | NO | Contract doc |
 | P3-GAP-007 | M01 | Protected settings deny-list registry | Config invariants | P3-S02 | YES | YES | NO | Machine-readable list |
@@ -43,7 +43,7 @@
 | P3-GAP-032 | Shared | Numeric perf budgets (Hostinger assumptions) | Perf | P3-S14 | NO | YES | YES | Budget table |
 | P3-GAP-033 | Shared | Release evidence pack templates | Release | P3-S15 | NO | NO | YES | Templates |
 
-**DEFERRED_DESIGN_GAPS = 36** · **DEFERRED_DESIGN_GAPS_ASSIGNED = 36**
+**TOTAL_REGISTERED_GAPS = 36** · **CLOSED (S01) = 5** · **REMAINING_OPEN = 31** · **ALL OPEN GAPS ASSIGNED = 31/31**
 
 ## Mandatory categories covered
 
