@@ -26,7 +26,8 @@
 
 ## Phase 3
 
-Phase 3 / OUT_OF_SCOPE items remain **deferred**. They are **not** a substitute for closing the carryovers above.
+Phase 3 product direction is Owner-approved for **documentation/design preparation** (2026-12-15) — see [PHASE3_OWNER_APPROVAL.md](PHASE3_OWNER_APPROVAL.md) and [PHASE3_CARRYOVER_REGISTER.md](PHASE3_CARRYOVER_REGISTER.md).  
+Phase 3 is **not** a substitute for closing the Phase 2 carryovers above. **G4/G5 must not be relocated to Phase 3.** Implementation remains unauthorized.
 
 ## PR sequencing note
 

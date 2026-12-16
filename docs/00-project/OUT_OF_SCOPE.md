@@ -1,8 +1,8 @@
 # Out of Scope
 
-> **Status:** Approved (amended 2026-10-29 for Full Phase 2 product scope)
-> **Last updated:** 2026-10-29
-> **Related:** [ADR-0020](../10-decisions/ADR-0020-FULL-PHASE2-OPERATIONAL-SCOPE.md) · [PHASE2_SCOPE_RECONCILIATION.md](PHASE2_SCOPE_RECONCILIATION.md) · [CHANGE_REQUEST_PHASE2_FOUNDATION.md](CHANGE_REQUEST_PHASE2_FOUNDATION.md)
+> **Status:** Approved (amended 2026-10-29 for Full Phase 2 product scope; amended 2026-12-15 for Phase 3 owner packages — design prep only)
+> **Last updated:** 2026-12-15
+> **Related:** [ADR-0020](../10-decisions/ADR-0020-FULL-PHASE2-OPERATIONAL-SCOPE.md) · [PHASE2_SCOPE_RECONCILIATION.md](PHASE2_SCOPE_RECONCILIATION.md) · [CHANGE_REQUEST_PHASE2_FOUNDATION.md](CHANGE_REQUEST_PHASE2_FOUNDATION.md) · [CHANGE_REQUEST_PHASE3_INTELLIGENCE_AND_CONTROL.md](CHANGE_REQUEST_PHASE3_INTELLIGENCE_AND_CONTROL.md)
 
 ## Purpose
 
@@ -31,35 +31,34 @@ Items below that now sit **inside** that product scope are **not** “out of Pha
 
 ## Phase 3 / Future Scope (not in the MVP; not in Full Phase 2 product scope)
 
+> **Amendment 2026-12-15 / freeze 2026-12-16:** Owner packages 01–10 and **final Scope Freeze** approve Phase 3 product scope for documentation and technical design — [PHASE3_SCOPE_FREEZE_APPROVED.md](PHASE3_SCOPE_FREEZE_APPROVED.md).  
+> Items in Phase 3 product direction must still **not be implemented** until a separate implementation authorization. See [PHASE3_SCOPE_MATRIX.md](PHASE3_SCOPE_MATRIX.md).
+
 ### Mobile and external users
 
-- Android application
-- iOS application
-- Pilgrim application (تطبيق الحجاج) — Phase 2 may hold **staff-facing** pilgrim **records** and workflows; a pilgrim-facing app remains out
-- Pilgrim-app operational QR / SOS tied to that app
+- **Native** Android / iOS applications, Capacitor, Flutter, React Native, and store publishing — **remain out** (Owner package 06: Pilgrim Portal is a **PWA inside the existing web stack**)
+- Pilgrim Portal / PWA / pilgrim QR / SOS — **Phase 3 product direction** (design prep only; not Phase 2; not implemented by this amendment)
+- Phase 2 may hold **staff-facing** pilgrim **records** and workflows (unchanged)
 
-### Operations domains (remain deferred)
+### Operations domains
 
-- Full financial management / accounting platform
-- Advanced emergency and crisis management (beyond any narrowly scoped Phase 2 complaint/risk module design)
-- Full / advanced Command and Control Center
-- Smart GPS wristbands
-- Health monitoring
+- **Full statutory** financial accounting / tax filings / live bank / live ZATCA — **remain out**
+- **Operational** financial management (Owner package 03) — **Phase 3 product direction** (not implemented yet)
+- Emergency / crisis suite, Operations Room, Command & Control extensions — **Phase 3 product direction** (not implemented yet; risks/complaints remain Phase 2 registers)
+- Smart GPS wristbands — remain out
+- Health monitoring platforms — remain out (medical fields inside emergencies are tightly ACL’d if built later)
 
 ### Intelligence and integrations
 
-- Artificial intelligence
-- Predictive analytics
-- Ministry of Hajj integrations
-- Other government integrations
+- AI / predictive analytics / decision support — **Phase 3 product direction** (package 09); paid providers need separate authorization; no autonomous critical actions
+- Ministry of Hajj / other **live** government integrations — **remain out** until a later CR (prepare-only per package 01)
 
 ### Platform capabilities
 
-- Full offline mode as a **platform** capability (a later Accommodation field-operations slice may be designed under module 18 rules; it is not platform-wide offline and is not assumed implemented)
-- Full dynamic form builder
-- Full dynamic module builder
-- Knowledge management
-- Policies and procedures module (as a standalone advanced platform product)
+- Shared offline/sync capability (staff + pilgrim allowlists) — **Phase 3 product direction** (package 07); not assumed implemented
+- **Bounded** dynamic configuration / forms / custom fields (package 02) — **Phase 3 product direction**; **unrestricted** low-code / executable builders / full dynamic module builders — **remain out**
+- Knowledge management — remain out
+- Policies and procedures module (standalone advanced platform product) — remain out
 
 ### GPS and live tracking (special case — not “done”, not silently in S10)
 
@@ -85,9 +84,10 @@ The following were historically listed as outside the **Foundation delivery** Ph
 
 ## Rules
 
-- Phase 3 items above require an approved **Change Request** before design or code.
+- Phase 3 **implementation** requires the Phase 3 CR **plus** a separate Owner implementation authorization after scope freeze/design approval. Design-prep docs are authorized by [CHANGE_REQUEST_PHASE3_INTELLIGENCE_AND_CONTROL.md](CHANGE_REQUEST_PHASE3_INTELLIGENCE_AND_CONTROL.md).
 - Never describe Phase 3 items as part of the current MVP or as **delivered** Phase 2.
 - Never describe S04–S10 as implemented merely because they are in product scope.
-- The API must not be shaped speculatively around Phase 3 features.
+- The API must not be shaped speculatively around Phase 3 features **in application code** until implementation is authorized; design docs may propose contracts.
 - Phase 2 module docs must not invent GPS vendors, finance ledgers, or pilgrim-app contracts.
 - Moving work into the MVP requires updating [MVP_SCOPE.md](MVP_SCOPE.md).
+- G4/G5 remain Phase 2 carryover and must not be relocated into Phase 3 ownership.
