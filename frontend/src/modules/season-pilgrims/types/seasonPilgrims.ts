@@ -7,6 +7,9 @@ export type SeasonPilgrimStatus =
 export interface SeasonPilgrimRef {
   id: number
   full_name: string
+  nationality?: string | null
+  city?: string | null
+  identity_document_number?: string | null
 }
 
 export interface SeasonProgramRef {

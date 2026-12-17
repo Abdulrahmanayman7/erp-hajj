@@ -186,6 +186,7 @@ final class PermissionCatalog
             ['name' => 'pilgrims.update', 'display_name' => 'تحديث بيانات حاج', 'module' => 'pilgrims', 'description' => 'تصحيح بيانات الهوية الحالية للحاج'],
             ['name' => 'pilgrims.delete', 'display_name' => 'حذف حاج', 'module' => 'pilgrims', 'description' => 'حذف حاج لا يملك مشاركات موسمية'],
             ['name' => 'pilgrims.manage_identity_documents', 'display_name' => 'إدارة وثائق الهوية', 'module' => 'pilgrims', 'description' => 'إضافة وتعديل وحذف وثائق هوية الحاج'],
+            ['name' => 'pilgrims.import', 'display_name' => 'استيراد الحجاج من Excel', 'module' => 'pilgrims', 'description' => 'استيراد شيت توزيع الحجاج على المشرفين وربطهم بموسم مختار'],
 
             ['name' => 'season_pilgrims.view', 'display_name' => 'عرض مشاركات الحجاج', 'module' => 'season_pilgrims', 'description' => 'عرض مشاركات الحجاج في الموسم ولقطات الهوية'],
             ['name' => 'season_pilgrims.register', 'display_name' => 'تسجيل حاج في الموسم', 'module' => 'season_pilgrims', 'description' => 'إضافة حاج إلى الموسم بحالة مسجل'],

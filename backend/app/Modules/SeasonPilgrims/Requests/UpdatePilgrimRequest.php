@@ -22,6 +22,8 @@ class UpdatePilgrimRequest extends FormRequest
             'full_name' => ['sometimes', 'required', 'string', 'max:255'],
             'gender' => ['sometimes', 'nullable', 'string', Rule::in(PilgrimGender::values())],
             'nationality' => ['sometimes', 'nullable', 'string', 'regex:/^[A-Za-z]{2,3}$/'],
+            'city' => ['sometimes', 'nullable', 'string', 'max:120'],
+            'date_of_birth' => ['sometimes', 'nullable', 'date', 'before:today'],
             'phone' => ['sometimes', 'nullable', 'string', 'max:32'],
             'notes' => ['sometimes', 'nullable', 'string', 'max:5000'],
         ];

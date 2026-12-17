@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\DB;
  */
 final class UpdatePilgrim
 {
-    private const FIELDS = ['full_name', 'gender', 'nationality', 'phone', 'notes'];
+    private const FIELDS = ['full_name', 'gender', 'nationality', 'city', 'date_of_birth', 'phone', 'notes'];
 
     public function __construct(
         private readonly TenantContext $tenantContext,
@@ -67,6 +67,8 @@ final class UpdatePilgrim
             'full_name' => $pilgrim->full_name,
             'gender' => $pilgrim->gender?->value,
             'nationality' => $pilgrim->nationality,
+            'city' => $pilgrim->city,
+            'date_of_birth' => $pilgrim->date_of_birth?->toDateString(),
             'phone' => $pilgrim->phone,
             'notes' => $pilgrim->notes,
         ];

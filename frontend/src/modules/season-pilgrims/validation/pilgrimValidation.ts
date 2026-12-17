@@ -4,6 +4,8 @@ export interface PilgrimFieldErrors {
   full_name?: string
   gender?: string
   nationality?: string
+  city?: string
+  date_of_birth?: string
   phone?: string
   notes?: string
 }
@@ -26,6 +28,17 @@ export function validatePilgrimForm(form: PilgrimFormState): PilgrimFieldErrors 
   const nationality = form.nationality.trim()
   if (nationality && !NATIONALITY_RE.test(nationality)) {
     errors.nationality = 'format'
+  }
+
+  if (form.city.trim().length > 120) {
+    errors.city = 'max'
+  }
+
+  if (form.date_of_birth.trim()) {
+    const dob = new Date(form.date_of_birth)
+    if (Number.isNaN(dob.getTime()) || dob >= new Date()) {
+      errors.date_of_birth = 'invalid'
+    }
   }
 
   if (form.phone.trim().length > 32) {
@@ -83,6 +96,8 @@ export function emptyPilgrimForm(): PilgrimFormState {
     full_name: '',
     gender: '',
     nationality: '',
+    city: '',
+    date_of_birth: '',
     phone: '',
     notes: '',
   }

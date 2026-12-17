@@ -537,6 +537,8 @@ final class AuthorizationSecurityEvent
 
     public const PILGRIM_CREATED = 'PILGRIM_CREATED';
 
+    public const PILGRIM_IMPORT_COMPLETED = 'PILGRIM_IMPORT_COMPLETED';
+
     public const PILGRIM_UPDATED = 'PILGRIM_UPDATED';
 
     public const PILGRIM_DELETED = 'PILGRIM_DELETED';
