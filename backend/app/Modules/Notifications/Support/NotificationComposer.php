@@ -266,6 +266,10 @@ final class NotificationComposer
                 'title' => 'تنبيه تشغيلي: تجاوز مهلة شكوى',
                 'body' => $this->clip($number !== '' ? "الشكوى {$number} تجاوزت مهلة المعالجة المعتمدة." : 'إحدى الشكاوى تجاوزت مهلة المعالجة المعتمدة.'),
             ],
+            NotificationType::Phase3Generic => [
+                'title' => $title !== '' ? mb_substr($title, 0, 255) : 'إشعار تشغيلي',
+                'body' => $this->clip($this->str($context['body'] ?? null) !== '' ? $this->str($context['body'] ?? null) : null),
+            ],
         };
     }
 
