@@ -4,7 +4,9 @@ use App\Core\Auth\Exceptions\AuthException;
 use App\Core\Auth\Middleware\EnsureUserIsActive;
 use App\Core\Authorization\Exceptions\AuthorizationDomainException;
 use App\Core\Shared\ApiResponse;
+use App\Core\Shared\Exceptions\Phase3DomainException;
 use App\Core\Shared\Middleware\AssignCorrelationId;
+use App\Core\Shared\Middleware\HandlePhase3Idempotency;
 use App\Core\Tenancy\Middleware\EnsurePlatformUser;
 use App\Core\Tenancy\Middleware\EnsureTenantIsActive;
 use App\Core\Tenancy\Middleware\EnterPlatformContext;
@@ -48,6 +50,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withCommands([
         __DIR__.'/../app/Core/Authorization/Console',
+        __DIR__.'/../app/Core/Shared/Console',
         __DIR__.'/../app/Core/Demo/Console',
         __DIR__.'/../app/Modules/Contracts/Console',
         __DIR__.'/../app/Modules/Notifications/Console',
@@ -73,6 +76,8 @@ return Application::configure(basePath: dirname(__DIR__))
             'platform.user' => EnsurePlatformUser::class,
             'platform.context' => EnterPlatformContext::class,
             'season.context' => ResolveSeasonContext::class,
+            'idempotency.optional' => HandlePhase3Idempotency::class.':optional',
+            'idempotency.required' => HandlePhase3Idempotency::class.':required',
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
@@ -121,6 +126,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->render(fn (NotificationDomainException $e): JsonResponse => $e->render());
         $exceptions->render(fn (SettingsDomainException $e): JsonResponse => $e->render());
         $exceptions->render(fn (PlatformDomainException $e): JsonResponse => $e->render());
+        $exceptions->render(fn (Phase3DomainException $e): JsonResponse => $e->render());
 
         $exceptions->render(function (AuthorizationException $e, Request $request): ?JsonResponse {
             if (! $request->is('api/*')) {
