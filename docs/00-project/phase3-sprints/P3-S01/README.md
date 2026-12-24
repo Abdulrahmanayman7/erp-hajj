@@ -21,6 +21,7 @@ Establish shared Phase 3 infrastructure (events, idempotency, feature flags, not
 | [API_AND_INTERNAL_CONTRACTS.md](API_AND_INTERNAL_CONTRACTS.md) | APIs + internal ports |
 | [TECHNICAL_READINESS.md](TECHNICAL_READINESS.md) | READY vs admin blockers |
 | [TEST_SCENARIOS.md](TEST_SCENARIOS.md) | Planned/executed tests |
+| [CI_VERIFICATION.md](CI_VERIFICATION.md) | Local vs remote MySQL 8 / concurrency CI procedure |
 | [EXECUTION_CHECKLIST.md](EXECUTION_CHECKLIST.md) | Ordered tasks |
 | [BACKLOG.md](BACKLOG.md) | Task list |
 | [DEPENDENCIES.md](DEPENDENCIES.md) | Deps |
@@ -39,4 +40,4 @@ No module business tables beyond shared support · No pilgrim OTP · No paid SMS
 
 ## Readiness
 
-**Technical:** READY · **Implementation authorized:** YES · **Locally implemented + verified:** YES · **Pushed / PR / Merged / Owner accepted / Released / Deployed:** NO
+**Technical:** READY · **Implementation authorized:** YES · **Locally implemented + verified:** YES · **Pushed / PR:** YES (`#84`) · **S01 MySQL remote CI:** PENDING hardening run · **Merged / Owner accepted / Released / Deployed:** NO

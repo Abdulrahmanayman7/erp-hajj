@@ -11,3 +11,5 @@
 | Style | `pint --dirty --test` | PASS |
 
 Unaffected Phase 2 modules were not fully re-run end-to-end in this local session; targeted shared-path regression above covers the S01 touchpoints (PermissionCatalog, AppServiceProvider, bootstrap exceptions, notifications composer/type).
+
+Remote CI previously ran Laravel SQLite, frontend, and the existing MySQL 8 regression job. S01 MySQL 8 + concurrency coverage is added by the dedicated job documented in [CI_VERIFICATION.md](CI_VERIFICATION.md). The new remote run is pending.

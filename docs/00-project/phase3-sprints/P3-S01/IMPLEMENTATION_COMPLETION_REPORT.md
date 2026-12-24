@@ -1,6 +1,6 @@
 # P3-S01 — Implementation Completion Report
 
-> Local implementation + verification only. **Not pushed · Not PR'd · Not merged · Not Owner-accepted · Not released · Not deployed.**
+> Implementation is on PR `#84`. **Not merged · Not Owner-accepted · Not released · Not deployed.** New S01 MySQL remote CI is pending the hardening run.
 
 ## Authorization
 
@@ -68,6 +68,8 @@ Rollback verified (SQLite + MySQL 8 disposable): drop both tables via `migrate:r
 - Disposable MySQL 8 verification used Docker (`mysql:8.0`) on host port `33117` with datadir under `backend/storage/framework/testing/phase3-mysql-s01/`. Host XAMPP MariaDB `3306` was **not** used for migrate/tests.
 - SMS / Web Push channels remain stubbed (`failed` / `channel_not_activated`).
 - Feature flag registry is intentionally small (`p3.finance.enabled`, `p3.emergency.sos`, `p3.pilgrim.portal`); enabling a flag does not expose unimplemented module routes.
+- Previous remote CI `50928567216` did not execute the S01 MySQL/concurrency suite. Dedicated CI coverage is documented in [CI_VERIFICATION.md](CI_VERIFICATION.md); the new remote run is pending.
+- After migrate on an existing environment, run `php artisan rbac:sync-tenant-owner-permissions` so tenant owners receive `phase3.features.view|manage`. Production execution requires separate authorization and has not been performed.
 - Remote CI / Owner acceptance / merge remain pending.
 
 ## Definition of Done (local)

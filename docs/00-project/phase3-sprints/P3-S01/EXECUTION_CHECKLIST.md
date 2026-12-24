@@ -29,5 +29,7 @@
 - [x] Branch `p3/s01-shared-technical-foundation` created from that baseline
 - [x] DoR re-validated
 - [x] Tasks 1–11 completed per local DoD
-- [ ] CI green (remote — pending push/PR authorization)
+- [x] Push / PR authorized (`#84`)
+- [ ] S01 MySQL 8 + concurrency remote CI green (hardening run pending)
+- [x] Existing Laravel / frontend / MySQL regression coverage preserved
 - [x] No scope expansion

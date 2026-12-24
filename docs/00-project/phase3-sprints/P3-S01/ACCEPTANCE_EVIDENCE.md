@@ -38,3 +38,5 @@ cd frontend
 npm test
 npm run type-check
 ```
+
+Remote S01 MySQL/concurrency verification is defined in [CI_VERIFICATION.md](CI_VERIFICATION.md). Local MySQL evidence does not replace the pending remote CI run.
