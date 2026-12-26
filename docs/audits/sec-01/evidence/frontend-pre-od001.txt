@@ -1,0 +1,372 @@
+---
+pid: 29700
+cwd: "D:\\erp-hajj-security\\frontend"
+command: "Set-Location D:\\erp-hajj-security\\frontend\nWrite-Output (\"FRONTEND_START=\" + (Get-Date -Format \"yyyy-MM-ddTHH:mm:ssK\"))\nWrite-Output \"=== npm ci ===\"\nnpm ci\nWrite-Output (\"NPM_CI_EXIT=\" + $LASTEXITCODE)\nWrite-Output \"=== npm run test ===\"\nnpm run test\nWrite-Output (\"VITEST_EXIT=\" + $LASTEXITCODE)\nWrite-Output \"=== npm run type-check ===\"\nnpm run type-check\nWrite-Output (\"TYPECHECK_EXIT=\" + $LASTEXITCODE)\nWrite-Output \"=== npm run build ===\"\nnpm run build\nWrite-Output (\"BUILD_EXIT=\" + $LASTEXITCODE)\nWrite-Output (\"FRONTEND_END=\" + (Get-Date -Format \"yyyy-MM-ddTHH:mm:ssK\"))\nif (Test-Path dist\\sw.js) { Write-Output \"SW_JS_PRESENT=YES\" } else { Write-Output \"SW_JS_PRESENT=NO\" }\n"
+title: "Clean npm install, Vitest, type-check, and production build"
+status: succeeded
+started_at: 2026-12-24T21:26:44.649Z
+running_for_ms: 136964   
+---
+FRONTEND_START=2026-12-24T23:26:45+02:00
+=== npm ci ===
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: '@babel/generator@8.0.0',
+npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+npm warn EBADENGINE }
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: '@babel/helper-string-parser@8.0.0',
+npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+npm warn EBADENGINE }
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: '@babel/helper-validator-identifier@8.0.4',
+npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+npm warn EBADENGINE }
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: '@babel/parser@8.0.4',
+npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+npm warn EBADENGINE }
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: '@babel/types@8.0.4',
+npm warn EBADENGINE   required: { node: '^22.18.0 || >=24.11.0' },
+npm warn EBADENGINE   current: { node: 'v22.14.0', npm: '10.9.2' }
+npm warn EBADENGINE }
+npm warn deprecated lucide-vue-next@1.0.0: Package deprecated. Please use @lucide/vue instead.
+
+added 151 packages, and audited 152 packages in 8s
+
+43 packages are looking for funding
+  run `npm fund` for details
+
+1 high severity vulnerability
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+NPM_CI_EXIT=0
+=== npm run test ===
+
+> frontend@0.0.0 pretest
+> node scripts/sync-pwa-version.mjs
+
+PWA sync complete: asset v=4, shell cache=erp-hajj-shell-v4
+
+> frontend@0.0.0 test
+> vitest run
+
+
+ RUN  v4.1.12 D:/erp-hajj-security/frontend
+
+
+ Test Files  138 passed (138)
+      Tests  770 passed (770)
+   Start at  23:26:55
+   Duration  73.19s (transform 4.32s, setup 0ms, import 17.13s, tests 4.60s, environment 92.68s)
+
+VITEST_EXIT=0
+=== npm run type-check ===
+
+> frontend@0.0.0 type-check
+> vue-tsc -b
+
+TYPECHECK_EXIT=0
+=== npm run build ===
+
+> frontend@0.0.0 prebuild
+> node scripts/sync-pwa-version.mjs
+
+PWA sync complete: asset v=4, shell cache=erp-hajj-shell-v4
+
+> frontend@0.0.0 build
+> vue-tsc -b && vite build
+
+vite v8.3.7 building client environment for production...
+transforming...
+✓ 2561 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                               2.75 kB │ gzip:   1.06 kB
+dist/assets/rafeea-logo-Btjj3Qyn.png                        174.17 kB
+dist/assets/hajj-mosque-visual-BDUT7f4_.png               1,808.79 kB
+dist/assets/LoginPage-C2eJbMnr.css                            0.45 kB │ gzip:   0.22 kB
+dist/assets/AppFormDrawer-Bl7kcekt.css                        1.99 kB │ gzip:   0.44 kB
+dist/assets/useAccommodationMutations-B14ULe1P.css            6.08 kB │ gzip:   1.45 kB
+dist/assets/GpsFleetMap-CxvNWvQG.css                         15.15 kB │ gzip:   6.39 kB
+dist/assets/index-CCO4qUnR.css                              141.57 kB │ gzip:  23.93 kB
+dist/assets/check-CIWIdGKE.js                                 0.12 kB │ gzip:   0.14 kB
+dist/assets/chevron-up-C8o9sHnV.js                            0.12 kB │ gzip:   0.14 kB
+dist/assets/chevron-right-DPaA_1iX.js                         0.13 kB │ gzip:   0.14 kB
+dist/assets/seasonRequest-Bi_iH0_5.js                         0.15 kB │ gzip:   0.15 kB
+dist/assets/seasonRequest-CIl_Mtnd.js                         0.15 kB │ gzip:   0.15 kB
+dist/assets/auth-MoIoHhKH.js                                  0.16 kB │ gzip:   0.14 kB
+dist/assets/arrow-left-DhfGEpDL.js                            0.16 kB │ gzip:   0.16 kB
+dist/assets/operations-esyuFVLn.js                            0.19 kB │ gzip:   0.16 kB
+dist/assets/rotate-ccw-B8TjSrL0.js                            0.20 kB │ gzip:   0.18 kB
+dist/assets/briefcase-DQ73k1nj.js                             0.22 kB │ gzip:   0.20 kB
+dist/assets/copy-DKx5voYR.js                                  0.23 kB │ gzip:   0.21 kB
+dist/assets/link-2-BeSOsrWp.js                                0.24 kB │ gzip:   0.20 kB
+dist/assets/arrow-left-right-Cp7_PNeZ.js                      0.24 kB │ gzip:   0.19 kB
+dist/assets/external-link-B2CnrpyZ.js                         0.25 kB │ gzip:   0.19 kB
+dist/assets/useDashboardQuery-GnlG0Ezg.js                     0.25 kB │ gzip:   0.20 kB
+dist/assets/eye-BvO5WFP3.js                                   0.25 kB │ gzip:   0.20 kB
+dist/assets/map-pin-B27hN_H9.js                               0.25 kB │ gzip:   0.22 kB
+dist/assets/barcode-ClY3W7It.js                               0.26 kB │ gzip:   0.17 kB
+dist/assets/pencil-DQn6Xu04.js                                0.27 kB │ gzip:   0.22 kB
+dist/assets/shield-check-CIA3OOad.js                          0.32 kB │ gzip:   0.25 kB
+dist/assets/tag-CIyLss1M.js                                   0.32 kB │ gzip:   0.24 kB
+dist/assets/save-C8AgOQlZ.js                                  0.32 kB │ gzip:   0.22 kB
+dist/assets/trash-2-Hl12_BmX.js                               0.32 kB │ gzip:   0.21 kB
+dist/assets/useDebouncedRef-F-voPkJy.js                       0.34 kB │ gzip:   0.24 kB
+dist/assets/message-square-text-CVBIW0CL.js                   0.34 kB │ gzip:   0.24 kB
+dist/assets/file-plus-corner-COrwvWqf.js                      0.34 kB │ gzip:   0.24 kB
+dist/assets/shield-alert-DMgBZzPQ.js                          0.35 kB │ gzip:   0.26 kB
+dist/assets/useSeasonsQuery-WzrddvPi.js                       0.37 kB │ gzip:   0.26 kB
+dist/assets/calendar-clock-aPje_BIZ.js                        0.37 kB │ gzip:   0.25 kB
+dist/assets/power-off-BGHHCeEy.js                             0.39 kB │ gzip:   0.25 kB
+dist/assets/PermissionGuard-C2AXu6jF.js                       0.41 kB │ gzip:   0.30 kB
+dist/assets/useRfqQuery-CWLXCOFm.js                           0.43 kB │ gzip:   0.26 kB
+dist/assets/useCategoriesQuery-B-g0OsCn.js                    0.44 kB │ gzip:   0.30 kB
+dist/assets/useGoodsReceiptQuery-ChI5nc4x.js                  0.45 kB │ gzip:   0.27 kB
+dist/assets/usePurchaseOrderQuery-B-8z6uq8.js                 0.45 kB │ gzip:   0.27 kB
+dist/assets/pilgrimGroupsApi-CbKaMxna.js                      0.46 kB │ gzip:   0.23 kB
+dist/assets/goodsReceiptsApi-CAxmvXjA.js                      0.51 kB │ gzip:   0.31 kB
+dist/assets/authValidation-g8Evo6Qa.js                        0.52 kB │ gzip:   0.24 kB
+dist/assets/useDecisionsQuery-CrbmN1pc.js                     0.61 kB │ gzip:   0.36 kB
+dist/assets/useWarehousesQuery-BoLcY3Cz.js                    0.61 kB │ gzip:   0.37 kB
+dist/assets/useInventoryBalancesQuery-Bx3Oa0Zi.js             0.64 kB │ gzip:   0.42 kB
+dist/assets/useMovementsQuery-DOiYZyGE.js                     0.64 kB │ gzip:   0.42 kB
+dist/assets/useGoodsReceiptMutations-JBpFJW9J.js              0.68 kB │ gzip:   0.29 kB
+dist/assets/categoriesApi-Bbo3rM14.js                         0.70 kB │ gzip:   0.36 kB
+dist/assets/seasonsApi-iVcWwpGO.js                            0.71 kB │ gzip:   0.34 kB
+dist/assets/usersApi-c0eM-bbm.js                              0.74 kB │ gzip:   0.36 kB
+dist/assets/categoriesApi-D4cbJhIZ.js                         0.75 kB │ gzip:   0.34 kB
+dist/assets/useFormDirty-BQevpOJq.js                          0.76 kB │ gzip:   0.46 kB
+dist/assets/ForbiddenPage-Cmr9QC4W.js                         0.79 kB │ gzip:   0.48 kB
+dist/assets/purchaseOrdersApi-BhPjUblr.js                     0.79 kB │ gzip:   0.40 kB
+dist/assets/warehousesApi-V5L6AVO8.js                         0.82 kB │ gzip:   0.37 kB
+dist/assets/useApi-CROJJdhE-WFUPZiuj.js                       0.83 kB │ gzip:   0.45 kB
+dist/assets/employeesApi-cL_0ey8I.js                          0.83 kB │ gzip:   0.36 kB
+dist/assets/pointsApi-DiOlWCfm.js                             0.86 kB │ gzip:   0.41 kB
+dist/assets/driversApi-5ZW2LHRm.js                            0.91 kB │ gzip:   0.41 kB
+dist/assets/demandGroupsApi-B_I6seXP.js                       0.92 kB │ gzip:   0.45 kB
+dist/assets/selectOptions-d66w5Jk4.js                         0.93 kB │ gzip:   0.41 kB
+dist/assets/AccessBlockedPage-CnlCkes3.js                     0.96 kB │ gzip:   0.58 kB
+dist/assets/AppPageHeader-DeXKx8fo.js                         0.98 kB │ gzip:   0.55 kB
+dist/assets/rfqApi-D62sWx20.js                                0.98 kB │ gzip:   0.42 kB
+dist/assets/breakdownsApi-DmeuHask.js                         1.01 kB │ gzip:   0.42 kB
+dist/assets/decisionsApi-wCxYUjfJ.js                          1.05 kB │ gzip:   0.42 kB
+dist/assets/procurementCycleHints-Q2GdzpvW.js                 1.06 kB │ gzip:   0.34 kB
+dist/assets/breakdownValidation-BMKZABIT.js                   1.06 kB │ gzip:   0.49 kB
+dist/assets/useRoleMutations-DkJg84X0.js                      1.08 kB │ gzip:   0.34 kB
+dist/assets/gpsProvidersApi-BvHHCnur.js                       1.10 kB │ gzip:   0.42 kB
+dist/assets/useSeasonCopyQuery-Cp9EQJ9Q.js                    1.11 kB │ gzip:   0.57 kB
+dist/assets/tasksApi-DMXvsEeP.js                              1.12 kB │ gzip:   0.47 kB
+dist/assets/useRfqMutations-DK4wVqry.js                       1.13 kB │ gzip:   0.41 kB
+dist/assets/assetsApi-Dp55iFjk.js                             1.13 kB │ gzip:   0.43 kB
+dist/assets/authApi-aT-GJu5n.js                               1.17 kB │ gzip:   0.59 kB
+dist/assets/usePurchaseOrderMutations-BA9hcamO.js             1.18 kB │ gzip:   0.35 kB
+dist/assets/gpsStatus-BURoNW4f.js                             1.19 kB │ gzip:   0.49 kB
+dist/assets/createLucideIcon-iB0xHZ3T.js                      1.21 kB │ gzip:   0.71 kB
+dist/assets/seasonFleetApi-BJZG2r7F.js                        1.23 kB │ gzip:   0.52 kB
+dist/assets/seasonPilgrimsApi-BTX20L0z.js                     1.24 kB │ gzip:   0.49 kB
+dist/assets/InventoryQuantityBeforeAfter-DJCRdLAQ.js          1.31 kB │ gzip:   0.57 kB
+dist/assets/risksApi-3Wy2Jnbe.js                              1.31 kB │ gzip:   0.54 kB
+dist/assets/complaintsApi-Dt7LNU51.js                         1.34 kB │ gzip:   0.47 kB
+dist/assets/contractsApi-jtVZ_aBu.js                          1.35 kB │ gzip:   0.46 kB
+dist/assets/suppliersApi-BcjRnGI0.js                          1.38 kB │ gzip:   0.50 kB
+dist/assets/useOrganizationUnitsQuery-3Hf3C2FA.js             1.42 kB │ gzip:   0.59 kB
+dist/assets/useRolesQuery-D07DMfhQ.js                         1.47 kB │ gzip:   0.63 kB
+dist/assets/AppNumberInput-DP2SkZLS.js                        1.55 kB │ gzip:   0.84 kB
+dist/assets/usePurchaseRequestsQuery-BLFtTy5y.js              1.57 kB │ gzip:   0.49 kB
+dist/assets/AppRemoteSelect-CrIJ7cjY.js                       1.59 kB │ gzip:   0.74 kB
+dist/assets/useEvaluationsQuery-D3Ta54xE.js                   1.77 kB │ gzip:   0.67 kB
+dist/assets/useTaskMutations-BvTh21l9.js                      1.91 kB │ gzip:   0.70 kB
+dist/assets/meetingsApi-B-WC5TVH.js                           1.96 kB │ gzip:   0.56 kB
+dist/assets/decisionValidation-Cf95aeuV.js                    1.97 kB │ gzip:   0.75 kB
+dist/assets/useDocumentsQuery-DETHd3_n.js                     1.97 kB │ gzip:   0.85 kB
+dist/assets/platformValidation-BOOT_rsi.js                    2.00 kB │ gzip:   0.68 kB
+dist/assets/useSeasonOpsMutations-BwrKVhw4.js                 2.07 kB │ gzip:   0.47 kB
+dist/assets/useRemoteSelectOptions-CpbNs386.js                2.19 kB │ gzip:   0.97 kB
+dist/assets/OperationalTimelinePanel-DvTEUV7d.js              2.26 kB │ gzip:   1.14 kB
+dist/assets/useItemsQuery-Cpnc_ee8.js                         2.39 kB │ gzip:   0.80 kB
+dist/assets/ForgotPasswordPage-By-6Wvz8.js                    2.40 kB │ gzip:   1.19 kB
+dist/assets/SeasonWorkspaceBar-vs4yoxYK.js                    2.45 kB │ gzip:   1.20 kB
+dist/assets/auditDisplay-DENpjgrz.js                          2.45 kB │ gzip:   1.19 kB
+dist/assets/purchaseRequestsApi-BIRd39Y6.js                   2.48 kB │ gzip:   0.77 kB
+dist/assets/gregorianDate-ZVB9rT7k.js                         2.49 kB │ gzip:   1.06 kB
+dist/assets/PurchaseRequestApprovalInboxPage-qyNFk0zl.js      2.58 kB │ gzip:   1.07 kB
+dist/assets/usePlatformTenantMutations-C1IpxWPa.js            2.61 kB │ gzip:   1.00 kB
+dist/assets/PasswordInput-DLRY2PvZ.js                         2.91 kB │ gzip:   1.42 kB
+dist/assets/useSeasonTemplatesQuery-CJxYKPCv.js               2.94 kB │ gzip:   1.39 kB
+dist/assets/seasonCopyValidation-BJONm1x-.js                  3.06 kB │ gzip:   1.23 kB
+dist/assets/usePurchaseRequestMutations-DZSUXpCW.js           3.06 kB │ gzip:   0.66 kB
+dist/assets/inventoryValidation-D4ry8svk.js                   3.16 kB │ gzip:   1.05 kB
+dist/assets/OperationalKpiCardGrid-C-83tUx5.js                3.18 kB │ gzip:   1.49 kB
+dist/assets/enrollmentValidation-DgxgPO_e.js                  3.25 kB │ gzip:   1.09 kB
+dist/assets/ResetPasswordPage-CfCxq90i.js                     3.27 kB │ gzip:   1.41 kB
+dist/assets/evaluationValidation-Dk3nW1Jm.js                  3.32 kB │ gzip:   0.97 kB
+dist/assets/RfqCreatePage-DnulWpb9.js                         3.48 kB │ gzip:   1.55 kB
+dist/assets/fleetValidation-C7cxJ4oI.js                       3.66 kB │ gzip:   1.17 kB
+dist/assets/http-9pbPvPYi.js                                  3.68 kB │ gzip:   1.57 kB
+dist/assets/complaints-7001umuN.js                            3.70 kB │ gzip:   1.31 kB
+dist/assets/TenantLifecycleReasonDialog-BFO7DWpu.js           3.86 kB │ gzip:   1.71 kB
+dist/assets/AppMobileFilters-CQgftMoO.js                      4.29 kB │ gzip:   1.89 kB
+dist/assets/PlatformSetupPage-DALQG42-.js                     4.53 kB │ gzip:   1.71 kB
+dist/assets/purchaseRequestValidation-B0MGz4wW.js             4.64 kB │ gzip:   1.26 kB
+dist/assets/documents-agEpmioy.js                             4.65 kB │ gzip:   1.81 kB
+dist/assets/risks-CuZnBryu.js                                 4.67 kB │ gzip:   1.67 kB
+dist/assets/seasonTemplateValidation-B9SAH6nu.js              4.75 kB │ gzip:   1.84 kB
+dist/assets/PurchaseOrderCreatePage-DtJ8V8gd.js               4.85 kB │ gzip:   1.87 kB
+dist/assets/PurchaseDemandGroupDetailsPage-CA-pgkru.js        5.03 kB │ gzip:   1.77 kB
+dist/assets/useFleetMutations-tDj6jMfb.js                     5.12 kB │ gzip:   1.26 kB
+dist/assets/OperationalLinksFields-Cz-sdsFy.js                5.15 kB │ gzip:   1.73 kB
+dist/assets/GoodsReceiptDetailsPage-CWkqjo_9.js               5.21 kB │ gzip:   1.90 kB
+dist/assets/useWarehouseMutations-D2uBB8B3.js                 5.22 kB │ gzip:   1.88 kB
+dist/assets/useItemMutations-D3AE2Akp.js                      5.53 kB │ gzip:   1.86 kB
+dist/assets/TransportBreakdownsPage-DiLeahDz.js               5.68 kB │ gzip:   2.08 kB
+dist/assets/RfqsPage-Bs907u_e.js                              5.71 kB │ gzip:   2.22 kB
+dist/assets/GoodsReceiptsPage-CH_Y3Qmv.js                     5.73 kB │ gzip:   2.19 kB
+dist/assets/accommodationApi-DM39Jc_a.js                      5.75 kB │ gzip:   1.22 kB
+dist/assets/AuditDetailPage-Ds9ngZY7.js                       6.21 kB │ gzip:   2.04 kB
+dist/assets/GoodsReceiptCreatePage-CswF96-7.js                6.26 kB │ gzip:   2.40 kB
+dist/assets/PurchaseOrdersPage-CdNQHAvz.js                    6.35 kB │ gzip:   2.28 kB
+dist/assets/AppFormDrawer-D_pEfYiB.js                         6.45 kB │ gzip:   2.63 kB
+dist/assets/OperationalKpisPage-CQNOJD-D.js                   6.48 kB │ gzip:   2.33 kB
+dist/assets/useDecisionMutations-CWOMmBru.js                  6.64 kB │ gzip:   2.17 kB
+dist/assets/assetValidation-Be9p7wkB.js                       6.70 kB │ gzip:   2.06 kB
+dist/assets/MyCustodiesPage-g-EpKIKm.js                       6.79 kB │ gzip:   1.98 kB
+dist/assets/PurchaseRequestsPage-D1JBcvnX.js                  6.99 kB │ gzip:   2.51 kB
+dist/assets/InventoryCategoriesManagerDrawer-eXnbLwcR.js      7.02 kB │ gzip:   2.58 kB
+dist/assets/TaskFormDrawer-CJzEm273.js                        7.53 kB │ gzip:   2.46 kB
+dist/assets/PurchaseDemandGroupsPage-B-Vtl8OW.js              7.61 kB │ gzip:   2.82 kB
+dist/assets/operationsValidation-DxwkWDSC.js                  7.64 kB │ gzip:   2.10 kB
+dist/assets/PilgrimGroupsPage-BUt7SloG.js                     7.80 kB │ gzip:   2.71 kB
+dist/assets/AppPhoneInput-dIQ-edCL.js                         7.83 kB │ gzip:   3.34 kB
+dist/assets/EntityDocumentsSection-BnYoeyfB.js                7.83 kB │ gzip:   2.64 kB
+dist/assets/SeasonTemplatesPage-Dxbe9SRc.js                   8.27 kB │ gzip:   3.01 kB
+dist/assets/settingsValidation-DoejqMBB.js                    8.31 kB │ gzip:   2.23 kB
+dist/assets/DocumentUploadDrawer-CpJJl0OV.js                  8.43 kB │ gzip:   2.75 kB
+dist/assets/RolePermissionsPage-DLhrvyVB.js                   8.54 kB │ gzip:   2.99 kB
+dist/assets/useQueryClient-gEvthzFM.js                        8.65 kB │ gzip:   3.38 kB
+dist/assets/SupplierEvaluationDetailsPage-rOriz-Gk.js         8.65 kB │ gzip:   2.75 kB
+dist/assets/PurchaseApprovalSettingsPage-C58TLOr_.js          8.74 kB │ gzip:   2.43 kB
+dist/assets/AppSelect-HlTQZ4sp.js                             9.00 kB │ gzip:   3.56 kB
+dist/assets/SeasonProgramsPage-vxuF3VgU.js                    9.08 kB │ gzip:   2.91 kB
+dist/assets/AppDateInput-BjLbLzQQ.js                          9.47 kB │ gzip:   3.48 kB
+dist/assets/SeasonFamiliesPage-BDypP-uX.js                    9.60 kB │ gzip:   3.20 kB
+dist/assets/GpsFleetMapPage-Cuu2zbEj.js                       9.74 kB │ gzip:   3.39 kB
+dist/assets/PurchaseControlReportsPage-BCre4KaN.js            9.88 kB │ gzip:   2.85 kB
+dist/assets/TransportDriversPage-Cm2Gxwh0.js                  9.95 kB │ gzip:   3.24 kB
+dist/assets/TransportMovementDetailPage-DzULhHuV.js          10.04 kB │ gzip:   3.37 kB
+dist/assets/LoginPage-DGJykbSU.js                            10.10 kB │ gzip:   4.19 kB
+dist/assets/SeasonTemplateDetailsPage-DHctQXOA.js            10.11 kB │ gzip:   3.14 kB
+dist/assets/TransportBreakdownDetailPage-D1uJzH29.js         10.11 kB │ gzip:   3.22 kB
+dist/assets/NotificationsPage-zB3eNIFN.js                    10.30 kB │ gzip:   2.95 kB
+dist/assets/useCategoriesQuery-B2BNO0DL.js                   10.33 kB │ gzip:   3.10 kB
+dist/assets/SeasonRisksPage-BWw17Khn.js                      10.49 kB │ gzip:   3.71 kB
+dist/assets/PurchaseRequestCreatePage-BeyM76rr.js            10.95 kB │ gzip:   3.22 kB
+dist/assets/TransportPointsPage-B24OT5Sk.js                  11.02 kB │ gzip:   3.37 kB
+dist/assets/seasonProjects-CAS7O6Rw.js                       11.20 kB │ gzip:   3.02 kB
+dist/assets/TransportMovementsPage-CycQaRcl.js               11.27 kB │ gzip:   3.62 kB
+dist/assets/SeasonComplaintsPage-CgwjhCmd.js                 11.31 kB │ gzip:   3.81 kB
+dist/assets/AccommodationOverviewPage-DJ4sTrpe.js            11.37 kB │ gzip:   3.45 kB
+dist/assets/SeasonProjectsPage-DY4TADtA.js                   11.40 kB │ gzip:   3.69 kB
+dist/assets/InventoryMovementsPage-Lb_cs8ZY.js               11.41 kB │ gzip:   3.36 kB
+dist/assets/AuditListPage-DC4CEsY9.js                        12.52 kB │ gzip:   3.10 kB
+dist/assets/AppDateTimeInput-DrISntlE.js                     12.53 kB │ gzip:   4.29 kB
+dist/assets/pilgrimValidation-D3iBkQnM.js                    12.56 kB │ gzip:   3.89 kB
+dist/assets/PurchaseOrderDetailsPage-DggLvtx5.js             12.81 kB │ gzip:   3.52 kB
+dist/assets/AccommodationScopesPage-zveoQTR0.js              14.01 kB │ gzip:   3.66 kB
+dist/assets/SeasonCopyRunsPage-D8BOgnUz.js                   14.01 kB │ gzip:   4.09 kB
+dist/assets/PlatformTenantDetailsPage-B4bd9-Nv.js            14.23 kB │ gzip:   4.13 kB
+dist/assets/RfqDetailsPage-CoXxvG2_.js                       14.41 kB │ gzip:   3.95 kB
+dist/assets/SupplierEvaluationsPage-CMRJEcLg.js              14.52 kB │ gzip:   4.46 kB
+dist/assets/MeetingFormDrawer-QRnT-eDY.js                    14.97 kB │ gzip:   3.84 kB
+dist/assets/PilgrimsPage-kH8yImg6.js                         14.98 kB │ gzip:   4.31 kB
+dist/assets/GpsDevicesPage-C5c_HNFF.js                       15.01 kB │ gzip:   4.57 kB
+dist/assets/contractValidation-CW_qzbc0.js                   15.02 kB │ gzip:   3.83 kB
+dist/assets/PlatformTenantsPage-15Vpa-a0.js                  15.38 kB │ gzip:   4.21 kB
+dist/assets/useQuery-DNaWuB-M.js                             15.72 kB │ gzip:   5.25 kB
+dist/assets/OrganizationTreePage-BMHT2S1S.js                 16.05 kB │ gzip:   4.65 kB
+dist/assets/useSeasonTemplateMutations-C77vEqGm.js           16.34 kB │ gzip:   4.27 kB
+dist/assets/DocumentDetailsPage-K3on66BH.js                  16.43 kB │ gzip:   4.45 kB
+dist/assets/TransportVehiclesPage-CyNHK9Mu.js                16.47 kB │ gzip:   4.79 kB
+dist/assets/PlatformTenantCreatePage-D92q9Qdp.js             16.65 kB │ gzip:   4.26 kB
+dist/assets/InventoryItemsPage-BYb6Jkvi.js                   17.31 kB │ gzip:   4.78 kB
+dist/assets/WarehouseDetailsPage-D5KNT9Q9.js                 17.50 kB │ gzip:   4.64 kB
+dist/assets/WarehousesPage-BDTkB8tf.js                       17.51 kB │ gzip:   4.83 kB
+dist/assets/InventoryItemDetailsPage-DhaFrYNa.js             17.62 kB │ gzip:   4.69 kB
+dist/assets/SeasonFleetPage-D3HHgNCG.js                      17.82 kB │ gzip:   4.68 kB
+dist/assets/TransportRunDetailPage-DhoIpI8d.js               18.01 kB │ gzip:   4.97 kB
+dist/assets/SeasonSafeCopyWizardPage-CA2WGIAs.js             18.06 kB │ gzip:   5.22 kB
+dist/assets/RolesPage-IGLumEQr.js                            18.39 kB │ gzip:   4.82 kB
+dist/assets/RiskDetailsPage-Bz-cWamk.js                      18.82 kB │ gzip:   5.22 kB
+dist/assets/TasksPage-C4ydR0g5.js                            18.84 kB │ gzip:   5.41 kB
+dist/assets/SeasonsPage-Dt6MqrRy.js                          19.10 kB │ gzip:   5.26 kB
+dist/assets/FacilityDetailsPage-Bfa-8u0t.js                  20.69 kB │ gzip:   4.89 kB
+dist/assets/MeetingsPage-D9pAGpMv.js                         21.49 kB │ gzip:   5.56 kB
+dist/assets/reactivity.esm-bundler-zfmrJgf0.js               21.51 kB │ gzip:   8.12 kB
+dist/assets/ComplaintDetailsPage-XqavIfbj.js                 21.65 kB │ gzip:   4.98 kB
+dist/assets/PilgrimProfilePage-BHbzggcV.js                   22.29 kB │ gzip:   5.48 kB
+dist/assets/ExecutiveDashboardPage-oObWXSyQ.js               22.53 kB │ gzip:   5.92 kB
+dist/assets/useSupplierMutations-NwhdRs_q.js                 22.54 kB │ gzip:   6.21 kB
+dist/assets/DecisionsPage-DUj6g_2O.js                        22.61 kB │ gzip:   5.56 kB
+dist/assets/ContractDetailsPage-Dyh6EjS-.js                  23.49 kB │ gzip:   6.62 kB
+dist/assets/useAccommodationMutations-GNejH8K7.js            23.60 kB │ gzip:   7.39 kB
+dist/assets/GpsProvidersPage-DYvscN8i.js                     24.12 kB │ gzip:   6.28 kB
+dist/assets/AssetsListPage-BNn9cNwR.js                       24.49 kB │ gzip:   6.49 kB
+dist/assets/UsersPage-ad3KVezh.js                            25.27 kB │ gzip:   6.70 kB
+dist/assets/DashboardPage-YZyY8ae9.js                        25.29 kB │ gzip:   7.12 kB
+dist/assets/SeasonAllocationPage-CEYTZEal.js                 25.74 kB │ gzip:   5.87 kB
+dist/assets/DecisionDetailsPage-DArGPIyh.js                  26.50 kB │ gzip:   6.85 kB
+dist/assets/TaskDetailsPage-DVdoiKMD.js                      26.76 kB │ gzip:   6.58 kB
+dist/assets/SeasonReminderRulesPage-BEbxIG6U.js              26.87 kB │ gzip:   7.29 kB
+dist/assets/SettingsPage-BCiRL_n9.js                         27.69 kB │ gzip:   6.63 kB
+dist/assets/DocumentsListPage-BlSK7PZ5.js                    28.05 kB │ gzip:   7.02 kB
+dist/assets/PurchaseRequestDetailsPage-yo1VcCnk.js           28.80 kB │ gzip:   6.76 kB
+dist/assets/InventoryBalancesPage-C4v1ZxcJ.js                28.95 kB │ gzip:   7.28 kB
+dist/assets/OrganizationPage-CrXRvbV8.js                     29.24 kB │ gzip:   8.06 kB
+dist/assets/ContractsPage-CLmaeUsg.js                        30.09 kB │ gzip:   7.64 kB
+dist/assets/DraftAssignmentsPage-DU1cJELv.js                 35.31 kB │ gzip:   8.79 kB
+dist/assets/SuppliersPage-MbepwXCD.js                        35.43 kB │ gzip:   8.75 kB
+dist/assets/SeasonProjectDetailPage-BLl1XhnM.js              37.65 kB │ gzip:   8.78 kB
+dist/assets/AssetDetailsPage-D9r5I0xA.js                     38.79 kB │ gzip:   8.51 kB
+dist/assets/runtime-core.esm-bundler-Cy8RTDOW.js             45.13 kB │ gzip:  18.47 kB
+dist/assets/EmployeesPage-CjAYudg-.js                        46.38 kB │ gzip:  10.34 kB
+dist/assets/MeetingDetailsPage-B3Cv5txn.js                   56.92 kB │ gzip:  14.25 kB
+dist/assets/SupplierDetailsPage-CfuehBPz.js                  71.25 kB │ gzip:  16.38 kB
+dist/assets/GpsFleetMap-DCwWC-Fw.js                         153.74 kB │ gzip:  45.76 kB
+dist/assets/index-Ck5cjBL8.js                               561.07 kB │ gzip: 150.41 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/auth/queries/useCurrentUserQuery.ts is dynamically imported by src/modules/auth/sessionIsolation.ts but also statically imported by src/app/guards/authGuard.ts, src/app/layouts/AppSidebar.vue?vue&type=script&setup=true&lang.ts, src/app/layouts/AppTopbar.vue?vue&type=script&setup=true&lang.ts, src/app/layouts/PlatformLayout.vue?vue&type=script&setup=true&lang.ts, src/modules/accommodation/pages/DraftAssignmentsPage.vue?vue&type=script&setup=true&lang.ts, ..., dynamic import will not move module into another chunk.
+
+✓ built in 3.75s
+[33m[PLUGIN_TIMINGS] [0mJavaScript callbacks ran for 3.4s of this 3.7s build (92%).
+The slowest callbacks, timed inside each callback (the wait before a callback starts is excluded, the time it awaits is included):
+  - plugin @tailwindcss/vite:generate:build transform (77%, 2.9s, 10 calls)
+Additional callback time came from the callbacks below and from callbacks under 1s.
+4 callbacks are listed without a time. Their calls overlapped, so the time inside one call includes work from other calls. To find their cost, profile the build with `node --cpu-prof`:
+  - plugin vite:vue transform (460 calls)
+  - plugin vite:css-post renderChunk (244 calls)
+  - plugin vite:css transform (10 calls)
+  … and 1 more
+See https://rolldown.rs/reference/InputOptions.checks#bundlertimings for more details.
+
+BUILD_EXIT=0
+FRONTEND_END=2026-12-24T23:29:01+02:00
+SW_JS_PRESENT=YES
+
+---
+exit_code: 0
+elapsed_ms: 136964
+ended_at: 2026-12-24T21:29:01.613Z
+---

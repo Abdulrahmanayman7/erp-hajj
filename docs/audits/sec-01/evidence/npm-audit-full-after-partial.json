@@ -1,0 +1,102 @@
+﻿{
+  "auditReportVersion": 2,
+  "vulnerabilities": {
+    "happy-dom": {
+      "name": "happy-dom",
+      "severity": "high",
+      "isDirect": true,
+      "via": [
+        {
+          "source": 1243084,
+          "name": "happy-dom",
+          "dependency": "happy-dom",
+          "title": "Happy DOM: Incomplete fix for CVE-2026-33943: unsanitized import alias leads to host code execution",
+          "url": "https://github.com/advisories/GHSA-834v-8h66-3h79",
+          "severity": "high",
+          "cwe": [
+            "CWE-94"
+          ],
+          "cvss": {
+            "score": 8.8,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
+          },
+          "range": ">=17.0.0 <=21.0.3"
+        },
+        {
+          "source": 1243623,
+          "name": "happy-dom",
+          "dependency": "happy-dom",
+          "title": "Happy DOM: SSRF via iframe and link stylesheet when parsing untrusted HTML",
+          "url": "https://github.com/advisories/GHSA-c8p4-j97h-3vg8",
+          "severity": "high",
+          "cwe": [
+            "CWE-918"
+          ],
+          "cvss": {
+            "score": 8.6,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N"
+          },
+          "range": "<=20.14.6"
+        }
+      ],
+      "effects": [],
+      "range": "<=21.0.3",
+      "nodes": [
+        "node_modules/happy-dom"
+      ],
+      "fixAvailable": {
+        "name": "happy-dom",
+        "version": "21.0.4",
+        "isSemVerMajor": true
+      }
+    },
+    "ws": {
+      "name": "ws",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1251030,
+          "name": "ws",
+          "dependency": "ws",
+          "title": "ws: Memory exhaustion DoS via unbounded automatic pong responses",
+          "url": "https://github.com/advisories/GHSA-37g9-w4hg-h9qr",
+          "severity": "high",
+          "cwe": [
+            "CWE-400",
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": ">=8.0.0 <8.23.0"
+        }
+      ],
+      "effects": [],
+      "range": "8.0.0 - 8.22.2",
+      "nodes": [
+        "node_modules/ws"
+      ],
+      "fixAvailable": true
+    }
+  },
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 2,
+      "critical": 0,
+      "total": 2
+    },
+    "dependencies": {
+      "prod": 104,
+      "dev": 44,
+      "optional": 63,
+      "peer": 0,
+      "peerOptional": 0,
+      "total": 210
+    }
+  }
+}
