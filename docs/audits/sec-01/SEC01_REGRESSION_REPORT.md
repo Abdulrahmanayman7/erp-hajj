@@ -112,9 +112,11 @@ The other six transport concurrency tests passed on each run. Assertions were no
 
 `IIA-T14 supplier morph alias is registered and linkable through the Documents API` failed twice with HTTP 422 `DOCUMENT_INVALID_FILE`.
 
-The test uploads `UploadedFile::fake()->createWithContent('cr.txt', 'cr')`. Local PHP `finfo` classifies content `cr` as `application/octet-stream`. `config/documents.php` allows `txt` only as `text/plain`. Content `hello-document` is classified as `text/plain`. Document MIME rules were not changed. The test was not weakened.
+Exact fixture: `UploadedFile::fake()->createWithContent('cr.txt', 'cr')` (2 bytes, hex `6372`). `DocumentFileStore` ignores the client MIME and classifies the real file with `finfo(FILEINFO_MIME_TYPE)`. `config/documents.php` allows `txt` only as `text/plain`. Rejection occurs when the detected MIME is empty or not in that list.
 
-This is a local Windows MIME-detection incompatibility with a two-byte fake payload. It is not evidence that Composer remediations changed document authorization. Evidence: `evidence/mysql8-s04-iia-t14-rerun.txt`.
+Host PHP 8.2.12 classifies `cr` as `application/octet-stream`, so the upload is rejected. The same payload is `application/octet-stream` on Linux PHP 8.2.37 and `text/plain` on Linux PHP 8.3.38. CI uses PHP 8.3; baseline run `49850041405` passed IIA-T14. `hello-document` is `text/plain` on PHP 8.2 and 8.3. The fixture and MIME store match the original baseline. SEC-01 did not change application, config, or test source.
+
+Document MIME rules were not changed. The test was not weakened. A fixture correction requires a new owner decision. Evidence: `evidence/mysql8-s04-iia-t14-rerun.txt`, `evidence/iia-t14-finfo-diagnosis.txt`.
 
 ## Extra non-CI coverage
 
@@ -133,6 +135,7 @@ S01_COMBINED_REGRESSION_EXECUTED = NO
 ## Remaining verification limits
 
 - Transport concurrency did not achieve a clean local PASS.
-- S04 Feature IIA-T14 did not achieve a local PASS.
+- S04 Feature IIA-T14 did not achieve a local PASS on host PHP 8.2.12.
+- IIA-T14 fixture correction, or another owner-authorized remedy, is required before claiming local PHP 8.2 PASS.
 - Independent other-developer review remains required before merge.
 - Permanent security CI gates were not activated.

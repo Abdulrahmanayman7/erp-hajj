@@ -1,0 +1,40 @@
+IIA-T14 finfo diagnosis
+Date: 2026-12-26
+Worktree: D:\erp-hajj-security
+Branch: fix/security-dependency-remediation
+HEAD at diagnosis: 0445d8174bd2921879e1a603666ff9fe19c0d36a
+
+Fixture
+- tests/Feature/SuppliersAndProcurement/SupplierPhase2AEligibilityTest.php
+- UploadedFile::fake()->createWithContent('cr.txt', 'cr')
+- payload bytes=2 hex=6372
+- client MIME from filename=text/plain (not used by DocumentFileStore)
+
+Rejection condition
+- DocumentFileStore::store detects MIME with finfo(FILEINFO_MIME_TYPE)
+- config/documents.php txt => ['text/plain']
+- reject when detected MIME is empty or not in that list
+- DocumentDomainException::invalidFile() => HTTP 422 DOCUMENT_INVALID_FILE
+
+Observed classification of payload "cr"
+- Host PHP 8.2.12 Windows: application/octet-stream  => reject
+- Docker php:8.2-cli 8.2.37 Linux: application/octet-stream => reject
+- Docker php:8.3-cli 8.3.38 Linux: text/plain => accept
+
+Observed classification of "hello-document"
+- Host PHP 8.2.12 Windows: text/plain
+- Docker php:8.2-cli Linux: text/plain
+- Docker php:8.3-cli Linux: text/plain
+
+Host fake upload reproduction
+- fake_realpath present, contents hex=6372, fake_finfo=application/octet-stream
+- rejection_condition=YES
+
+Baseline comparison
+- Same fixture on D:\erp-hajj-1
+- Same DocumentFileStore MIME check and txt=>text/plain map
+- SEC-01 did not change backend/app, backend/config, or backend/tests
+- GitHub CI run 49850041405 on baseline b596810, PHP 8.3: IIA-T14 PASS in 0.74s
+- SQLite Pest skips IIA-T14 as MySQL-dialect
+
+No MIME rule, assertion, or application source was changed.

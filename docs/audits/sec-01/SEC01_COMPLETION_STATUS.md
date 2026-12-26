@@ -23,7 +23,8 @@
 ## What remains incomplete
 
 - Transport concurrency local PASS
-- S04 Feature IIA-T14 local PASS
+- S04 Feature IIA-T14 local PASS on host PHP 8.2.12
+- Owner decision for the IIA-T14 fixture: PHP 8.2 `finfo` classifies payload `cr` as `application/octet-stream`; CI PHP 8.3 classifies it as `text/plain`
 - Independent other-developer review
 - Owner review before any push
 - Permanent security-gate activation, which requires separate authorization
