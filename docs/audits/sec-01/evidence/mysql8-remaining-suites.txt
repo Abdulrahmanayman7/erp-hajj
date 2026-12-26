@@ -1,0 +1,1112 @@
+REMAINING_START=2026-12-26T03:45:10.8942905+02:00
+APP_ENV=testing
+DB_HOST=127.0.0.1
+DB_PORT=33118
+DB_DATABASE=erp_hajj_testing
+DB_USERNAME=root
+VERSION=8.0.46
+CURRENT_DATABASE=erp_hajj_testing
+IDENTITY_OK
+===== START mysql-accommodation-confirm =====
+
+   PASS  Tests\Concurrency\AccommodationConfirmConcurrencyTest
+  ✓ it allows only one concurrent confirmation when numeric capacity is one                                    277.97s  
+  ✓ it allows only one concurrent confirmation for the same pilgrim across units                               271.06s  
+  ✓ it allows only one concurrent confirmation for the same season position                                    276.71s  
+  ✓ it allows only one concurrent confirmation from different families on a Family unit                        289.28s  
+  ✓ it serializes confirmation against capacity decrease without leaving an invalid state                      261.88s  
+  ✓ it serializes confirmation against position deactivation without leaving an invalid state                  264.56s  
+  ✓ it serializes two overlapping batches without exceeding numeric capacity                                   265.10s  
+
+  Tests:    7 passed (65 assertions)
+  Duration: 1912.36s
+
+===== END mysql-accommodation-confirm EXIT=0 ELAPSED=1915s =====
+APP_ENV=testing
+DB_HOST=127.0.0.1
+DB_PORT=33118
+DB_DATABASE=erp_hajj_testing
+DB_USERNAME=root
+VERSION=8.0.46
+CURRENT_DATABASE=erp_hajj_testing
+IDENTITY_OK
+===== START mysql-accommodation-ops =====
+
+   PASS  Tests\Concurrency\AccommodationOpsConcurrencyTest
+  ✓ it races checkout versus confirmation on last capacity                                                     274.17s  
+  ✓ it races cancel versus confirmation                                                                        280.98s  
+  ✓ it races relocate versus confirmation into destination                                                     276.70s  
+  ✓ it races two relocations into the same destination capacity                                                276.87s  
+  ✓ it races relocate versus capacity reduction                                                                275.22s  
+  ✓ it races relocate versus destination position deactivation                                                 289.53s  
+
+  Tests:    6 passed (54 assertions)
+  Duration: 1673.78s
+
+===== END mysql-accommodation-ops EXIT=0 ELAPSED=1674s =====
+APP_ENV=testing
+DB_HOST=127.0.0.1
+DB_PORT=33118
+DB_DATABASE=erp_hajj_testing
+DB_USERNAME=root
+VERSION=8.0.46
+CURRENT_DATABASE=erp_hajj_testing
+IDENTITY_OK
+===== START mysql-accommodation-pilgrim-lock =====
+
+   PASS  Tests\Concurrency\AccommodationPilgrimLockConcurrencyTest
+  ✓ it allows only one of two concurrent processes to insert the same pilgrim lock anchor                      272.34s  
+
+  Tests:    1 passed (10 assertions)
+  Duration: 272.59s
+
+===== END mysql-accommodation-pilgrim-lock EXIT=0 ELAPSED=273s =====
+APP_ENV=testing
+DB_HOST=127.0.0.1
+DB_PORT=33118
+DB_DATABASE=erp_hajj_testing
+DB_USERNAME=root
+VERSION=8.0.46
+CURRENT_DATABASE=erp_hajj_testing
+IDENTITY_OK
+===== START mysql-s04-feature =====
+
+   PASS  Tests\Feature\SuppliersAndProcurement\SupplierPhase1Test
+  ✓ S04 geo_places.view alone cannot list suppliers but can list geo places                                    277.10s  
+  ✓ S04 user without suppliers or geo permissions is denied both lists                                           1.79s  
+  ✓ S04 suppliers.view authorizes supplier list                                                                  1.87s  
+  ✓ S04 unauthorized user cannot create or modify suppliers                                                      1.93s  
+  ✓ S04 cross-tenant supplier show update delete transition return 404                                           2.63s  
+  ✓ S04 cross-tenant contacts and coverages return 404                                                           2.88s  
+  ✓ S04 cross-tenant category access returns 404                                                                 2.56s  
+  ✓ S04 legal id duplicate rejected                                                                              1.53s  
+  ✓ S04 similar display name returns warnings on create and update                                               1.67s  
+  ✓ S04 supplier supports multiple categories                                                                    1.48s  
+  ✓ S04 removing category drops orphan coverages for that category                                               1.77s  
+  ✓ S04 coverage requires category linked to supplier                                                            1.82s  
+  ✓ S04 at most one primary contact per supplier                                                                 1.91s  
+  ✓ S04 invalid lifecycle transition rejected                                                                    1.80s  
+  ✓ S04 transition to active blocked with SUPPLIER_NOT_ELIGIBLE                                                  2.09s  
+  ✓ S04 create supplier audits SUPPLIER_CREATED                                                                  1.96s  
+  ✓ S04 transition audits SUPPLIER_TRANSITIONED                                                                  1.97s  
+  ✓ S04 sequential supplier numbers are unique                                                                   1.93s  
+  ✓ S04 category delete in use fails and deactivate succeeds                                                     1.88s  
+  ✓ S04 privileged fields are not mass-assignable from fillable                                                  2.02s  
+
+   FAIL  Tests\Feature\SuppliersAndProcurement\SupplierPhase2AEligibilityTest
+  ✓ IIA-T6 no approved config blocks activation with SUPPLIER_NOT_ELIGIBLE and audits the failure                3.16s  
+  ✓ IIA-T7 draft-only config fails closed                                                                        3.26s  
+  ✓ IIA approved config with zero applicable definitions fails closed                                            2.90s  
+  ✓ IIA missing mandatory document blocks activation                                                             2.92s  
+  ✓ IIA-T9 valid config and verified docs allow under_review to active without any bank account (II-D2)          3.49s  
+  ✓ IIA only under_review may activate; draft and temporarily_suspended cannot (no new edges)                    2.10s  
+  ✓ IIA PATCH cannot activate or mass-assign status                                                              2.22s  
+  ✓ IIA-T8 rejected document blocks activation                                                                   2.23s  
+  ✓ IIA reject requires a reason                                                                                 2.27s  
+  ✓ IIA-T9b expiry is live in the tenant calendar, inclusive through expires_at, and never changes lifecycle (I… 1.92s  
+  ✓ IIA stored status never overrides live expiry in either direction                                            1.99s  
+  ✓ IIA-T10 supersede keeps history, the prior Document and blocks until the replacement is verified             2.53s  
+  ✓ IIA document record references are validated                                                                 2.57s  
+  ✓ IIA-C2 wildcard and specific rows dedupe by requirement_key and country/category narrow applicability        2.10s  
+  ✓ IIA-T5c config author cannot approve own draft; last editor cannot either; independent approver can          2.84s  
+  ✓ IIA-T5c uploader cannot verify or reject own document record                                                 2.13s  
+  ✓ IIA-C6 approve_eligibility_config is in the catalog but in no default role template, including tenant_owner  0.09s  
+  ✓ IIA-C6 provisioned tenant owner cannot approve until the permission is explicitly assigned                   2.18s  
+  ✓ IIA-T7b approved config is immutable via API and model layer; new-draft versions it                          2.17s  
+  ✓ IIA latest approved version per config_key governs eligibility                                               2.24s  
+  ✓ IIA approve guards: not draft, empty defs                                                                    2.23s  
+  ✓ IIA config create and update validation uses real SupplierType values                                        2.23s  
+  ✓ IIA config list and show honor filters and nest definitions                                                  2.25s  
+  ✓ IIA DB constraints back the draft slot and NULL-safe applicability uniqueness                                2.03s  
+  ✓ IIA unauthenticated requests return 401                                                                      0.05s  
+  ✓ IIA-T5 unauthorized users get 403 on every II-A endpoint                                                     3.80s  
+  ✓ IIA-T4 cross-tenant access to sets, records, eligibility and activation returns 404                          4.05s  
+  ⨯ IIA-T14 supplier morph alias is registered and linkable through the Documents API                            2.31s  
+  ✓ IIA-T14 supplier hard-delete is blocked by linked documents and by eligibility records                       1.97s  
+  ✓ IIA supplier category referenced by a requirement definition cannot be deleted                               2.05s  
+  ✓ IIA-T13 SUPPLIER_NOT_ELIGIBLE envelope keeps stable code, message and reasons                                2.08s  
+  ✓ IIA document record resource never leaks storage paths                                                       1.94s  
+  ✓ H1 archiving the evidence Document after verify makes the supplier ineligible and blocks activation          2.06s  
+  ✓ H1 unlinking the evidence Document after verify makes the supplier ineligible                                2.03s  
+  ✓ H1 relinking the evidence Document to another supplier makes the first supplier ineligible                   2.05s  
+  ✓ H1 a record backed by a Document of another tenant never satisfies eligibility                               2.02s  
+  ✓ H1 an ACTIVE supplier stays active (no auto-suspend) but eligibility turns false when evidence breaks or ex… 2.24s  
+  ✓ H1 creating or superseding a record requires a Document already linked to that supplier and active           2.23s  
+  ✓ H1 a Document backing an eligibility record cannot be hard-deleted (controlled domain response)              1.94s  
+  ✓ M1=A approving a draft with only optional requirements is rejected with a distinct stable code               2.07s  
+  ✓ M1=A applicable requirements that are all optional fail closed (never silently eligible)                     1.89s  
+  ✓ M2 sequential duplicate create is rejected by the Action and by the database                                 2.61s  
+  ✓ M2 current_slot is 0 for the current row and the row id for superseded history; rows are keyed by requireme… 1.93s  
+  ✓ M2 the database admits only one current row per key but unlimited superseded history                         2.01s  
+  ✓ M3 wildcard uniqueness is enforced by triggers and physical norm columns on MySQL/MariaDB                    1.90s  
+  ✓ M3 migration 190015 recovers when unique index and norm columns were already dropped                         1.74s  
+  - M3 on SQLite the model keeps the physical norm columns in sync (documented dual strategy) → SQLite-only:…  295.58s  
+  ✓ M4 the def writer refuses an approved set and approved defs keep their rows                                  2.26s  
+  ✓ M4 approved versions expose no mutating route and no app code writes these tables with raw queries          25.46s  
+  ✓ M4 approving an already approved version and mutating via API stay rejected with stable codes                2.48s  
+  ✓ M5 author, last editor and every intermediate editor are barred; an independent approver succeeds            3.85s  
+  ✓ M5 a new draft version starts a fresh editor history and a cross-tenant approver gets 404                    2.58s  
+  ✓ M5 editor history is append-only                                                                             2.97s  
+  ✓ document-records create ignores mass-assigned privileged fields                                              1.96s  
+  ✓ a requirement definition referencing another tenant category is rejected                                     1.83s  
+  ✓ transition to active without suppliers.transition is forbidden even when the supplier is eligible            2.62s  
+  ✓ the actor who supersedes a record cannot verify or reject their own replacement                              2.27s  
+  ✓ requirements from multiple config_keys are unioned and each mandatory key must be satisfied                  2.68s  
+  ✓ II-A audit payloads never carry storage paths, filenames or secrets                                          2.04s  
+
+   PASS  Tests\Feature\SuppliersAndProcurement\SupplierPhase2BWp01FoundationsTest
+  ✓ WP01-T1 banking foundation tables exist after migrations                                                     0.10s  
+  ✓ WP01-T2 IBAN normalizer is deterministic and strips noise                                                    0.05s  
+  ✓ WP01-T3 fingerprint is tenant-bound and fails closed on missing or APP_KEY pepper                            0.05s  
+  ✓ WP01-T4 bank account ciphertext is encrypted at rest and hidden from JSON                                    0.08s  
+  ✓ WP01-T5 editor history is append-only and persistent                                                         0.10s  
+  ✓ WP01-T6 same-family claim refresh and cross-family duplicate rejection                                       0.10s  
+  ✓ WP01-T7 claim unique constraint blocks competing families at DB layer                                        0.08s  
+  ✓ WP01-T8 releaseIfSafe deletes only when no pending/verified family version retains fingerprint               0.09s  
+  ✓ WP01-T9 primary uniqueness is independent of current_slot                                                    0.07s  
+  ✓ WP01-T10 bank accounts are tenant-scoped (cross-tenant invisible)                                            0.07s  
+  ✓ WP01-T11 banking permissions are sensitive explicit-only and not in templates                                0.86s  
+  ✓ WP01-T12 EligibilityService still ignores banking (II-D2 smoke)                                              0.04s  
+  ✓ WP01-T13 MySQL primary_flag is stored generated and one-primary unique index is present                      0.08s  
+
+   PASS  Tests\Feature\SuppliersAndProcurement\SupplierPhase2BWp02BankingActionsTest
+  ✓ WP02-T1 create pending with IBAN acquires claim and masks serialization                                      0.12s  
+  ✓ WP02-T2 create with local account only and SAR enforcement                                                   0.11s  
+  ✓ WP02-T3 identifier required and cross-family duplicate claim                                                 0.16s  
+  ✓ WP02-T4 pending metadata edit does not mutate claims; IBAN change releases old when safe                     0.15s  
+  ✓ WP02-T5 hard SoD blocks creator and every editor from verify/reject                                          0.16s  
+  ✓ WP02-T6 supersession preserves historical primary and requires new identifiers (E5)                          0.22s  
+  ✓ WP02-T7 different-IBAN supersession retains claim while verified historical uses old fingerprint             0.25s  
+  ✓ WP02-T8 reject and revoke clear primary without fallback; verified is immutable via pending update           0.19s  
+  ✓ WP02-T9 clear primary and tenant isolation                                                                   0.18s  
+  ✓ WP02-T10 optional evidence ownership validation                                                              0.12s  
+  ✓ WP02-T11 II-D2 EligibilityService still ignores banking                                                      0.06s  
+  ✓ WP02-T12 BankingTransaction outermost attempts remain two                                                    0.04s  
+
+   PASS  Tests\Feature\SuppliersAndProcurement\SupplierPhase2BWp03BankingApiTest
+  ✓ WP03-T1 unauthenticated banking routes return 401                                                            0.06s  
+  ✓ WP03-T2 create returns masked payload and forbids ciphertext leakage                                         1.04s  
+  ✓ WP03-T3 permission matrix: manage/verify/view_banking are distinct                                           1.91s  
+  ✓ WP03-T4 hard SoD still blocks creator verify and reject via API                                              1.12s  
+  ✓ WP03-T5 cross-tenant and wrong-supplier bank ids return 404                                                  1.51s  
+  ✓ WP03-T6 reveal requires view_banking, reason ≥10, Cache-Control no-store, and audits without raw reason      1.03s  
+  ✓ WP03-T7 reveal denial without view_banking audits and does not decrypt in body                               1.15s  
+  ✓ WP03-T8 supersession primary transfer and revoke through API                                                 1.62s  
+  ✓ WP03-T9 duplicate IBAN maps to stable domain code via API                                                    1.19s  
+  ✓ WP03-T10 SAR and identifier validation 422                                                                   1.02s  
+  ✓ WP03-T11 historical/revoked versions remain revealable with view_banking                                     1.50s  
+  ✓ WP03-T12 II-D2 activation still independent of banking API presence                                          0.06s  
+
+   PASS  Tests\Feature\SuppliersAndProcurement\SupplierPhase2BWp05AcceptanceTest
+  ✓ WP05-A1 end-to-end banking lifecycle preserves historical primary and II-D2 independence                     1.56s  
+  ✓ WP05-A2 permission matrix and hard SoD across Actions and API                                                2.04s  
+  ✓ WP05-A3 claim uniqueness and safe release across supersession                                                1.13s  
+
+   PASS  Tests\Feature\SuppliersAndProcurement\SupplierPhase2CWp01CriteriaTest
+  ✓ WP01 unauthenticated criteria access returns 401                                                             2.19s  
+  ✓ WP01 permission denial returns 403 for manage and publish                                                    2.21s  
+  ✓ WP01 draft lifecycle create edit criteria and reject invalid weights                                         2.56s  
+  ✓ WP01 weight sum boundaries accept ±0.01 and reject beyond                                                    2.43s  
+  ✓ WP01 independent publish SoD blocks preparer and historical editor                                           2.90s  
+  ✓ WP01 published pack is immutable and new draft version archives prior on publish                             2.68s  
+  ✓ WP01 duplicate draft per category returns 409                                                                2.99s  
+  ✓ WP01 cross-tenant pack access returns 404                                                                    3.57s  
+  ✓ WP01 viewer sees published only; manage sees drafts                                                          2.49s  
+  ✓ WP01 PublishedCriteriaResolver fails closed for missing invalid unpublished                                  2.30s  
+  ✓ WP01 empty criteria cannot publish and validation rejects bad payload                                        2.22s  
+  ✓ WP01 delete criterion on draft and replay publish on published returns not draft                             2.33s  
+
+   PASS  Tests\Feature\SuppliersAndProcurement\SupplierPhase2CWp02to06EvaluationsTest
+  ✓ IIC evaluation sequence rolls back with surrounding transaction                                              2.74s  
+  ✓ IIC failed create preconditions do not consume evaluation numbers                                            2.49s  
+  ✓ IIC unauthenticated evaluations return 401                                                                   3.07s  
+  ✓ IIC missing prepare permission returns 403 on create                                                         2.94s  
+  ✓ IIC draft submit approve lifecycle with score snapshot immutability AC-E01                                   3.33s  
+  ✓ IIC post_season requires season; other kinds optional AC-E02 IIC-F1                                          2.95s  
+  ✓ IIC preparer cannot approve or reject AC-E03 SoD                                                             3.36s  
+  ✓ IIC monitoring proposal does not notify; approve false does not notify AC-E04 IIC-F3                         3.71s  
+  ✓ IIC appeal accept spawns new draft version; prior immutable AC-E05                                           3.73s  
+  ✓ IIC cross-tenant evaluation access returns 404 SEC-T1                                                        4.54s  
+  ✓ IIC missing published criteria fail-closed SEC-T4                                                            2.84s  
+  ✓ IIC archived supplier and unlinked category rejected                                                         5.94s  
+  ✓ IIC appeal SoD blocks filer and original preparer SEC-T3                                                     4.09s  
+  ✓ IIC reject pending evaluation and double approve returns 409                                                 3.33s  
+  ✓ IIC scoring formula uses weighted average half-up                                                            3.50s  
+  ✓ IIC cross-tenant season rejected                                                                             4.31s  
+
+   PASS  Tests\Feature\SuppliersAndProcurement\SupplierPhase3PurchaseRequestsTest
+  ✓ it creates draft PR with number, totals, and audit                                                           2.57s  
+  ✓ it rejects unauthenticated create with 401                                                                   2.30s  
+  ✓ it rejects viewer without create permission with 403                                                         2.35s  
+  ✓ it returns 404 for cross-tenant purchase request access                                                      4.84s  
+  ✓ it updates draft header and replaces lines                                                                   2.71s  
+  ✓ it submits to submitted with version snapshot and pending_approval_engine                                    3.17s  
+  ✓ it blocks double submit with 409                                                                             2.52s  
+  ✓ it requires duplicate acknowledgement when hints exist                                                       2.72s  
+  ✓ it cancels non-approved request with reason                                                                  2.36s  
+  ✓ it verifies priority without changing status                                                                 2.49s  
+  ✓ it records financial review bound to version_no                                                              2.46s  
+  ✓ it denies financial_review without explicit permission                                                       2.22s  
+  ✓ it blocks edit after submit                                                                                  2.24s  
+  ✓ it rejects archived optional supplier                                                                        2.08s  
+  ✓ it allocates unique PR numbers under concurrent allocation                                                   2.40s  
+  ✓ it keeps independent PR number sequences per tenant                                                          5.16s  
+  ✓ it rolls back PR sequence allocation when the surrounding transaction rolls back                             3.28s  
+  ✓ it does not advance PR sequence when create preconditions fail                                               3.91s  
+  ✓ it keeps version snapshots immutable                                                                         3.29s  
+  ✓ it lists purchase requests for viewer                                                                        3.15s  
+  ✓ it does not seed approval engine matrix on submit                                                            3.32s  
+  ✓ it denies list without purchase_requests.view even when create is held                                       3.56s  
+  ✓ it requires season for seasonal and rejects season on administrative                                         3.44s  
+  ✓ it rejects inactive and cross-tenant organization units                                                      6.07s  
+  ✓ it enforces optional supplier eligibility and cross-tenant 404                                               4.26s  
+  ✓ it rejects missing urgency justification for urgent priority                                                 2.15s  
+  ✓ it allows creator to record financial review when explicitly permitted                                       2.64s  
+  ✓ it blocks cancel when procurement engagement lock is set                                                     2.30s  
+  ✓ it returns duplicate hints for draft payload and purchase_request_id                                         4.90s  
+  ✓ it enforces documents permissions with purchase_requests.view for PR links                                   5.32s  
+
+   PASS  Tests\Feature\SuppliersAndProcurement\SupplierPhase4Wp01aApprovalConfigSchemaTest
+  ✓ it exposes the four WP01-A approval config tables                                                            0.10s  
+  ✓ it persists matrix rules levels and authority with tenant scope and relationships                            0.09s  
+  ✓ it enforces unique level_order per matrix                                                                    0.07s  
+  ✓ it fails closed without tenant context when querying matrices                                                0.04s  
+
+   PASS  Tests\Feature\SuppliersAndProcurement\SupplierPhase4Wp01bMatrixDraftTest
+  ✓ it creates a draft matrix and audits MATRIX_CREATED                                                          0.06s  
+  ✓ it updates draft name and rejects mutation on published                                                      0.12s  
+  ✓ it upserts and deletes rules on draft only with amount and FK validation                                     0.11s  
+  ✓ it upserts and deletes levels and rejects order conflicts                                                    0.09s  
+  ✓ it denies rule and level writes after publish                                                                0.12s  
+
+   PASS  Tests\Feature\SuppliersAndProcurement\SupplierPhase4Wp01cPublishTest
+  ✓ it publishes a valid draft, assigns version 1, and audits                                                    0.09s  
+  ✓ it retires prior published matrix and increments version_no                                                  0.14s  
+  ✓ it rejects republish of already published matrix                                                             0.11s  
+  ✓ it blocks publish without levels                                                                             0.07s  
+  ✓ it blocks publish without rules                                                                              0.07s  
+  ✓ it blocks publish when level_order is not contiguous 1..N                                                    0.10s  
+  ✓ it blocks publish without applies_when_unpriced rule                                                         0.09s  
+  ✓ it blocks publish when rules are ambiguous at equal specificity                                              0.10s  
+  ✓ it allows overlapping bands when specificity differs                                                         0.11s  
+  ✓ it computes specificity score per publish validator contract                                                 0.04s  
+
+   PASS  Tests\Feature\SuppliersAndProcurement\SupplierPhase4Wp01dAuthorityTest
+  ✓ it grants authority with covers_unpriced and audits AUTHORITY_GRANTED                                        1.66s  
+  ✓ it rejects overlapping active authority windows for the same user                                            1.75s  
+  ✓ it rejects cross-tenant user and non-positive amount                                                         1.65s  
+  ✓ it updates and revokes authority with audits                                                                 1.52s  
+  ✓ it registers Phase IV purchase_requests sensitive permissions without template grants                        0.04s  
+  ✓ it hides authority across tenants (tenant scope)                                                             1.53s  
+
+   PASS  Tests\Feature\SuppliersAndProcurement\SupplierPhase4Wp01eApiTest
+  ✓ it creates matrix, rules, levels and publishes via API                                                       1.83s  
+  ✓ it denies matrix and authority APIs without manage_approval_config (403)                                     1.96s  
+  ✓ it returns 404 for cross-tenant matrix and authority ids                                                     3.07s  
+  ✓ it grants updates and revokes authority via API                                                              1.83s  
+  ✓ it rejects overlapping authority grant via API with AUTHORITY_OVERLAP                                        1.80s  
+  ✓ it lists matrices filtered by status for config admin                                                        1.99s  
+
+   PASS  Tests\Feature\SuppliersAndProcurement\SupplierPhase4Wp02RoutingTest
+  ✓ it routes a submitted PR to under_review with instance and pending steps                                     2.31s  
+  ✓ it stays submitted with PR_MATRIX_MISSING when no published matrix exists                                    2.21s  
+  ✓ it is idempotent when route is invoked twice for the same version                                            2.17s  
+  ✓ it blocks routing when creator is the sole authority holder (SoD exclude)                                    2.41s  
+  ✓ it allows manual POST route by manage_approval_config after config is fixed                                  2.28s  
+
+   PASS  Tests\Feature\SuppliersAndProcurement\SupplierPhase4Wp03ApprovalDecisionsTest
+  ✓ it approves through levels to final approved with FR gate                                                    2.88s  
+  ✓ it rejects on active step and cancels remaining pending steps                                                2.82s  
+  ✓ it returns for revision then resubmit creates a new approval instance                                        2.77s  
+  ✓ it lets only one concurrent approve win; loser gets 409                                                      3.02s  
+
+   PASS  Tests\Feature\SuppliersAndProcurement\SupplierPhase4Wp04FinancialSodTest
+  ✓ it allows financial review while status is under_review                                                      2.85s  
+  ✓ it blocks final approve without a qualifying financial review                                                2.80s  
+  ✓ it blocks financial reviewer from completing final approve (SoD)                                             3.06s  
+  ✓ it blocks creator from approving at any level                                                                2.87s  
+  ✓ it returns PR_NO_ELIGIBLE_FINAL_APPROVER when final pool is empty                                            3.30s  
+
+   PASS  Tests\Feature\SuppliersAndProcurement\SupplierPhase4Wp05DelegationSlaTest
+  ✓ it creates self-delegation when actor has approve + direct authority                                         3.06s  
+  ✓ it clamps delegation max_amount to delegator direct ceiling                                                  3.07s  
+  ✓ it rejects from=to and re-delegation without direct authority                                                3.08s  
+  ✓ it rejects overlapping active from-to windows                                                                3.50s  
+  ✓ it admin manage_delegations can create and revoke for others                                                 3.12s  
+  ✓ it includes depth-1 delegate in pool with capped ceiling and SoD on acting user                              3.53s  
+  ✓ it revoked or expired delegation drops from pool                                                             3.77s  
+  ✓ it upserts and deletes SLA policies with manage_approval_config                                              3.11s  
+  ✓ it sets due_at from SLA on route and scan escalates without auto-approve                                     3.15s  
+  ✓ it returns 404 for cross-tenant delegation access                                                            4.28s  
+
+   PASS  Tests\Feature\SuppliersAndProcurement\SupplierPhase4Wp06CancelApprovedTest
+  ✓ it cancels approved PR with reason and audits PR_CANCEL_APPROVED                                             2.97s  
+  ✓ it blocks cancel-approved when procurement_engaged_at is set                                                 3.38s  
+  ✓ it rejects cancel-approved when not approved or reason too short or missing perm                             2.92s  
+  ✓ it returns 404 on cross-tenant cancel-approved                                                               3.98s  
+
+   PASS  Tests\Feature\SuppliersAndProcurement\SupplierPhase5ControlReportsTest
+  ✓ it requires auth and view_control_reports for JSON reports and CSV exports                                   1.84s  
+  ✓ it rejects date spans over 366 days                                                                          1.77s  
+  ✓ it exports CSV with UTF-8 BOM and formula injection prefix and audits export                                 1.83s  
+  ✓ it does not coerce unpriced totals to zero in outcomes                                                       1.82s  
+  ✓ it returns empty cross-tenant report rows for another tenant actor                                           2.98s  
+  ✓ it returns 404 for cross-tenant demand group while reports stay tenant-scoped                                2.75s  
+
+   PASS  Tests\Feature\SuppliersAndProcurement\SupplierPhase5DemandGroupsTest
+  ✓ it creates transitions links and rejects non-approved and dual membership                                    2.25s  
+  ✓ it allows view with purchase_requests.view and forbids mutate without consolidate_planning                   2.21s  
+  ✓ it locks membership when any active member is engaged and never writes engagement fields                     2.24s  
+  ✓ it auto-unlinks on cancel_approved in the same transaction without weakening engagement gate                 2.10s  
+  ✓ it returns 404 for cross-tenant demand group access                                                          3.08s  
+  ✓ it forbids invalid lifecycle transitions from closed or frozen to draft                                      2.22s  
+  ✓ it cancel unlink is idempotent when PR was never grouped                                                     2.14s  
+
+   PASS  Tests\Feature\SuppliersAndProcurement\SupplierPhase5Wp01SchemaTest
+  ✓ it exposes Phase V demand group tables and sequence                                                          0.06s  
+  ✓ it allocates DG-###### numbers per tenant and scopes models                                                  0.06s  
+  ✓ it enforces UNIQUE tenant_id+purchase_request_id on active memberships                                       1.19s  
+
+   PASS  Tests\Feature\SuppliersAndProcurement\SupplierPhaseS05Part1RfqTest
+  ✓ it creates rfq from approved pr and rejects non-approved                                                     2.57s  
+  ✓ it enforces authz and cross-tenant 404 for rfqs                                                              3.05s  
+  ✓ it publishes rfq atomically writing engagement and blocks cancel-approved and dg membership                  2.73s  
+  ✓ it rejects publish without lines and clears engagement on pre-award cancel                                   2.77s  
+  ✓ it exposes engagement fields on purchase request resource after publish                                      2.64s  
+  ✓ it does not engage pr when rfq remains draft                                                                 2.77s  
+  ✓ it AC-S05-R02 forces season_id from seasonal PR and omits season for administrative                          2.72s  
+
+   PASS  Tests\Feature\SuppliersAndProcurement\SupplierPhaseS05Part2OffersTest
+  ✓ it invites eligible active supplier and rejects ineligible                                                   2.69s  
+  ✓ it records submits withdraws offers and selects supplier with rationale                                      2.81s  
+  ✓ it rejects award when supplier becomes ineligible and enforces authz isolation                               3.07s  
+  ✓ it enforces offer submit withdraw status rules and duplicate active offers                                   3.28s  
+
+   PASS  Tests\Feature\SuppliersAndProcurement\SupplierPhaseS05Part3PurchaseOrderTest
+  ✓ it creates PO from awarded RFQ with winning offer lines and audits                                           2.99s  
+  ✓ it rejects PO from non-awarded RFQ                                                                           2.88s  
+  ✓ it rejects duplicate PO from the same award                                                                  6.21s  
+  ✓ it issues and cancels PO with permission gates and receipt block                                             6.27s  
+  ✓ it links optional same-tenant contract and rejects supplier mismatch / cross-tenant                          6.75s  
+  ✓ it returns 404 for cross-tenant PO access and enforces RBAC on create                                        7.13s  
+  ✓ it blocks updating issued PO and keeps supplier/lines immutable via draft update only                        7.09s  
+
+   PASS  Tests\Feature\SuppliersAndProcurement\SupplierPhaseS05Part4GoodsReceiptTest
+  ✓ it posts partial then full GRN with stock movement and non-stock line                                        8.48s  
+  ✓ it rejects GRN from draft PO, over-receipt, double post, and cancel after receipt                            7.44s  
+  ✓ it keeps manual ReceiveStock from fulfilling PO qty and enforces RBAC/cross-tenant                           8.35s  
+  ✓ it rejects inactive warehouse for stock lines and honors idempotency key                                     7.14s  
+
+   PASS  Tests\Feature\SuppliersAndProcurement\SupplierPhaseS05Part5ClosePurchaseOrderTest
+  ✓ it closes a fully received PO without short-close reason and keeps engagement                                7.74s  
+  ✓ it rejects draft close and short-close without mandatory reason                                              6.19s  
+  ✓ it short-closes partial remainder with reason and blocks further GRN create/post                             8.09s  
+  ✓ it rejects close of cancelled or already closed PO                                                           8.11s  
+  ✓ it enforces close RBAC and cross-tenant isolation                                                            7.96s  
+  ✓ it handles repeated partial receipts and rejects inventory-zero-after-normalize qty                          8.66s  
+
+   PASS  Tests\Feature\SuppliersAndProcurement\SupplierPhaseS05Part6EndToEndTest
+  ✓ it runs full cycle receive-all then close with links stock engagement and notifications                      7.48s  
+  ✓ it runs partial receive then short-close without inventing stock and keeps engagement                        6.18s  
+  ✓ it rolls back failed over-receipt create without partial draft rows                                          6.19s  
+  ✓ it keeps S05 sensitive permissions out of default role templates                                             0.08s  
+  ✓ it rejects tiny stock qty that normalizes to zero at inventory scale                                         6.01s  
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\SuppliersAndProcurement\SupplierPhase2AEligibilityTest > IIA-T14 supplier morph alias is re…   
+  Expected response status code [201] but received 422.
+Failed asserting that 422 is identical to 201.
+
+The following exception occurred during the last request:
+
+App\Modules\Documents\Exceptions\DocumentDomainException: نوع الملف غير مسموح أو غير متوافق. in D:\erp-hajj-security\backend\app\Modules\Documents\Exceptions\DocumentDomainException.php:45
+Stack trace:
+#0 D:\erp-hajj-security\backend\app\Modules\Documents\Support\DocumentFileStore.php(55): App\Modules\Documents\Exceptions\DocumentDomainException::invalidFile()
+#1 D:\erp-hajj-security\backend\app\Modules\Documents\Actions\UploadDocument.php(38): App\Modules\Documents\Support\DocumentFileStore->store(Object(Illuminate\Http\Testing\File))
+#2 D:\erp-hajj-security\backend\app\Modules\Documents\Controllers\DocumentController.php(66): App\Modules\Documents\Actions\UploadDocument->execute(Object(App\Models\User), Object(Illuminate\Http\Testing\File), Array, Object(App\Modules\Documents\Requests\UploadDocumentRequest))
+#3 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Routing\ControllerDispatcher.php(46): App\Modules\Documents\Controllers\DocumentController->store(Object(App\Modules\Documents\Requests\UploadDocumentRequest), Object(App\Modules\Documents\Actions\UploadDocument))
+#4 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Routing\Route.php(265): Illuminate\Routing\ControllerDispatcher->dispatch(Object(Illuminate\Routing\Route), Object(App\Modules\Documents\Controllers\DocumentController), 'store')
+#5 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Routing\Route.php(211): Illuminate\Routing\Route->runController()
+#6 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Routing\Router.php(822): Illuminate\Routing\Route->run()
+#7 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(180): Illuminate\Routing\Router->Illuminate\Routing\{closure}(Object(Illuminate\Http\Request))
+#8 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Routing\Middleware\SubstituteBindings.php(50): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#9 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Routing\Middleware\SubstituteBindings->handle(Object(Illuminate\Http\Request), Object(Closure))
+#10 D:\erp-hajj-security\backend\app\Core\Tenancy\Middleware\EnsureTenantIsActive.php(38): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#11 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Core\Tenancy\Middleware\EnsureTenantIsActive->handle(Object(Illuminate\Http\Request), Object(Closure))
+#12 D:\erp-hajj-security\backend\app\Core\Tenancy\Middleware\ResolveTenantContext.php(35): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#13 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Core\Tenancy\Middleware\ResolveTenantContext->handle(Object(Illuminate\Http\Request), Object(Closure))
+#14 D:\erp-hajj-security\backend\app\Core\Auth\Middleware\EnsureUserIsActive.php(34): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#15 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Core\Auth\Middleware\EnsureUserIsActive->handle(Object(Illuminate\Http\Request), Object(Closure))
+#16 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Auth\Middleware\Authenticate.php(63): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#17 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Auth\Middleware\Authenticate->handle(Object(Illuminate\Http\Request), Object(Closure), 'sanctum')
+#18 D:\erp-hajj-security\backend\vendor\laravel\sanctum\src\Http\Middleware\EnsureFrontendRequestsAreStateful.php(26): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#19 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(180): Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful->Laravel\Sanctum\Http\Middleware\{closure}(Object(Illuminate\Http\Request))
+#20 D:\erp-hajj-security\backend\vendor\laravel\sanctum\src\Http\Middleware\AuthenticateSession.php(60): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#21 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Laravel\Sanctum\Http\Middleware\AuthenticateSession->handle(Object(Illuminate\Http\Request), Object(Closure))
+#22 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(202): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#23 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): class@anonymous->handle(Object(Illuminate\Http\Request), Object(Closure))
+#24 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php(120): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#25 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php(63): Illuminate\Session\Middleware\StartSession->handleStatefulRequest(Object(Illuminate\Http\Request), Object(Illuminate\Session\Store), Object(Closure))
+#26 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Session\Middleware\StartSession->handle(Object(Illuminate\Http\Request), Object(Closure))
+#27 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse.php(36): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#28 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse->handle(Object(Illuminate\Http\Request), Object(Closure))
+#29 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Cookie\Middleware\EncryptCookies.php(74): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#30 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Cookie\Middleware\EncryptCookies->handle(Object(Illuminate\Http\Request), Object(Closure))
+#31 D:\erp-hajj-security\backend\vendor\laravel\sanctum\src\Http\Middleware\EnsureFrontendRequestsAreStateful.php(61): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#32 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(201): Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful->Laravel\Sanctum\Http\Middleware\{closure}(Object(Illuminate\Http\Request), Object(Closure))
+#33 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(137): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#34 D:\erp-hajj-security\backend\vendor\laravel\sanctum\src\Http\Middleware\EnsureFrontendRequestsAreStateful.php(25): Illuminate\Pipeline\Pipeline->then(Object(Closure))
+#35 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful->handle(Object(Illuminate\Http\Request), Object(Closure))
+#36 D:\erp-hajj-security\backend\app\Core\Shared\Middleware\AssignCorrelationId.php(33): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#37 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Core\Shared\Middleware\AssignCorrelationId->handle(Object(Illuminate\Http\Request), Object(Closure))
+#38 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(137): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#39 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Routing\Router.php(821): Illuminate\Pipeline\Pipeline->then(Object(Closure))
+#40 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Routing\Router.php(800): Illuminate\Routing\Router->runRouteWithinStack(Object(Illuminate\Routing\Route), Object(Illuminate\Http\Request))
+#41 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Routing\Router.php(764): Illuminate\Routing\Router->runRoute(Object(Illuminate\Http\Request), Object(Illuminate\Routing\Route))
+#42 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Routing\Router.php(753): Illuminate\Routing\Router->dispatchToRoute(Object(Illuminate\Http\Request))
+#43 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(200): Illuminate\Routing\Router->dispatch(Object(Illuminate\Http\Request))
+#44 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(180): Illuminate\Foundation\Http\Kernel->Illuminate\Foundation\Http\{closure}(Object(Illuminate\Http\Request))
+#45 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(38): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#46 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull.php(31): Illuminate\Foundation\Http\Middleware\TransformsRequest->handle(Object(Illuminate\Http\Request), Object(Closure))
+#47 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull->handle(Object(Illuminate\Http\Request), Object(Closure))
+#48 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(38): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#49 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TrimStrings.php(51): Illuminate\Foundation\Http\Middleware\TransformsRequest->handle(Object(Illuminate\Http\Request), Object(Closure))
+#50 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\TrimStrings->handle(Object(Illuminate\Http\Request), Object(Closure))
+#51 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePostSize.php(27): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#52 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\ValidatePostSize->handle(Object(Illuminate\Http\Request), Object(Closure))
+#53 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance.php(109): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#54 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance->handle(Object(Illuminate\Http\Request), Object(Closure))
+#55 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Http\Middleware\HandleCors.php(74): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#56 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\HandleCors->handle(Object(Illuminate\Http\Request), Object(Closure))
+#57 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Http\Middleware\TrustProxies.php(60): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#58 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\TrustProxies->handle(Object(Illuminate\Http\Request), Object(Closure))
+#59 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks.php(22): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#60 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks->handle(Object(Illuminate\Http\Request), Object(Closure))
+#61 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePathEncoding.php(26): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#62 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\ValidatePathEncoding->handle(Object(Illuminate\Http\Request), Object(Closure))
+#63 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(137): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#64 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(175): Illuminate\Pipeline\Pipeline->then(Object(Closure))
+#65 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(144): Illuminate\Foundation\Http\Kernel->sendRequestThroughRouter(Object(Illuminate\Http\Request))
+#66 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(607): Illuminate\Foundation\Http\Kernel->handle(Object(Illuminate\Http\Request))
+#67 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(397): Illuminate\Foundation\Testing\TestCase->call('POST', '/api/v1/documen...', Array, Array, Array, Array)
+#68 D:\erp-hajj-security\backend\tests\Feature\SuppliersAndProcurement\SupplierPhase2AEligibilityTest.php(861): Illuminate\Foundation\Testing\TestCase->post('/api/v1/documen...', Array)
+#69 D:\erp-hajj-security\backend\tests\Feature\SuppliersAndProcurement\SupplierPhase2AEligibilityTest.php(868): P\Tests\Feature\SuppliersAndProcurement\SupplierPhase2AEligibilityTest->{closure}(50)
+#70 D:\erp-hajj-security\backend\vendor\pestphp\pest\src\Factories\TestCaseMethodFactory.php(171): P\Tests\Feature\SuppliersAndProcurement\SupplierPhase2AEligibilityTest->{closure}()
+#71 [internal function]: P\Tests\Feature\SuppliersAndProcurement\SupplierPhase2AEligibilityTest->Pest\Factories\{closure}()
+#72 D:\erp-hajj-security\backend\vendor\pestphp\pest\src\Concerns\Testable.php(419): call_user_func_array(Object(Closure), Array)
+#73 D:\erp-hajj-security\backend\vendor\pestphp\pest\src\Support\ExceptionTrace.php(26): P\Tests\Feature\SuppliersAndProcurement\SupplierPhase2AEligibilityTest->Pest\Concerns\{closure}()
+#74 D:\erp-hajj-security\backend\vendor\pestphp\pest\src\Concerns\Testable.php(419): Pest\Support\ExceptionTrace::ensure(Object(Closure))
+#75 D:\erp-hajj-security\backend\vendor\pestphp\pest\src\Concerns\Testable.php(321): P\Tests\Feature\SuppliersAndProcurement\SupplierPhase2AEligibilityTest->__callClosure(Object(Closure), Array)
+#76 D:\erp-hajj-security\backend\vendor\pestphp\pest\src\Factories\TestCaseFactory.php(173) : eval()'d code(260): P\Tests\Feature\SuppliersAndProcurement\SupplierPhase2AEligibilityTest->__runTest(Object(Closure))
+#77 D:\erp-hajj-security\backend\vendor\phpunit\phpunit\src\Framework\TestCase.php(1667): P\Tests\Feature\SuppliersAndProcurement\SupplierPhase2AEligibilityTest->__pest_evaluable_IIA_T14_supplier_morph_alias_is_registered_and_linkable_through_the_Documents_API()
+#78 D:\erp-hajj-security\backend\vendor\phpunit\phpunit\src\Framework\TestCase.php(519): PHPUnit\Framework\TestCase->runTest()
+#79 D:\erp-hajj-security\backend\vendor\phpunit\phpunit\src\Framework\TestRunner\TestRunner.php(87): PHPUnit\Framework\TestCase->runBare()
+#80 D:\erp-hajj-security\backend\vendor\phpunit\phpunit\src\Framework\TestCase.php(365): PHPUnit\Framework\TestRunner->run(Object(P\Tests\Feature\SuppliersAndProcurement\SupplierPhase2AEligibilityTest))
+#81 D:\erp-hajj-security\backend\vendor\phpunit\phpunit\src\Framework\TestSuite.php(369): PHPUnit\Framework\TestCase->run()
+#82 D:\erp-hajj-security\backend\vendor\phpunit\phpunit\src\Framework\TestSuite.php(369): PHPUnit\Framework\TestSuite->run()
+#83 D:\erp-hajj-security\backend\vendor\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+#84 D:\erp-hajj-security\backend\vendor\phpunit\phpunit\src\TextUI\Application.php(211): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+#85 D:\erp-hajj-security\backend\vendor\pestphp\pest\src\Kernel.php(103): PHPUnit\TextUI\Application->run(Array)
+#86 D:\erp-hajj-security\backend\vendor\pestphp\pest\bin\pest(184): Pest\Kernel->handle(Array, Array)
+#87 D:\erp-hajj-security\backend\vendor\pestphp\pest\bin\pest(192): {closure}()
+#88 D:\erp-hajj-security\backend\vendor\bin\pest(119): include('D:\\erp-hajj-sec...')
+#89 {main}
+
+----------------------------------------------------------------------------------
+
+نوع الملف غير مسموح أو غير متوافق.
+
+  at tests\Feature\SuppliersAndProcurement\SupplierPhase2AEligibilityTest.php:868
+    864▕             'linkable_type' => 'supplier',
+    865▕             'linkable_id' => $linkId,
+    866▕         ]);
+    867▕ 
+  ➜ 868▕     $upload($supplier->id)->assertCreated();
+    869▕     expect(withTenant($ctx['tenant'], fn () => Document::query()
+    870▕         ->where('linkable_type', 'supplier')->where('linkable_id', $supplier->id)->count()))->toBe(1);
+    871▕ 
+    872▕     // Another tenant's supplier cannot be linked.
+
+
+  Tests:    1 failed, 1 skipped, 283 passed (3120 assertions)
+  Duration: 1284.87s
+
+===== END mysql-s04-feature EXIT=1 ELAPSED=1285s =====
+APP_ENV=testing
+DB_HOST=127.0.0.1
+DB_PORT=33118
+DB_DATABASE=erp_hajj_testing
+DB_USERNAME=root
+VERSION=8.0.46
+CURRENT_DATABASE=erp_hajj_testing
+IDENTITY_OK
+===== START mysql-s04-concurrency =====
+
+   PASS  Tests\Concurrency\SupplierNumberConcurrencyTest
+  ✓ S04 concurrent supplier number workers allocate distinct values                                            432.48s  
+  ✓ SUP cold-start: eight simultaneous OS processes allocate distinct first numbers                            439.49s  
+  ✓ SUP sequences are independent per tenant under concurrent workers                                          385.00s  
+  ✓ SUP sequence rolls back with surrounding transaction                                                       424.84s  
+
+   PASS  Tests\Concurrency\SupplierDocumentRecordConcurrencyTest
+  ✓ S04 II-A concurrent create of the same requirement yields exactly one current record (Action path)         427.27s  
+  ✓ S04 II-A database unique index alone blocks concurrent raw inserts that skip the supplier lock             448.73s  
+  ✓ S04 II-A concurrent supersede of one record yields exactly one replacement and one current row             273.12s  
+
+   PASS  Tests\Concurrency\SupplierBankIbanClaimConcurrencyTest
+  ✓ F-M1 concurrent cross-family acquire: one owner wins, loser gets SUPPLIER_BANK_IBAN_DUPLICATE              279.13s  
+  ✓ F-M1 concurrent same-family acquire: single claim row and ownership-validated holder refresh               273.14s  
+  ✓ F-M1 concurrent acquire then safe release leaves zero claim rows when versions are rejected                280.34s  
+  ✓ F-M1 tenant isolation: concurrent acquire in tenant B cannot observe tenant A claim                        281.07s  
+  ✓ F-M1 nested unique-conflict recovery maps to domain duplicate without invalid txn state                    275.76s  
+
+   PASS  Tests\Concurrency\SupplierBankActionConcurrencyTest
+  ✓ WP02 concurrent set-primary yields exactly one primary verified account                                    277.21s  
+  ✓ WP02 concurrent create with same IBAN across suppliers: one claim owner                                    275.45s  
+
+   PASS  Tests\Concurrency\SupplierBankDeadlockConcurrencyTest
+  ✓ WP05-D1 genuine MySQL deadlock is detected and BankingTransaction retries to success                       283.38s  
+  ✓ WP05-D2 BankingTransaction retry exhaustion surfaces QueryException after ATTEMPTS                         275.22s  
+
+   PASS  Tests\Concurrency\SupplierCriteriaPackConcurrencyTest
+  ✓ WP01 concurrent publish of same draft yields one published pack                                            259.69s  
+  ✓ WP01 concurrent draft create for same category yields one draft                                            260.42s  
+
+   PASS  Tests\Concurrency\SupplierEvaluationConcurrencyTest
+  ✓ IIC concurrent submit of same draft yields one pending evaluation SEC-T6                                   271.28s  
+  ✓ IIC concurrent approve of same pending yields one approved evaluation SEC-T6                               262.03s  
+
+   PASS  Tests\Concurrency\PurchaseRequestNumberConcurrencyTest
+  ✓ PR cold-start: simultaneous OS processes allocate distinct first numbers                                   264.92s  
+  ✓ PR numbering remains unique after sequence already initialized                                             259.53s  
+  ✓ PR sequences are independent per tenant under concurrent workers                                           258.03s  
+  ✓ PR create path: multi-process CreatePurchaseRequest loses no rows on cold start                            261.45s  
+
+   PASS  Tests\Concurrency\EvaluationNumberConcurrencyTest
+  ✓ SEV cold-start: simultaneous OS processes allocate distinct first numbers                                  259.57s  
+  ✓ SEV numbering remains unique after sequence already initialized                                            258.30s  
+  ✓ SEV sequences are independent per tenant under concurrent workers                                          259.48s  
+
+  Tests:    27 passed (463 assertions)
+  Duration: 8207.29s
+
+===== END mysql-s04-concurrency EXIT=0 ELAPSED=8208s =====
+APP_ENV=testing
+DB_HOST=127.0.0.1
+DB_PORT=33118
+DB_DATABASE=erp_hajj_testing
+DB_USERNAME=root
+VERSION=8.0.46
+CURRENT_DATABASE=erp_hajj_testing
+IDENTITY_OK
+===== START mysql-s05-concurrency =====
+
+   PASS  Tests\Concurrency\ProcurementRfqPublishConcurrencyTest
+  ✓ S05 concurrent publish of same RFQ yields one published and single engagement write                        267.05s  
+  ✓ S05 concurrent publish of two draft RFQs on same PR keeps consistent single engagement                     264.72s  
+
+   PASS  Tests\Concurrency\ProcurementRfqSelectConcurrencyTest
+  ✓ S05 concurrent select-supplier yields exactly one award                                                    261.99s  
+
+   PASS  Tests\Concurrency\PurchaseOrderCreateConcurrencyTest
+  ✓ S05 concurrent PO create from same award yields exactly one PO                                             262.73s  
+
+   PASS  Tests\Concurrency\GoodsReceiptPostConcurrencyTest
+  ✓ S05 concurrent GRN posts never exceed ordered qty                                                          261.08s  
+
+   PASS  Tests\Concurrency\PurchaseOrderCloseConcurrencyTest
+  ✓ S05 concurrent close vs GRN post serializes without orphan stock after short-close                         260.98s  
+
+  Tests:    6 passed (74 assertions)
+  Duration: 1578.89s
+
+===== END mysql-s05-concurrency EXIT=0 ELAPSED=1579s =====
+APP_ENV=testing
+DB_HOST=127.0.0.1
+DB_PORT=33118
+DB_DATABASE=erp_hajj_testing
+DB_USERNAME=root
+VERSION=8.0.46
+CURRENT_DATABASE=erp_hajj_testing
+IDENTITY_OK
+===== START mysql-s06-feature =====
+
+   PASS  Tests\Feature\SeasonProjects\SeasonProjectBaselineConcurrencyRegressionTest
+  ✓ it rejects a second approve of the same draft baseline and leaves a single approved row                    264.39s  
+
+   PASS  Tests\Feature\SeasonProjects\SeasonProjectPart1SchemaTest
+  ✓ Part1 migrations create season project tables and extend tasks                                               0.06s  
+  ✓ Part1 MVP tasks remain valid with null project and season fields                                             0.10s  
+  ✓ Part1 project numbers allocate per tenant and season and never reuse after soft delete                       0.10s  
+  ✓ Part1 generator is sequential under lock for same season                                                     0.08s  
+  ✓ Part1 generator stays consistent across two seasons inside one outer transaction                             0.06s  
+  ✓ Part1 soft delete allows draft only and rejects dependents                                                   0.19s  
+  ✓ Part1 PO link unique per tenant prevents double counting                                                     0.07s  
+  ✓ Part1 phases and projects are tenant scoped                                                                  0.08s  
+  ✓ Part1 cross-tenant season FK is rejected                                                                     0.06s  
+  ✓ Part2/3 registers season-projects CRUD lifecycle and phase routes without restore reopen                     0.03s  
+  ✓ Part1 rollback drops season project schema and task extensions                                              48.97s  
+
+   PASS  Tests\Feature\SeasonProjects\SeasonProjectPart2ApiTest
+  ✓ Part2 unauthenticated season project routes are denied                                                     263.16s  
+  ✓ Part2 create list show update draft project with numbering filters and pagination                            1.26s  
+  ✓ Part2 season isolation hides other season projects                                                           1.21s  
+  ✓ Part2 cross-tenant project access returns 404                                                                2.06s  
+  ✓ Part2 activation requires active same-tenant employee owner E-Q11                                            1.24s  
+  ✓ Part2 activation rejects inactive and cross-tenant employees                                                 1.24s  
+  ✓ Part2 cancel is rejected while open tasks exist C-Q01                                                        1.21s  
+  ✓ Part2 cancel succeeds after all project tasks are closed                                                     1.24s  
+  ✓ Part2 invalid lifecycle transitions are rejected                                                             1.23s  
+  ✓ Part2 complete endpoint is enabled by Part 3 with open tasks remaining                                       1.27s  
+  ✓ Part2 draft soft-delete and dependency guards E-Q14                                                          1.32s  
+  ✓ Part2 permissions fail closed and sensitive cancel is not default                                            2.08s  
+  ✓ Part2 reassign owner on active project                                                                       1.26s  
+  ✓ Part2 no restore or reopen routes exist; Part3 phase routes are registered                                   0.05s  
+  ✓ Part2 manage_budget is required to set budget fields                                                         1.24s  
+  ✓ Part2 legacy MVP tasks still create without project linkage                                                  1.18s  
+
+   PASS  Tests\Feature\SeasonProjects\SeasonProjectPart3ApiTest
+  ✓ Part3 phase CRUD ordering and isolation                                                                      1.34s  
+  ✓ Part3 phase delete unlinks tasks without deleting them E-Q03                                                 1.19s  
+  ✓ Part3 task project phase validation and legacy compatibility                                                 1.22s  
+  ✓ Part3 E-Q10 freeze after project completion                                                                  1.36s  
+  ✓ Part3 cancel open frozen task remains allowed after project complete                                         1.38s  
+  ✓ Part3 C-Q01 cancel rejected with open tasks then allowed when closed                                         1.38s  
+  ✓ Part3 delay projection sync and recompute command E-Q05                                                      1.50s  
+  ✓ Part3 manage_phases permission fail-closed                                                                   1.17s  
+  ✓ Part3 no budget PO routes and no season-project restore                                                      0.04s  
+
+   PASS  Tests\Feature\SeasonProjects\SeasonProjectPart4BudgetTest
+  ✓ Part4 budget read update requires manage_budget and respects lifecycle                                       1.22s  
+  ✓ Part4 same-tenant cross-season PO link allowed E-Q04; currency mismatch 422 E-Q09                            1.29s  
+  ✓ Part4 cross-tenant PO link is 404 and duplicate link rejected                                                2.19s  
+  ✓ Part4 draft and cancelled PO are not linkable; unlink preserves PO                                           1.32s  
+  ✓ Part4 E-Q07 posted GRN actual and E-Q08 remaining without double counting                                    1.27s  
+  ✓ Part4 currency locked when links exist; cancelled PO contributes zero                                        1.32s  
+
+   PASS  Tests\Feature\SeasonProjects\SeasonProjectPart6HardeningTest
+  ✓ Part6 F-Q03 tenant_owner template includes budget/link_po; complete/cancel remain sensitive-only             0.07s  
+  ✓ Part6 F-Q03 unauthorized user cannot manage_budget or link_po                                                1.28s  
+  ✓ Part6 UAT1 draft assign active employee activate                                                             1.16s  
+  ✓ Part6 UAT2 phase delete keeps tasks E-Q03                                                                    1.29s  
+  ✓ Part6 UAT3 complete with open tasks freezes mutations E-Q10                                                  1.28s  
+  ✓ Part6 UAT4 cancel rejects open tasks then succeeds after terminal tasks C-Q01                                1.41s  
+  ✓ Part6 UAT5 same-tenant cross-season PO link E-Q04                                                            1.24s  
+  ✓ Part6 UAT6 currency mismatch 422 E-Q09                                                                       1.26s  
+  ✓ Part6 UAT7-8 partial GRN actual then closed PO outstanding zero F-Q01/F-Q02                                  1.30s  
+  ✓ Part6 unlink without receipts allowed; unlink after posted GRN fail-closed                                   1.32s  
+  ✓ Part6 terminal project cannot link PO                                                                        1.23s  
+  ✓ Part6 currency drift after link yields financials unavailable not zeros                                      1.26s  
+  ✓ Part6 delay daily schedule registered and command idempotent E-Q05                                           1.25s  
+  ✓ Part6 cancelled PO outstanding and actual zeroed in summary                                                  1.37s  
+  ✓ Part6 draft soft-delete remains draft-only; no restore endpoint                                              1.21s  
+
+   PASS  Tests\Feature\SeasonProjects\SeasonProjectProgressBaselineSecurityTest
+  ✓ it returns 404 when approving a baseline that belongs to a different same-tenant project                     1.25s  
+  ✓ it forbids draft upsert without progress baseline manage permission                                          1.98s  
+
+  Tests:    60 passed (461 assertions)
+  Duration: 637.24s
+
+===== END mysql-s06-feature EXIT=0 ELAPSED=637s =====
+APP_ENV=testing
+DB_HOST=127.0.0.1
+DB_PORT=33118
+DB_DATABASE=erp_hajj_testing
+DB_USERNAME=root
+VERSION=8.0.46
+CURRENT_DATABASE=erp_hajj_testing
+IDENTITY_OK
+===== START mysql-s07-feature =====
+
+   PASS  Tests\Feature\RisksAndComplaints\ComplaintApiPart3Test
+  ✓ it registers complaints permissions with sensitive close and reopen                                        255.87s  
+  ✓ it requires authentication for complaint endpoints                                                           0.08s  
+  ✓ it denies complaint actions without permission                                                               1.26s  
+  ✓ it creates lists shows updates notes and soft-deletes a new complaint                                        1.27s  
+  ✓ it runs full complaint lifecycle with assign escalate resolve close reopen                                   2.98s  
+  ✓ it allows escalation by assignee user without escalate permission                                            2.00s  
+  ✓ it rejects resolve by non-assignee even with resolve permission                                              2.15s  
+  ✓ it requires close and reopen reasons and sensitive permissions                                               2.96s  
+  ✓ it returns conflict on stale complaint transitions                                                           1.21s  
+  ✓ it isolates complaints across tenants and seasons                                                            2.13s  
+  ✓ it rejects unknown project_id and invalid linked entities for complaints                                     1.16s  
+  ✓ it links a complaint to a valid season project                                                               1.16s  
+  ✓ it blocks soft-delete after review or assignment                                                             1.29s  
+  ✓ it writes audit records for material complaint changes                                                       3.00s  
+  ✓ it checks each complaints permission gate independently                                                      5.29s  
+  ✓ it rejects invalid category codes on staff intake                                                            1.23s  
+  ✓ it rejects escalate from new and closed without reopen                                                       1.17s  
+
+   PASS  Tests\Feature\RisksAndComplaints\OperationalLinksIsolationTest
+  ✓ it rejects foreign-tenant and foreign-season operational links on risk create                                2.10s  
+  ✓ it rejects same-tenant foreign-season operational links on risk create                                       1.26s  
+  ✓ it forbids operational-links capabilities without risks or complaints view                                   1.24s  
+
+   PASS  Tests\Feature\RisksAndComplaints\RiskApiPart2Test
+  ✓ it registers risks permissions and keeps approve_assessment sensitive-explicit-only                          1.14s  
+  ✓ it requires authentication for risk endpoints                                                                0.05s  
+  ✓ it denies risk actions without permission                                                                    1.30s  
+  ✓ it creates lists shows updates and soft-deletes an identified risk                                           1.28s  
+  ✓ it enforces assessment score severity boundaries                                                             1.52s  
+  ✓ it runs full lifecycle with treatment assignment and closure                                                 2.20s  
+  ✓ it forbids self-approval even with approve_assessment permission                                             1.25s  
+  ✓ it requires treatment and assessment before approval                                                         2.00s  
+  ✓ it returns conflict on stale state transitions                                                               2.02s  
+  ✓ it isolates risks across tenants and seasons                                                                 2.13s  
+  ✓ it rejects unknown project_id when SeasonProjects is available                                               1.20s  
+  ✓ it links a risk to a valid season project                                                                    1.22s  
+  ✓ it rejects invalid linked entities                                                                           1.18s  
+  ✓ it blocks soft-delete after assessment progression                                                           1.17s  
+  ✓ it writes audit records for material risk changes                                                            2.11s  
+  ✓ it allocates unique risk numbers per season year                                                             1.18s  
+  ✓ it checks each risks permission gate independently                                                           5.45s  
+  ✓ it rejects treatment while identified                                                                        1.21s  
+  ✓ it validates treatment employee belongs to tenant                                                            1.22s  
+
+   PASS  Tests\Feature\RisksAndComplaints\RisksAndComplaintsPart1SchemaTest
+  ✓ it creates S07 Part 1 tables with tenant_id where required                                                   0.08s  
+  ✓ it declares expected unique indexes for numbers and tenant-id composites                                     0.06s  
+  ✓ it does not declare a project_id foreign key (S06 optional / D08)                                            0.05s  
+  ✓ it exposes provisional complaint category codes in config                                                    0.04s  
+  ✓ it calculates severity bands per D02                                                                         0.05s  
+  ✓ it creates risks and complaints via factories with default states                                            1.15s  
+  ✓ it allows nullable project_id without SeasonProjects FK                                                      1.11s  
+  ✓ it allocates sequential numbers under lock without reuse after soft-delete                                   1.28s  
+  ✓ it recalculates score and severity when likelihood and impact are set                                        1.19s  
+  ✓ it soft-deletes identified risks and rejects delete after assessment                                         1.18s  
+  ✓ it soft-deletes new complaints and rejects delete after assignment                                           1.20s  
+  ✓ it creates treatment and notes relationships                                                                 1.18s  
+  ✓ it fails closed when querying tenant-owned models without tenant context                                     0.04s  
+  ✓ it scopes risks to the active tenant context                                                                 1.90s  
+  ✓ it overwrites client-supplied tenant_id from context on create                                               1.24s  
+  ✓ it stores sequence rows keyed by tenant season and year                                                      1.27s  
+
+   PASS  Tests\Feature\RisksAndComplaints\RisksComplaintsNotificationsPart4Test
+  ✓ it creates durable occurrence table for S07 notification dedupe                                              0.07s  
+  ✓ it registers S07 notification types in the curated catalog                                                   0.03s  
+  ✓ it notifies assignee on risk assignment and skips missing user_id                                            3.41s  
+  ✓ it assigns A then B then A again yielding two distinct notifications to A                                    2.75s  
+  ✓ it notifies on complaint assign escalate resolve reopen with correct recipients                              3.76s  
+  ✓ it emits distinct resolution notifications across resolve-close-reopen-resolve                               3.03s  
+  ✓ it emits distinct severity alerts when reassessment re-enters the high/critical band                         2.21s  
+  ✓ it emits severity alert on approval with a distinct approve occurrence                                       2.06s  
+  ✓ it retries identical occurrence without duplicate notification                                               1.97s  
+  ✓ it rolls back notification and occurrence when transaction fails                                             2.99s  
+  ✓ it collapses concurrent duplicate delivery attempts for one occurrence                                       2.00s  
+  ✓ it keeps severity alerts tenant scoped                                                                       2.83s  
+  ✓ it does not expose complaint body in notification payloads                                                   2.92s  
+
+   PASS  Tests\Feature\RisksAndComplaints\RisksComplaintsPart6GapClosureTest
+  ✓ it maps risk and complaint audit entities to operational_* types                                             1.31s  
+  ✓ it returns risk timeline for viewers without requiring audit.view                                            2.30s  
+  ✓ it denies timeline without risks.view                                                                        2.04s  
+  ✓ it reports season projects available when S06 is present                                                     1.23s  
+  ✓ it rejects project_id when SeasonProjects table is unavailable                                               1.20s  
+  ✓ it allows escalate via assignee path and escalate permission path                                            3.91s  
+  ✓ it UAT: full risk lifecycle with timeline and notifications                                                  2.99s  
+  ✓ it UAT: complaint reopen with reason and distinct resolve notifications                                      2.98s  
+  ✓ it UAT: cross-tenant risk show returns 404                                                                   1.99s  
+  ✓ it UAT: rolled-back assign produces zero notification and occurrence                                         2.89s  
+
+  Tests:    78 passed (524 assertions)
+  Duration: 387.90s
+
+===== END mysql-s07-feature EXIT=0 ELAPSED=388s =====
+APP_ENV=testing
+DB_HOST=127.0.0.1
+DB_PORT=33118
+DB_DATABASE=erp_hajj_testing
+DB_USERNAME=root
+VERSION=8.0.46
+CURRENT_DATABASE=erp_hajj_testing
+IDENTITY_OK
+===== START mysql-s06-s07-concurrency =====
+
+   PASS  Tests\Concurrency\SeasonProjectNumberConcurrencyTest
+  ✓ SPJ cold-start: simultaneous OS processes allocate distinct first numbers per season                       260.81s  
+  ✓ SPJ numbering remains unique after sequence already initialized                                            256.31s  
+  ✓ SPJ sequences are independent per season                                                                   256.37s  
+
+   PASS  Tests\Concurrency\OperationalRiskNumberConcurrencyTest
+  ✓ RSK cold-start: simultaneous OS processes allocate distinct numbers                                        256.72s  
+  ✓ RSK numbering remains unique after sequence initialized                                                    256.60s  
+
+   PASS  Tests\Concurrency\OperationalComplaintNumberConcurrencyTest
+  ✓ CMP cold-start: simultaneous OS processes allocate distinct numbers                                        256.30s  
+  ✓ CMP numbering remains unique after sequence initialized                                                    263.32s  
+
+  Tests:    7 passed (159 assertions)
+  Duration: 1806.74s
+
+===== END mysql-s06-s07-concurrency EXIT=0 ELAPSED=1807s =====
+APP_ENV=testing
+DB_HOST=127.0.0.1
+DB_PORT=33118
+DB_DATABASE=erp_hajj_testing
+DB_USERNAME=root
+VERSION=8.0.46
+CURRENT_DATABASE=erp_hajj_testing
+IDENTITY_OK
+===== START mysql-s08-schema =====
+
+   INFO  Nothing to migrate.  
+
+table=season_reminder_rules ok
+season_template_items.snapshot_json ok
+season_copy_previews.source_season_id ok
+season_copy_runs.source_season_id ok
+season_copy_row_provenance.source_season_id ok
+season_copy_row_provenance.natural_key ok
+CREATE TABLE `season_reminder_rules` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `tenant_id` bigint unsigned NOT NULL,
+  `season_id` bigint unsigned NOT NULL,
+  `code` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `title` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `body` varchar(1000) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `severity` varchar(16) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `status` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'draft',
+  `trigger_mode` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `trigger_on` date DEFAULT NULL,
+  `offset_days` int DEFAULT NULL,
+  `recipient_mode` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'permission_holders',
+  `recipient_permission` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `created_by` bigint unsigned NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `sea_rem_tenant_season_code_uq` (`tenant_id`,`season_id`,`code`),
+  KEY `sea_rem_created_by_fk` (`created_by`),
+  KEY `sea_rem_tenant_season_status_idx` (`tenant_id`,`season_id`,`status`),
+  KEY `sea_rem_tenant_status_mode_idx` (`tenant_id`,`status`,`trigger_mode`),
+  CONSTRAINT `sea_rem_created_by_fk` FOREIGN KEY (`created_by`) REFERENCES `users` (`id`) ON DELETE RESTRICT,
+  CONSTRAINT `sea_rem_season_fk` FOREIGN KEY (`tenant_id`, `season_id`) REFERENCES `seasons` (`tenant_id`, `id`) ON DELETE RESTRICT,
+  CONSTRAINT `sea_rem_tenant_fk` FOREIGN KEY (`tenant_id`) REFERENCES `tenants` (`id`) ON DELETE RESTRICT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+nullable source_season_id ok
+===== END mysql-s08-schema EXIT=0 =====
+APP_ENV=testing
+DB_HOST=127.0.0.1
+DB_PORT=33118
+DB_DATABASE=erp_hajj_testing
+DB_USERNAME=root
+VERSION=8.0.46
+CURRENT_DATABASE=erp_hajj_testing
+IDENTITY_OK
+===== START mysql-s08-seasonal =====
+
+   PASS  Tests\Feature\SeasonalTemplates\ScanSeasonRemindersTest
+  ✓ it registers the scanner in the daily schedule next to the other notification scans                        252.99s  
+  ✓ it fires an active rule of an active season on its tenant-local date to every permission holder              1.25s  
+  ✓ it uses the type default severity and a composer fallback when the rule has no body                          1.18s  
+  ✓ it computes offset_from_season_start rules from the season operational start (signed, date-only)             1.15s  
+  ✓ it never fires for draft or closed seasons (Control A)                                                       1.17s  
+  ✓ it skips draft, paused and archived rules                                                                    1.22s  
+  ✓ it does not fire on another date and is idempotent within the same day                                       1.19s  
+  ✓ it does not re-deliver after a same-day title, body, severity, permission or trigger edit (Control B, no le… 1.45s  
+  ✓ it does not re-deliver after pause and resume on the same day                                                1.26s  
+  ✓ it does not fire when the trigger is changed to tomorrow before the first scan                               1.17s  
+  ✓ it delivers again on a later date because the bucket is the tenant-local day                                 1.15s  
+  ✓ it uses the tenant timezone, falling back to Asia/Riyadh                                                     1.17s  
+  ✓ it skips suspended and other non-active tenants entirely                                                     1.12s  
+  ✓ it delivers only to active holders of the rule permission within the tenant                                  3.72s  
+  ✓ it never delivers a rule whose permission is no longer on the allowlist                                      1.14s  
+  ✓ it keeps tenants isolated: each tenant only notifies its own users for its own rules                         2.03s  
+
+   PASS  Tests\Feature\SeasonalTemplates\SeasonReminderRulesApiTest
+  ✓ it registers season reminder permissions with the agreed role grants (D20)                                   1.34s  
+  ✓ it requires authentication for every reminder rule endpoint                                                  0.08s  
+  ✓ it denies reminder rule actions without the matching permission and separates view from manage               3.21s  
+  ✓ it creates a draft rule that ignores client supplied status, tenant, recipient mode and user ids             1.36s  
+  ✓ it validates the rule payload                                                                                1.23s  
+  ✓ it enforces a consistent trigger for each mode                                                               1.24s  
+  ✓ it walks the rule lifecycle draft → active ⇄ paused → archived with audit and edit rules                     1.40s  
+  ✓ it keeps code unique per season and immutable                                                                1.23s  
+  ✓ it switches trigger mode as a whole on update and re-validates partial trigger edits                         1.29s  
+  ✓ it exposes an approved recipient allowlist of view-scoped permissions that exist in the catalog              0.03s  
+  ✓ it rejects recipient permissions outside the allowlist on create, update and activate                        1.35s  
+  ✓ it blocks create, edit and activate on closed seasons while pause and archive stay possible                  1.28s  
+  ✓ it returns 404 for every cross-tenant season and rule access and never leaks rules between tenants           1.26s  
+  ✓ it enforces the composite season foreign key and unique code per season at the database level                1.20s  
+
+   PASS  Tests\Feature\SeasonalTemplates\SeasonReminderRulesCopyTest
+  ✓ it declares the kind in the allowlist with the exact field list, date field and required permission          0.05s  
+  ✓ it copies live rules into a draft season as drafts, remaps absolute dates, keeps offsets and never copies s… 1.37s  
+  ✓ it creates draft rules from a snapshot template and captures reminder rules from a live season               1.26s  
+  ✓ it rejects forbidden fields, invalid permissions and inconsistent triggers in reminder snapshots instead of… 1.30s  
+  ✓ it is idempotent, protects manual edits and locks rules that are no longer draft or paused                   1.52s  
+  ✓ it updates a system-owned unmodified rule on re-copy and keeps it draft                                      1.47s  
+  ✓ it excludes absolute dates without a snapshot anchor but still copies offset rules                           1.32s  
+  ✓ it flags a source rule whose permission left the allowlist as a missing dependency that can only be skipped  1.25s  
+  ✓ it requires season_reminders.manage in addition to the copy permissions                                      2.91s  
+  ✓ it treats templates of the previous matrix version as unusable and keeps the old alias denied                1.25s  
+  ✓ it keeps reminder copy tenant isolated                                                                       1.23s  
+
+   PASS  Tests\Feature\SeasonalTemplates\SeasonTemplatesApiTest
+  ✓ it registers season template and copy permissions with the agreed role grants                                1.20s  
+  ✓ it requires authentication for every season template and copy endpoint                                       0.04s  
+  ✓ it denies season template and copy actions without the matching permission                                   1.29s  
+  ✓ it separates view, manage, preview, execute and history permissions                                          4.55s  
+  ✓ it keeps the safe-copy allowlist deny-by-default with exactly the approved kinds                             0.05s  
+  ✓ it denies non-approved entity kinds in previews and templates                                                1.27s  
+  ✓ it creates, edits, approves and archives a season template                                                   1.29s  
+  ✓ it validates season template input and ignores a tenant_id from the body                                     1.17s  
+  ✓ it previews and executes a season programs copy with provenance, run history and audit                       1.37s  
+  ✓ it copies only allowlisted fields of every approved kind and never staff assignments or members              1.43s  
+  ✓ it rejects execution without a preview token and unknown tokens                                              1.20s  
+  ✓ it validates preview input                                                                                   1.27s  
+  ✓ it only allows draft target seasons and accepts draft, active and closed sources                             1.40s  
+  ✓ it returns 404 for cross-tenant seasons, templates, previews, runs and replayed tokens                       3.04s  
+  ✓ it rejects stale previews with 409 and invalidates them                                                      1.45s  
+  ✓ it rejects a tampered content hash, an already consumed preview and an expired preview                       1.44s  
+  ✓ it is idempotent on rerun and never duplicates program codes                                                 1.57s  
+  ✓ it updates system-owned rows on rerun but protects manually modified rows                                    1.54s  
+  ✓ it reports an existing row that was not created by a copy as a duplicate-key conflict                        1.31s  
+  ✓ it flags a missing dependency and never creates masters or dependencies implicitly                           1.45s  
+  ✓ it restricts a copy to the selected codes                                                                    1.22s  
+  ✓ it rolls back the whole copy and records a failed run when an adapter fails                                  1.33s  
+  ✓ it records rejected executions as failed runs in history                                                     1.21s  
+  ✓ it copies from an approved template and restricts kinds to the template items                                1.45s  
+  ✓ it keeps every S08 table tenant-isolated after a copy                                                        1.39s  
+
+   PASS  Tests\Feature\SeasonalTemplates\SeasonTemplatesExpansionTest
+  ✓ it copies from a snapshot-complete template without a live source season                                     1.29s  
+  ✓ it captures a template snapshot from a live season and stays independent of it afterwards                    1.35s  
+  ✓ it keeps an existing snapshot when a draft template is edited without resending rows and drops it with the…  1.23s  
+  ✓ it requires a live source for kinds without a snapshot and rejects an unusable snapshot-only template        1.27s  
+  ✓ it rejects forbidden fields anywhere in a template snapshot instead of trimming them                         1.26s  
+  ✓ it rejects a stale preview when the template snapshot is tampered with after the preview                     1.26s  
+  ✓ it creates draft contracts from contract definitions without copying value, counterparty or references       1.39s  
+  ✓ it protects a contract that left draft and flags an unusable category                                        1.43s  
+  ✓ it copies live season projects, phases and task definitions as drafts without budget, owner, progress or as… 1.57s  
+  ✓ it creates tasks under the project created in the same run from a snapshot template                          1.45s  
+  ✓ it flags tasks and phases whose project is neither in the target nor in the copy                             1.54s  
+  ✓ it rolls back projects, phases and tasks together when one creation fails                                    1.49s  
+  ✓ it excludes date fields when the template snapshot has no anchor (DATE_ANCHOR_MISSING)                       1.42s  
+  ✓ it rejects a snapshot row whose end date precedes its start date at preview time                             1.36s  
+  ✓ it keeps the legacy reminder_rules alias and notifications denied everywhere                                 1.22s  
+  ✓ it keeps tenant isolation for snapshots, capture and referenced masters                                      1.29s  
+  ✓ it requires the target module create permission for contract, project and task kinds                         1.37s  
+  ✓ it only accepts a draft target season for snapshot executions                                                1.28s  
+  ✓ it blocks a copied contract stub from leaving draft until a real counterparty is entered (Control C / D17)   1.40s  
+
+  Tests:    85 passed (1249 assertions)
+  Duration: 371.44s
+
+===== END mysql-s08-seasonal EXIT=0 ELAPSED=372s =====
+APP_ENV=testing
+DB_HOST=127.0.0.1
+DB_PORT=33118
+DB_DATABASE=erp_hajj_testing
+DB_USERNAME=root
+VERSION=8.0.46
+CURRENT_DATABASE=erp_hajj_testing
+IDENTITY_OK
+===== START mysql-contracts-c17-c18 =====
+'C18' is not recognized as an internal or external command,
+operable program or batch file.
+===== END mysql-contracts-c17-c18 EXIT=255 ELAPSED=0s =====
+APP_ENV=testing
+DB_HOST=127.0.0.1
+DB_PORT=33118
+DB_DATABASE=erp_hajj_testing
+DB_USERNAME=root
+VERSION=8.0.46
+CURRENT_DATABASE=erp_hajj_testing
+IDENTITY_OK
+===== START mysql-s10-gps =====
+
+   PASS  Tests\Feature\Gps\GpsIngestTest
+  ✓ it rejects ingest with a bad HMAC signature                                                                254.52s  
+  ✓ it rejects ingest for an unknown season vehicle device                                                       1.37s  
+  ✓ it rejects replayed nonces                                                                                   8.36s  
+  ✓ it audits GPS_INGEST_ACCEPTED without coordinates or webhook secrets                                         1.29s  
+  ✓ it upserts gps_vehicle_last_known only and never invents history                                             1.21s  
+  ✓ it rejects stale recorded_at outside the acceptance window                                                   1.16s  
+  ✓ it rejects future recorded_at beyond the skew allowance                                                      1.22s  
+  ✓ it rejects replay after nonce expiry because recorded_at is also stale                                       1.21s  
+  ✓ it accepts recorded_at at the maximum permitted future skew                                                  1.18s  
+  ✓ it rejects exact replay while the nonce is still retained                                                    1.66s  
+  ✓ it rejects future-skewed replay after the nominal nonce TTL while retention remains                          1.54s  
+  ✓ it rejects future-skewed replay at and after the effective nonce retention boundary                          1.25s  
+  ✓ it does not allow unsafe post-TTL replay when the first write failed after nonce insert                      1.50s  
+  ✓ it floors invalid GPS timing config and still fails closed without secrets                                   1.13s  
+  ✓ it refuses older telemetry that would overwrite a newer last-known fix                                       1.64s  
+  ✓ it rejects unbound or mismatched device_id for the claimed vehicle                                           1.23s  
+  ✓ it rejects a foreign device bound to a different vehicle in the same tenant                                  1.14s  
+  ✓ it does not accept another tenant secret for this tenant ingest                                              2.11s  
+  ✓ it fails closed when the claimed tenant has no webhook secret                                                1.14s  
+  ✓ it returns an identical GPS_INGEST_DENIED body for unknown tenant, missing secret, and bad signature         1.15s  
+  ✓ it accepts ingest signed with an enabled hub webhook provider secret and stamps hub metadata                 1.14s  
+  ✓ it rejects hub webhook ingest when only a disabled provider secret exists                                    1.20s  
+
+  Tests:    22 passed (63 assertions)
+  Duration: 289.59s
+
+===== END mysql-s10-gps EXIT=0 ELAPSED=290s =====
+APP_ENV=testing
+DB_HOST=127.0.0.1
+DB_PORT=33118
+DB_DATABASE=erp_hajj_testing
+DB_USERNAME=root
+VERSION=8.0.46
+CURRENT_DATABASE=erp_hajj_testing
+IDENTITY_OK
+===== START mysql-s10-alerts =====
+
+   PASS  Tests\Feature\ExecutiveAlerts\DeferredAlertsU01U02U03Test
+  ✓ it U01 occupancy calculator thresholds are 90 open / 85 clear                                              254.26s  
+  ✓ it U02 lag calculator thresholds are 10 open / 8 clear                                                       0.05s  
+  ✓ it U03 complaint SLA stays disabled until activation is configured                                           0.05s  
+  ✓ it U03 treats historical complaints before activation as ineligible                                          1.24s  
+  ✓ it U03 breaches open complaints after 48 calendar hours from clock start                                     1.14s  
+  ✓ it U03 restarts the SLA clock from reopened_at                                                               1.15s  
+  ✓ it U03 treats malformed activation timestamps as inactive                                                    0.04s  
+  ✓ it U02 rejects baseline approve without sensitive permission                                                 1.19s  
+  ✓ it keeps approve_progress_baseline sensitive and out of tenant_owner template                                1.20s  
+  ✓ it U02 draft upsert validates checkpoints strictly and bounds count                                          1.22s  
+  ✓ it U02 draft upsert audits mutation and approve path works with explicit grant                               1.19s  
+  ✓ it U02 rejects cross-tenant baseline access with 404                                                         2.16s  
+  ✓ it U02 lag boundary opens at 10pp and clears below 8pp with hysteresis band                                  1.19s  
+  ✓ it U02 project lag alerts are season-scoped to the project season_id                                         1.18s  
+  ✓ it scanner opens ALT-COMP-SLA only when policy active and breached                                           1.15s  
+
+   PASS  Tests\Feature\ExecutiveAlerts\ExecutiveAlertsScannerTest
+  ✓ it opens ALT-RISK-HIGH only for open high/critical risks and is idempotent                                   1.41s  
+  ✓ it clears ALT-RISK-HIGH when the condition becomes false and re-opens when it returns                        1.22s  
+  ✓ it opens ALT-PROC-OVERDUE only for pending active steps due at least 7 days ago on a season PR               1.28s  
+  ✓ it notifies only same-tenant domain holders when a new alert opens and never on refresh                      2.07s  
+  ✓ it keeps tenants isolated: a foreign risk never produces an alert in this tenant                             1.93s  
+  ✓ it scans every active tenant via the artisan command, per-tenant, and registers a 5 minute schedule          2.13s  
+  ✓ it acknowledges with executive_alerts.view only, audits it, and is idempotent                                1.42s  
+  ✓ it rejects acknowledging without executive_alerts.view, unauthenticated, cleared, hidden-domain and foreign… 2.29s  
+  ✓ it returns 401 for unauthenticated acknowledge                                                               0.04s  
+  ✓ it lists only live alerts of the requested season with domain filtering and season isolation                 1.33s  
+  ✓ it composes the alerts summary into the dashboard only with executive_alerts.view and domain access          1.28s  
+  ✓ it registers Owner-approved OCC / PROJ-LAG / COMP-SLA rules without inventing alerts when data is unavailab… 1.22s  
+  ✓ it keeps the alert model closed to mass assignment (tenant_id is never client-controlled)                    0.04s  
+
+   PASS  Tests\Feature\ExecutiveAlerts\ExecutiveAlertsTest
+  ✓ it returns 401 for unauthenticated executive alerts list                                                     0.05s  
+  ✓ it returns 403 without executive_alerts.view even with dual page perms                                       1.21s  
+  ✓ it returns 403 when executive_alerts.view is present but dual page perms are incomplete                      1.20s  
+  ✓ it returns 422 SEASON_REQUIRED when season_id is missing                                                     1.23s  
+  ✓ it returns indistinguishable 404 for a foreign tenant season                                                 1.97s  
+  ✓ it scans ALT-RISK-HIGH for elevated open risks and lists them                                                1.19s  
+  ✓ it acknowledges an open alert under executive_alerts.view without a separate ack permission                  1.26s  
+  ✓ it omits risk alerts without risks.view domain permission                                                    1.16s  
+  ✓ it exposes Owner-approved OCC PROJ COMP alert rules in the scannable set                                     0.03s  
+  ✓ it creates executive_alerts with non-null opened_at and last_seen_at under strict SQL modes                  1.12s  
+  ✓ it forward migration keeps executive_alerts timestamp defaults on mysql-family drivers                       0.17s  
+
+   PASS  Tests\Feature\ExecutiveAlerts\VerifyComplaintSlaReadinessCommandTest
+  ✓ it verifies U03 readiness without activating when unset                                                    252.30s  
+  ✓ it supports disposable in-process smoke activation outside production                                        0.05s  
+  ✓ it refuses readiness verification in production                                                              0.06s  
+
+  Tests:    42 passed (193 assertions)
+  Duration: 549.31s
+
+===== END mysql-s10-alerts EXIT=0 ELAPSED=549s =====
+REMAINING_END=2026-12-26T09:01:30.3515805+02:00
+MYSQL_REMAINING_FAILED mysql-s04-feature=1,mysql-contracts-c17-c18=255

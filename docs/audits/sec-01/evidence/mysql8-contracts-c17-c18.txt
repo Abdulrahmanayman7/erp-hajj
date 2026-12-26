@@ -1,0 +1,18 @@
+C17C18_START=2026-12-26T19:27:27.3021023+02:00
+APP_ENV=testing
+DB_HOST=127.0.0.1
+DB_PORT=33118
+DB_DATABASE=erp_hajj_testing
+DB_USERNAME=root
+VERSION=8.0.46
+CURRENT_DATABASE=erp_hajj_testing
+IDENTITY_OK
+
+   PASS  Tests\Feature\Contracts\ContractTest
+  ✓ C17 template placeholder counterparty blocks leaving draft until a real name is set (Control C)            536.47s  
+  ✓ C18 placeholder contract can still be cancelled from draft and unrelated contracts are unaffected            3.61s  
+
+  Tests:    2 passed (52 assertions)
+  Duration: 559.07s
+
+C17C18_EXIT=0 ELAPSED=572s

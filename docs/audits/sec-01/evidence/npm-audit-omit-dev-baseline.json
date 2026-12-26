@@ -1,0 +1,282 @@
+﻿{
+  "auditReportVersion": 2,
+  "vulnerabilities": {
+    "@intlify/core-base": {
+      "name": "@intlify/core-base",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@intlify/devtools-types",
+        "@intlify/message-compiler",
+        "@intlify/shared",
+        {
+          "source": 1251608,
+          "name": "@intlify/core-base",
+          "dependency": "@intlify/core-base",
+          "title": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed",
+          "url": "https://github.com/advisories/GHSA-786j-gfwp-vhm5",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-79",
+            "CWE-116"
+          ],
+          "cvss": {
+            "score": 5.4,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:L/I:L/A:N"
+          },
+          "range": ">=11.1.10 <11.4.22"
+        },
+        {
+          "source": 1251632,
+          "name": "@intlify/core-base",
+          "dependency": "@intlify/core-base",
+          "title": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
+          "url": "https://github.com/advisories/GHSA-9qc3-h48f-7h96",
+          "severity": "high",
+          "cwe": [
+            "CWE-79"
+          ],
+          "cvss": {
+            "score": 7.2,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N"
+          },
+          "range": ">=11.1.10 <11.4.19"
+        },
+        {
+          "source": 1253851,
+          "name": "@intlify/core-base",
+          "dependency": "@intlify/core-base",
+          "title": "Vue I18n: sanitizeTranslatedHtml allows DOM XSS via javascript: URLs after an unquoted attribute value that contains a quote",
+          "url": "https://github.com/advisories/GHSA-7356-3q55-jvxm",
+          "severity": "high",
+          "cwe": [
+            "CWE-79"
+          ],
+          "cvss": {
+            "score": 7.2,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N"
+          },
+          "range": ">=11.1.10 <11.4.19"
+        }
+      ],
+      "effects": [
+        "@intlify/devtools-types",
+        "vue-i18n"
+      ],
+      "range": "11.1.10 - 11.4.21",
+      "nodes": [
+        "node_modules/@intlify/core-base"
+      ],
+      "fixAvailable": true
+    },
+    "@intlify/devtools-types": {
+      "name": "@intlify/devtools-types",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "@intlify/core-base",
+        "@intlify/shared"
+      ],
+      "effects": [
+        "@intlify/core-base",
+        "vue-i18n"
+      ],
+      "range": "11.1.10 - 11.4.21",
+      "nodes": [
+        "node_modules/@intlify/devtools-types"
+      ],
+      "fixAvailable": true
+    },
+    "@intlify/message-compiler": {
+      "name": "@intlify/message-compiler",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "@intlify/shared"
+      ],
+      "effects": [],
+      "range": "11.1.10 - 11.4.21",
+      "nodes": [
+        "node_modules/@intlify/message-compiler"
+      ],
+      "fixAvailable": true
+    },
+    "@intlify/shared": {
+      "name": "@intlify/shared",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1251596,
+          "name": "@intlify/shared",
+          "dependency": "@intlify/shared",
+          "title": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed",
+          "url": "https://github.com/advisories/GHSA-786j-gfwp-vhm5",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-79",
+            "CWE-116"
+          ],
+          "cvss": {
+            "score": 5.4,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:L/I:L/A:N"
+          },
+          "range": ">=11.1.10 <11.4.22"
+        },
+        {
+          "source": 1251620,
+          "name": "@intlify/shared",
+          "dependency": "@intlify/shared",
+          "title": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
+          "url": "https://github.com/advisories/GHSA-9qc3-h48f-7h96",
+          "severity": "high",
+          "cwe": [
+            "CWE-79"
+          ],
+          "cvss": {
+            "score": 7.2,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N"
+          },
+          "range": ">=11.1.10 <11.4.19"
+        },
+        {
+          "source": 1253839,
+          "name": "@intlify/shared",
+          "dependency": "@intlify/shared",
+          "title": "Vue I18n: sanitizeTranslatedHtml allows DOM XSS via javascript: URLs after an unquoted attribute value that contains a quote",
+          "url": "https://github.com/advisories/GHSA-7356-3q55-jvxm",
+          "severity": "high",
+          "cwe": [
+            "CWE-79"
+          ],
+          "cvss": {
+            "score": 7.2,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N"
+          },
+          "range": ">=11.1.10 <11.4.19"
+        }
+      ],
+      "effects": [
+        "@intlify/core-base",
+        "@intlify/message-compiler"
+      ],
+      "range": "11.1.10 - 11.4.21",
+      "nodes": [
+        "node_modules/@intlify/shared"
+      ],
+      "fixAvailable": true
+    },
+    "vite": {
+      "name": "vite",
+      "severity": "critical",
+      "isDirect": true,
+      "via": [
+        {
+          "source": 1253290,
+          "name": "vite",
+          "dependency": "vite",
+          "title": "Vite: Network-exposed development server permits remote code execution",
+          "url": "https://github.com/advisories/GHSA-p4f5-76q4-ffq7",
+          "severity": "critical",
+          "cwe": [
+            "CWE-116"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=8.3.0 <8.3.7"
+        }
+      ],
+      "effects": [],
+      "range": "8.3.0 - 8.3.6",
+      "nodes": [
+        "node_modules/vite"
+      ],
+      "fixAvailable": true
+    },
+    "vue-i18n": {
+      "name": "vue-i18n",
+      "severity": "high",
+      "isDirect": true,
+      "via": [
+        "@intlify/core-base",
+        "@intlify/devtools-types",
+        "@intlify/shared",
+        {
+          "source": 1251616,
+          "name": "vue-i18n",
+          "dependency": "vue-i18n",
+          "title": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed",
+          "url": "https://github.com/advisories/GHSA-786j-gfwp-vhm5",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-79",
+            "CWE-116"
+          ],
+          "cvss": {
+            "score": 5.4,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:L/I:L/A:N"
+          },
+          "range": ">=11.1.10 <11.4.22"
+        },
+        {
+          "source": 1251640,
+          "name": "vue-i18n",
+          "dependency": "vue-i18n",
+          "title": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
+          "url": "https://github.com/advisories/GHSA-9qc3-h48f-7h96",
+          "severity": "high",
+          "cwe": [
+            "CWE-79"
+          ],
+          "cvss": {
+            "score": 7.2,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N"
+          },
+          "range": ">=11.1.10 <11.4.19"
+        },
+        {
+          "source": 1253859,
+          "name": "vue-i18n",
+          "dependency": "vue-i18n",
+          "title": "Vue I18n: sanitizeTranslatedHtml allows DOM XSS via javascript: URLs after an unquoted attribute value that contains a quote",
+          "url": "https://github.com/advisories/GHSA-7356-3q55-jvxm",
+          "severity": "high",
+          "cwe": [
+            "CWE-79"
+          ],
+          "cvss": {
+            "score": 7.2,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N"
+          },
+          "range": ">=11.1.10 <11.4.19"
+        }
+      ],
+      "effects": [],
+      "range": "11.1.10 - 11.4.21",
+      "nodes": [
+        "node_modules/vue-i18n"
+      ],
+      "fixAvailable": true
+    }
+  },
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 2,
+      "high": 3,
+      "critical": 1,
+      "total": 6
+    },
+    "dependencies": {
+      "prod": 104,
+      "dev": 44,
+      "optional": 56,
+      "peer": 0,
+      "peerOptional": 0,
+      "total": 203
+    }
+  }
+}
