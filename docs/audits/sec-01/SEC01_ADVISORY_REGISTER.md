@@ -106,4 +106,4 @@
 
 ## Remaining findings
 
-None. happy-dom 21.0.4 cleared GHSA-834v-8h66-3h79 and GHSA-c8p4-j97h-3vg8. Final npm and Composer audits report zero advisories.
+None after the 2026-12-26 Carbon 3.17.0 update. happy-dom 21.0.4 cleared GHSA-834v-8h66-3h79 and GHSA-c8p4-j97h-3vg8. Carbon 3.17.0 cleared GHSA-5cvh-686p-h46c and GHSA-3hfg-7jjg-93f8. Final npm and Composer audits report zero advisories.

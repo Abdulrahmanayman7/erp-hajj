@@ -11,7 +11,7 @@
 | Sanctum | Remained `v4.3.3`, compatible with Laravel 12. |
 | Symfony 7.4 | Coordinated patch to 7.4.27 / 7.4.26. No Symfony 8. |
 | Guzzle 7 | Remained on 7.19.1. No Guzzle 8. |
-| MySQL 8 | Migrations and most CI MySQL suites executed against disposable MySQL 8.0.46. Transport concurrency and S04 IIA-T14 did not achieve a local PASS; see `SEC01_REGRESSION_REPORT.md`. |
+| MySQL 8 | Migrations and mandatory CI MySQL suites executed against disposable MySQL 8.0.46. IIA-T14 passed after the owner-approved fixture correction. Transport concurrency passed on PHP 8.3 Linux with `late_ms` max 0. See `SEC01_REGRESSION_REPORT.md`. |
 | Vue 3 | Unchanged `^3.5.40`. |
 | Vue I18n 11 | 11.4.18 → 11.4.29, same major/minor line. Intlify packages kept in lockstep. |
 | Vite 8 | 8.3.5 → 8.3.7. Production build succeeded with Vite 8.3.7. |

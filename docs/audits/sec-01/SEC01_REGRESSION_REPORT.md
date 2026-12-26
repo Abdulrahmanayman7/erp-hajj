@@ -7,7 +7,7 @@
 
 ## Reconciliation
 
-Backend Composer lockfile did not change after the SQLite Pest run or the earlier MySQL migration / Transport+SeasonPilgrims runs. Those results remain attributable to the current backend dependency state.
+Backend Composer lockfile later changed only for `nesbot/carbon` 3.15.2 → 3.17.0 after new advisories published on 2026-12-26. Previously passing MySQL suites were not repeated in full. IIA-T14 and Transport concurrency were rerun on Carbon 3.17.0. Full backend revalidation is left to CI on the PR HEAD.
 
 happy-dom is a frontend development dependency. Frontend verification was repeated after SEC-01-OD-001.
 
@@ -75,11 +75,11 @@ Authoritative inventory: `.github/workflows/ci.yml` job `backend-mysql`.
 | Suite | Result | Evidence |
 |---|---|---|
 | Transport + SeasonPilgrims | PASS, 240 tests, 4036 assertions, 17253.34s, exit 0 | `evidence/mysql8-transport-seasonpilgrims-and-interrupted-concurrency.txt` |
-| Transport concurrency | FAIL | first run 1 failed / 6 passed; rerun 1 failed / 6 passed |
+| Transport concurrency | PASS on PHP 8.3 Linux / MySQL 8.0.46, 7 tests, 184 assertions, exit 0; `late_ms` max 0 | `evidence/mysql8-transport-concurrency-php83-linux-carbon.txt` |
 | Accommodation confirm concurrency | PASS, 7 tests, 65 assertions, exit 0 | `evidence/mysql8-remaining-suites.txt` |
 | Accommodation ops concurrency | PASS, 6 tests, 54 assertions, exit 0 | same |
 | Accommodation pilgrim-lock concurrency | PASS, 1 test, 10 assertions, exit 0 | same |
-| S04 Feature | FAIL, 1 failed / 1 skipped / 283 passed, 3120 assertions, exit 1 | same |
+| S04 Feature | Previous full suite: 1 failed / 1 skipped / 283 passed. After owner-approved IIA-T14 fixture correction: targeted IIA-T14 PASS, 1 test, 9 assertions, exit 0 | `evidence/mysql8-s04-iia-t14-after-carbon.txt` |
 | S04 concurrency | PASS, 27 tests, 463 assertions, exit 0 | same |
 | S05 concurrency | PASS, 6 tests, 74 assertions, exit 0 | same |
 | S06 SeasonProjects Feature | PASS, 60 tests, 461 assertions, exit 0 | same |
@@ -91,32 +91,25 @@ Authoritative inventory: `.github/workflows/ci.yml` job `backend-mysql`.
 | GPS ingest | PASS, 22 tests, 63 assertions, exit 0 | `evidence/mysql8-remaining-suites.txt` |
 | Executive alerts | PASS, 42 tests, 193 assertions, exit 0 | same |
 
-Mandatory CI groups executed: 17/17. Passed: 15/17.
+Mandatory CI groups executed: 17/17. After targeted reruns of the two previously failing groups: 17/17 passed locally.
 
 The first Contract C17/C18 attempt failed with exit 255 because an unquoted `C17|C18` filter was split by `cmd.exe`. That attempt is not a product failure. The quoted rerun passed.
 
 S04 skipped test: `M3 on SQLite the model keeps the physical norm columns in sync` is SQLite-only and correctly skipped on MySQL.
 
-## Failed mandatory suites
+## Previously failed mandatory suites
 
 ### Transport concurrency
 
-Both local runs failed the race-barrier assertion `late_ms < 1500` with `worker reached the barrier too late to contend`.
+Windows host runs failed the race-barrier assertion `late_ms < 1500` (`late_ms=4858`, then `late_ms=5212`). Assertions were not weakened.
 
-- 2026-12-25: vehicle overlap test, `late_ms=4858`
-- 2026-12-26 rerun: last-seat test, `late_ms=5212`
-
-The other six transport concurrency tests passed on each run. Assertions were not weakened. This local Windows process-spawn latency prevented a clean mandatory concurrency PASS. Evidence: `evidence/mysql8-resume-terminal-interrupted-2026-12-25.txt`, `evidence/mysql8-transport-concurrency-rerun.txt`.
+The suite was rerun in an isolated PHP 8.3.38 Linux environment against disposable MySQL 8.0.46, matching CI PHP and engine. Final run after Carbon 3.17.0: 7 passed, 184 assertions, exit 0. Measured `late_ms` values were all `0`, against the unchanged threshold `1500`. Evidence: `evidence/mysql8-transport-concurrency-php83-linux-carbon.txt`, `evidence/mysql8-transport-concurrency-php83-linux-carbon.jsonl`.
 
 ### S04 IIA-T14
 
-`IIA-T14 supplier morph alias is registered and linkable through the Documents API` failed twice with HTTP 422 `DOCUMENT_INVALID_FILE`.
+The original fixture `UploadedFile::fake()->createWithContent('cr.txt', 'cr')` was classified as `application/octet-stream` by PHP 8.2 `finfo`, so `DocumentFileStore` returned HTTP 422 `DOCUMENT_INVALID_FILE`. MIME rules were not changed.
 
-Exact fixture: `UploadedFile::fake()->createWithContent('cr.txt', 'cr')` (2 bytes, hex `6372`). `DocumentFileStore` ignores the client MIME and classifies the real file with `finfo(FILEINFO_MIME_TYPE)`. `config/documents.php` allows `txt` only as `text/plain`. Rejection occurs when the detected MIME is empty or not in that list.
-
-Host PHP 8.2.12 classifies `cr` as `application/octet-stream`, so the upload is rejected. The same payload is `application/octet-stream` on Linux PHP 8.2.37 and `text/plain` on Linux PHP 8.3.38. CI uses PHP 8.3; baseline run `49850041405` passed IIA-T14. `hello-document` is `text/plain` on PHP 8.2 and 8.3. The fixture and MIME store match the original baseline. SEC-01 did not change application, config, or test source.
-
-Document MIME rules were not changed. The test was not weakened. A fixture correction requires a new owner decision. Evidence: `evidence/mysql8-s04-iia-t14-rerun.txt`, `evidence/iia-t14-finfo-diagnosis.txt`.
+The owner authorized changing only the fixture content from `cr` to `hello-document`. `assertCreated()` was preserved. Targeted MySQL 8 reruns passed on host PHP 8.2.12, including after Carbon 3.17.0. Evidence: `evidence/mysql8-s04-iia-t14-after-fixture.txt`, `evidence/mysql8-s04-iia-t14-after-carbon.txt`.
 
 ## Extra non-CI coverage
 
@@ -134,8 +127,6 @@ S01_COMBINED_REGRESSION_EXECUTED = NO
 
 ## Remaining verification limits
 
-- Transport concurrency did not achieve a clean local PASS.
-- S04 Feature IIA-T14 did not achieve a local PASS on host PHP 8.2.12.
-- IIA-T14 fixture correction, or another owner-authorized remedy, is required before claiming local PHP 8.2 PASS.
 - Independent other-developer review remains required before merge.
 - Permanent security CI gates were not activated.
+- Combined S01 regression remains pending and is not claimed.

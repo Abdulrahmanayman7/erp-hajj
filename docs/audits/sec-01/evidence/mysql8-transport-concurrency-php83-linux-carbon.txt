@@ -1,0 +1,25 @@
+TRANSPORT_PHP83_LINUX_CARBON_START=2026-12-26T22:25:55.0901108+02:00
+PHP=8.3.38
+OS=Linux
+CARBON=3.17.0
+DB_HOST=172.17.0.2
+DB_PORT=3306
+DB_DATABASE=erp_hajj_testing
+MYSQL_CONTAINER=erp-hajj-sec01-mysql
+VERSION=8.0.46
+IDENTITY_OK
+HOLD_MS=1500
+LATE_MS_MAX=0
+
+PASS  Tests\Concurrency\TransportConcurrencyTest
+  OK it lets exactly one of two concurrent adds take the last seat      538.79s
+  OK it assigns one season vehicle to only one of two overlapping runs  489.20s
+  OK it assigns one internal driver to only one of two overlapping runs 417.97s
+  OK it assigns one external driver to only one of two overlapping runs 404.87s
+  OK it lets two overlapping runs take the same supervisor concurrently 281.22s
+  OK it keeps a single passenger row when the same participation is added twice concurrently 278.01s
+  OK it lets exactly one concurrent breakdown replacement win           267.55s
+
+Tests:    7 passed (184 assertions)
+Duration: 2679.00s
+TRANSPORT_CONCURRENCY_EXIT=0 ELAPSED=2680s

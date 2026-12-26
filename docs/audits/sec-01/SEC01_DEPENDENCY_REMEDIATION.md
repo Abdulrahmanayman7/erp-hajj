@@ -28,7 +28,7 @@ npm updates were applied as targeted installs of `vue-i18n@11.4.29`, `vite@8.3.7
 | guzzlehttp/psr7 | 2.13.2 | 2.13.8 | Transitive; GHSA-jwvc-hj95-82hh plus Guzzle constraint |
 | guzzlehttp/promises | 2.6.0 | 2.6.2 | Required by Guzzle 7.19.1 |
 | league/commonmark | 2.10.7 | 2.11.1 | Transitive Laravel Markdown |
-| nesbot/carbon | 3.15.1 | 3.15.2 | Transitive Laravel |
+| nesbot/carbon | 3.15.1 | 3.15.2, then 3.17.0 | Transitive Laravel; 3.17.0 clears advisories published 2026-12-26 |
 | vlucas/phpdotenv | v5.8.0 | v5.8.1 | Transitive Laravel |
 | symfony/http-foundation | v7.4.23 | v7.4.27 | Transitive; high signed-URI / session / upload advisories |
 | symfony/http-kernel | v7.4.23 | v7.4.27 | Coordinated Symfony patch |
@@ -107,6 +107,8 @@ No application source-code corrections were required. Business behavior, authori
 | `npm audit --json` after happy-dom 21.0.4 | exit 0, total 0 |
 
 Final after SEC-01-OD-001 evidence: `docs/audits/sec-01/evidence/composer-audit-locked-final-od001.json`, `composer-audit-installed-final-od001.json`, `npm-audit-omit-dev-final-od001.json`, `npm-audit-full-final-od001.json`. Earlier `*-final.json` npm files captured the pre-OD-001 happy-dom remainder and are retained as intermediate evidence.
+
+On 2026-12-26, Composer audit reported two new `nesbot/carbon` advisories affecting `<3.17.0`: GHSA-5cvh-686p-h46c and GHSA-3hfg-7jjg-93f8. Carbon was updated from 3.15.2 to 3.17.0 with `composer update nesbot/carbon:3.17.0 --with-dependencies`. Post-update Composer locked and installed audits returned 0. Evidence: `evidence/composer-audit-locked-final-pr.json`, `evidence/composer-audit-installed-final-pr.json`, `evidence/npm-audit-omit-dev-final-pr.json`, `evidence/npm-audit-full-final-pr.json`.
 
 ## SEC-01-OD-001
 
