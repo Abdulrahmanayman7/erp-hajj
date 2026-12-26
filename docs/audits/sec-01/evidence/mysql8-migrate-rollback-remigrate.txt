@@ -1,0 +1,287 @@
+---
+pid: 28484
+cwd: "D:\\erp-hajj-security\\backend"
+command: "$env:APP_ENV='testing'; $env:DB_CONNECTION='mysql'; $env:DB_HOST='127.0.0.1'; $env:DB_PORT='33118'; $env:DB_DATABASE='erp_hajj_testing'; $env:DB_USERNAME='root'; $env:DB_PASSWORD='root'; $env:CACHE_STORE='array'; php -r \"echo getenv('APP_ENV'), PHP_EOL, getenv('DB_HOST'), PHP_EOL, getenv('DB_PORT'), PHP_EOL, getenv('DB_DATABASE'), PHP_EOL;\"; php artisan migrate:fresh --force; Write-Output \"MIGRATE_FRESH_EXIT=$LASTEXITCODE\"; php artisan migrate:rollback --step=31 --force; Write-Output \"ROLLBACK_EXIT=$LASTEXITCODE\"; php artisan migrate --force; Write-Output \"REMIGRATE_EXIT=$LASTEXITCODE\""
+title: "Run MySQL 8 migrate fresh rollback and remigrate"
+status: succeeded
+started_at: 2026-12-24T21:20:12.706Z
+running_for_ms: 333952   
+---
+testing
+127.0.0.1
+33118
+erp_hajj_testing
+
+   INFO  Preparing database.  
+
+  Creating migration table .............................................................................. 90.16ms DONE
+
+   INFO  Running migrations.  
+
+  0001_01_01_000000_create_users_table ................................................................. 539.37ms DONE
+  0001_01_01_000001_create_cache_table ................................................................. 284.30ms DONE
+  0001_01_01_000002_create_jobs_table .................................................................. 380.63ms DONE
+  2026_08_06_091512_create_personal_access_tokens_table ................................................ 251.77ms DONE
+  2026_08_06_100000_create_tenants_table ............................................................... 251.23ms DONE
+  2026_08_06_100001_add_tenant_id_to_users_table ....................................................... 489.66ms DONE
+  2026_08_06_100002_create_tenant_settings_table ....................................................... 385.44ms DONE
+  2026_08_08_160000_add_status_to_users_table .......................................................... 199.28ms DONE
+  2026_08_08_180000_create_permissions_table ........................................................... 191.18ms DONE
+  2026_08_08_180001_create_roles_table ................................................................. 807.66ms DONE
+  2026_08_08_180002_create_user_roles_table .................................................................. 1s DONE
+  2026_08_08_180003_create_role_permissions_table ............................................................ 1s DONE
+  2026_08_08_235000_add_avatar_group_to_users_table .................................................... 251.19ms DONE
+  2026_08_09_200000_create_organization_units_table .......................................................... 1s DONE
+  2026_08_09_210000_create_positions_table ............................................................. 524.19ms DONE
+  2026_08_09_210001_create_employee_number_sequences_table ............................................. 296.28ms DONE
+  2026_08_09_210002_create_employees_table ................................................................... 2s DONE
+  2026_08_09_220000_create_contract_categories_table ................................................... 528.31ms DONE
+  2026_08_09_220001_create_contract_number_sequences_table ............................................. 332.74ms DONE
+  2026_08_09_220002_create_contracts_table ................................................................... 2s DONE
+  2026_08_09_220003_create_contract_status_transitions_table ........................................... 995.04ms DONE
+  2026_08_10_100000_create_meeting_number_sequences_table .............................................. 310.56ms DONE
+  2026_08_10_100001_create_meetings_table .................................................................... 1s DONE
+  2026_08_10_100002_create_meeting_status_transitions_table ............................................ 931.81ms DONE
+  2026_08_10_100003_create_meeting_attendees_table ........................................................... 1s DONE
+  2026_08_10_100004_create_meeting_agenda_items_table .................................................. 665.36ms DONE
+  2026_08_10_100005_create_meeting_recommendations_table ..................................................... 1s DONE
+  2026_08_10_110000_create_decision_number_sequences_table ............................................. 384.58ms DONE
+  2026_08_10_110001_create_decisions_table ................................................................... 2s DONE
+  2026_08_10_110002_create_decision_status_transitions_table ................................................. 1s DONE
+  2026_08_10_120000_create_task_number_sequences_table ................................................. 375.99ms DONE
+  2026_08_10_120001_create_tasks_table ....................................................................... 2s DONE
+  2026_08_10_120002_create_task_status_transitions_table ..................................................... 1s DONE
+  2026_08_10_120003_create_task_assignment_history_table ..................................................... 1s DONE
+  2026_08_10_130000_create_document_number_sequences_table ............................................. 302.96ms DONE
+  2026_08_10_130001_create_document_categories_table ................................................... 526.71ms DONE
+  2026_08_10_130002_create_documents_table ................................................................... 1s DONE
+  2026_08_11_140000_create_warehouse_number_sequences_table ............................................ 401.37ms DONE
+  2026_08_11_140001_create_warehouses_table .................................................................. 1s DONE
+  2026_08_11_140002_create_inventory_categories_table .................................................. 571.02ms DONE
+  2026_08_11_140003_create_inventory_item_number_sequences_table ....................................... 310.26ms DONE
+  2026_08_11_140004_create_inventory_items_table ............................................................. 1s DONE
+  2026_08_11_140005_create_inventory_movement_number_sequences_table ................................... 310.51ms DONE
+  2026_08_11_140006_create_inventory_balances_table .......................................................... 1s DONE
+  2026_08_11_140007_create_inventory_movements_table ......................................................... 1s DONE
+  2026_08_11_150000_create_asset_number_sequences_table ................................................ 315.02ms DONE
+  2026_08_11_150001_create_asset_categories_table ...................................................... 542.77ms DONE
+  2026_08_11_150002_create_assets_table ...................................................................... 2s DONE
+  2026_08_11_150003_create_asset_status_transitions_table .................................................... 1s DONE
+  2026_08_11_150004_create_asset_custody_number_sequences_table ........................................ 304.55ms DONE
+  2026_08_11_150005_create_asset_custodies_table ............................................................. 2s DONE
+  2026_08_11_150006_add_assets_current_custody_foreign_key ............................................. 493.85ms DONE
+  2026_08_12_160000_create_notifications_table ......................................................... 990.20ms DONE
+  2026_08_12_200000_create_audit_logs_table .................................................................. 1s DONE
+  2026_08_17_180000_add_performance_indexes_for_task_and_movement_lists ................................ 180.97ms DONE
+  2026_09_16_120000_add_mail_from_fields_to_tenants_table .............................................. 668.28ms DONE
+  2026_09_16_180000_add_smtp_fields_to_tenants_table ......................................................... 2s DONE
+  2026_09_17_100000_create_platform_rbac_tables .............................................................. 2s DONE
+  2026_10_05_100000_create_seasons_table ..................................................................... 2s DONE
+  2026_10_05_100001_create_pilgrims_table .............................................................. 695.32ms DONE
+  2026_10_05_100002_create_pilgrim_identity_documents_table .................................................. 1s DONE
+  2026_10_05_100003_create_season_programs_table ............................................................. 1s DONE
+  2026_10_05_100004_create_season_pilgrim_groups_table ....................................................... 1s DONE
+  2026_10_05_100005_create_season_family_groups_table ........................................................ 1s DONE
+  2026_10_05_100006_create_season_pilgrims_table ............................................................. 4s DONE
+  2026_10_05_100007_create_season_pilgrim_reference_sequences_table .................................... 646.47ms DONE
+  2026_10_05_100008_create_season_pilgrim_identity_snapshots_table ........................................... 2s DONE
+  2026_10_05_100009_create_season_pilgrim_program_changes_table .............................................. 1s DONE
+  2026_10_05_100010_create_season_pilgrim_group_supervisors_table ............................................ 1s DONE
+  2026_10_05_200000_create_transport_points_table ...................................................... 770.51ms DONE
+  2026_10_05_200001_create_transport_vehicles_table .......................................................... 1s DONE
+  2026_10_05_200002_create_transport_vehicle_sequences_table ........................................... 318.69ms DONE
+  2026_10_05_200003_create_transport_external_drivers_table ............................................ 826.68ms DONE
+  2026_10_05_200004_create_transport_season_vehicles_table ................................................... 2s DONE
+  2026_10_05_200005_create_transport_entitlements_table ...................................................... 1s DONE
+  2026_10_05_200006_create_transport_movement_sequences_table .......................................... 502.69ms DONE
+  2026_10_05_200007_create_transport_movements_table ......................................................... 1s DONE
+  2026_10_05_200008_create_transport_vehicle_runs_table ...................................................... 1s DONE
+  2026_10_05_200009_create_transport_run_vehicle_assignments_table ........................................... 1s DONE
+  2026_10_05_200010_create_transport_run_driver_assignments_table ............................................ 2s DONE
+  2026_10_05_200011_create_transport_run_supervisor_assignments_table ........................................ 2s DONE
+  2026_10_05_200012_create_transport_run_passengers_table .................................................... 3s DONE
+  2026_10_05_200013_create_transport_timeline_events_table ................................................... 2s DONE
+  2026_10_05_200014_create_transport_review_items_table ...................................................... 2s DONE
+  2026_10_15_180001_create_accommodation_facilities_table .............................................. 951.94ms DONE
+  2026_10_15_180002_create_accommodation_structures_table .................................................... 1s DONE
+  2026_10_15_180003_create_accommodation_units_table ......................................................... 1s DONE
+  2026_10_15_180004_create_accommodation_positions_table ..................................................... 1s DONE
+  2026_10_15_180005_create_accommodation_season_facilities_table ............................................. 1s DONE
+  2026_10_15_180006_create_accommodation_season_units_table .................................................. 2s DONE
+  2026_10_15_180007_create_accommodation_season_positions_table .............................................. 1s DONE
+  2026_10_15_180008_create_accommodation_assignments_table ................................................... 2s DONE
+  2026_10_15_180009_create_accommodation_facility_scopes_table ............................................... 1s DONE
+  2026_10_15_180010_create_accommodation_supervisor_scopes_table ............................................. 1s DONE
+  2026_10_19_190001_create_accommodation_pilgrim_locks_table ................................................. 1s DONE
+  2026_10_19_190002_replace_accommodation_assignment_booking_check ..................................... 622.30ms DONE
+  2026_10_19_200001_add_accommodation_assignment_ops_columns ................................................. 1s DONE
+  2026_10_19_200002_widen_accommodation_assignment_booking_check ....................................... 564.97ms DONE
+  2026_10_19_200003_create_accommodation_events_table ........................................................ 1s DONE
+  2026_10_27_120000_create_accommodation_code_sequences_table .......................................... 410.93ms DONE
+  2026_10_30_210000_create_transport_vehicle_breakdowns_table ................................................ 2s DONE
+  2026_10_30_210001_create_transport_vehicle_replacements_table .............................................. 5s DONE
+  2026_10_31_120000_reconcile_transport_run_passengers_entitlement_snapshot ............................. 49.31ms DONE
+  2026_10_31_190001_create_geo_places_table ............................................................ 520.50ms DONE
+  2026_10_31_190002_create_supplier_number_sequences_table ............................................. 399.47ms DONE
+  2026_10_31_190003_create_supplier_categories_table ................................................... 513.37ms DONE
+  2026_10_31_190004_create_suppliers_table ............................................................. 934.95ms DONE
+  2026_10_31_190005_create_supplier_category_supplier_table .................................................. 1s DONE
+  2026_10_31_190006_create_supplier_category_coverages_table ................................................. 1s DONE
+  2026_10_31_190007_create_supplier_contacts_table ..................................................... 671.86ms DONE
+  2026_10_31_190008_create_supplier_status_transitions_table ................................................. 1s DONE
+  2026_10_31_190009_add_supplier_contacts_primary_unique ............................................... 364.87ms DONE
+  2026_10_31_190010_create_supplier_eligibility_requirement_sets_table ....................................... 1s DONE
+  2026_10_31_190011_create_supplier_document_requirement_defs_table .......................................... 1s DONE
+  2026_10_31_190012_create_supplier_document_records_table ................................................... 2s DONE
+  2026_10_31_190013_add_current_slot_to_supplier_document_records ...................................... 814.42ms DONE
+  2026_10_31_190014_create_supplier_eligibility_set_editors_table ............................................ 1s DONE
+  2026_10_31_190015_make_requirement_def_wildcard_norms_generated ...................................... 936.56ms DONE
+  2026_11_01_200001_create_supplier_bank_accounts_table ...................................................... 3s DONE
+  2026_11_01_200002_create_supplier_bank_account_editors_table ............................................... 1s DONE
+  2026_11_01_200003_create_supplier_bank_iban_claims_table ................................................... 1s DONE
+  2026_11_01_210001_create_supplier_evaluation_criteria_packs_table .......................................... 2s DONE
+  2026_11_01_210002_create_supplier_evaluation_criteria_table ................................................ 1s DONE
+  2026_11_01_210003_create_supplier_evaluation_criteria_pack_editors_table ................................... 1s DONE
+  2026_11_01_220001_create_supplier_evaluation_number_sequences_table .................................. 307.66ms DONE
+  2026_11_01_220002_create_supplier_evaluations_table ........................................................ 4s DONE
+  2026_11_01_220003_create_supplier_evaluation_score_snapshots_table ................................... 738.39ms DONE
+  2026_11_01_220004_create_supplier_evaluation_appeals_table ................................................. 2s DONE
+  2026_11_01_230001_create_purchase_request_number_sequences_table ..................................... 289.56ms DONE
+  2026_11_01_230002_create_purchase_requests_table ........................................................... 2s DONE
+  2026_11_01_230003_create_purchase_request_lines_table ...................................................... 1s DONE
+  2026_11_01_230004_create_purchase_request_versions_table ................................................... 1s DONE
+  2026_11_01_230005_create_purchase_request_version_lines_table ........................................ 761.15ms DONE
+  2026_11_01_230006_create_purchase_request_financial_reviews_table .......................................... 1s DONE
+  2026_11_01_240001_create_purchase_approval_matrices_table .................................................. 1s DONE
+  2026_11_01_240002_create_purchase_approval_matrix_rules_table .............................................. 1s DONE
+  2026_11_01_240003_create_purchase_approval_matrix_levels_table ....................................... 960.97ms DONE
+  2026_11_01_240004_create_purchase_approver_authorities_table ............................................... 1s DONE
+  2026_11_01_240010_create_purchase_request_approval_instances_table ......................................... 1s DONE
+  2026_11_01_240011_create_purchase_request_approval_steps_table ............................................. 1s DONE
+  2026_11_01_240012_add_routing_block_columns_to_purchase_requests_table ..................................... 1s DONE
+  2026_11_01_240020_create_purchase_approval_delegations_table ............................................... 1s DONE
+  2026_11_01_240021_create_purchase_approval_sla_policies_table ........................................ 514.04ms DONE
+  2026_11_01_250001_create_purchase_demand_group_number_sequences_table ................................ 384.28ms DONE
+  2026_11_01_250002_create_purchase_demand_groups_table ...................................................... 2s DONE
+  2026_11_01_250003_create_purchase_demand_group_items_table ................................................. 2s DONE
+  2026_11_01_250004_create_purchase_demand_group_active_memberships_table .................................... 1s DONE
+  2026_11_02_260001_create_procurement_rfq_number_sequences_table ...................................... 302.37ms DONE
+  2026_11_02_260002_create_procurement_rfqs_table ............................................................ 5s DONE
+  2026_11_02_260003_create_procurement_rfq_lines_table ....................................................... 1s DONE
+  2026_11_02_260004_create_procurement_rfq_invitations_table ................................................. 1s DONE
+  2026_11_03_270001_create_supplier_offer_number_sequences_table ....................................... 576.48ms DONE
+  2026_11_03_270002_create_supplier_offers_table ............................................................. 2s DONE
+  2026_11_03_270003_create_supplier_offer_lines_table ........................................................ 1s DONE
+  2026_11_03_280001_create_purchase_order_number_sequences_table ....................................... 373.18ms DONE
+  2026_11_03_280002_create_purchase_orders_table ............................................................. 5s DONE
+  2026_11_03_280003_create_purchase_order_lines_table ........................................................ 2s DONE
+  2026_11_03_280004_add_supplier_id_to_contracts_table ....................................................... 1s DONE
+  2026_11_03_290001_create_goods_receipt_number_sequences_table ........................................ 411.47ms DONE
+  2026_11_03_290002_create_goods_receipts_table .............................................................. 2s DONE
+  2026_11_03_290003_create_goods_receipt_lines_table ......................................................... 1s DONE
+  2026_11_03_290004_add_procurement_fks_to_inventory_movements_table ......................................... 3s DONE
+  2026_11_07_300001_create_season_project_number_sequences_table ....................................... 662.18ms DONE
+  2026_11_07_300002_create_season_projects_table ............................................................. 1s DONE
+  2026_11_07_300003_create_season_project_phases_table ....................................................... 1s DONE
+  2026_11_07_300004_create_season_project_budget_po_links_table .............................................. 1s DONE
+  2026_11_07_300005_add_season_project_columns_to_tasks_table ................................................ 4s DONE
+  2026_11_07_310001_create_operational_risk_number_sequences_table ..................................... 704.36ms DONE
+  2026_11_07_310002_create_operational_complaint_number_sequences_table ................................ 585.37ms DONE
+  2026_11_07_310003_create_operational_risks_table ........................................................... 3s DONE
+  2026_11_07_310004_create_operational_risk_treatments_table ................................................. 1s DONE
+  2026_11_07_310005_create_operational_complaints_table ...................................................... 5s DONE
+  2026_11_07_310006_create_operational_complaint_notes_table ................................................. 1s DONE
+  2026_11_07_310007_create_operational_notification_occurrences_table .................................. 359.48ms DONE
+  2026_11_07_320001_create_seasonal_templates_tables ......................................................... 8s DONE
+  2026_11_08_320002_s08_expand_templates_snapshots_and_optional_source ....................................... 2s DONE
+  2026_11_08_320003_create_season_reminder_rules_table ....................................................... 1s DONE
+  2026_11_10_330001_create_executive_alerts_table ............................................................ 1s DONE
+  2026_11_10_340001_create_gps_vehicle_last_known_table ...................................................... 1s DONE
+  2026_11_10_340002_create_gps_ingest_nonces_table ..................................................... 194.53ms DONE
+  2026_11_10_340003_create_gps_device_bindings_table ................................................... 748.07ms DONE
+  2026_11_10_350001_create_season_project_progress_baselines_table ........................................... 1s DONE
+  2026_11_10_350002_create_season_project_progress_checkpoints_table ................................... 791.10ms DONE
+  2026_11_14_360001_fix_executive_alerts_timestamp_defaults ............................................. 30.26ms DONE
+  2026_11_16_360001_create_gps_providers_table ......................................................... 617.24ms DONE
+  2026_11_16_360002_extend_gps_device_bindings_for_providers ................................................. 1s DONE
+  2026_11_16_360003_extend_gps_vehicle_last_known_for_hub .................................................... 2s DONE
+
+MIGRATE_FRESH_EXIT=0
+
+   INFO  Rolling back migrations.  
+
+  2026_11_16_360003_extend_gps_vehicle_last_known_for_hub .............................................. 244.64ms DONE
+  2026_11_16_360002_extend_gps_device_bindings_for_providers ........................................... 290.99ms DONE
+  2026_11_16_360001_create_gps_providers_table .......................................................... 63.38ms DONE
+  2026_11_14_360001_fix_executive_alerts_timestamp_defaults .............................................. 0.05ms DONE
+  2026_11_10_350002_create_season_project_progress_checkpoints_table .................................... 66.65ms DONE
+  2026_11_10_350001_create_season_project_progress_baselines_table ...................................... 95.60ms DONE
+  2026_11_10_340003_create_gps_device_bindings_table .................................................... 74.38ms DONE
+  2026_11_10_340002_create_gps_ingest_nonces_table ...................................................... 60.65ms DONE
+  2026_11_10_340001_create_gps_vehicle_last_known_table ................................................. 83.08ms DONE
+  2026_11_10_330001_create_executive_alerts_table ....................................................... 65.38ms DONE
+  2026_11_08_320003_create_season_reminder_rules_table .................................................. 73.81ms DONE
+  2026_11_08_320002_s08_expand_templates_snapshots_and_optional_source ....................................... 2s DONE
+  2026_11_07_320001_create_seasonal_templates_tables ................................................... 655.41ms DONE
+  2026_11_07_310007_create_operational_notification_occurrences_table .................................. 140.21ms DONE
+  2026_11_07_310006_create_operational_complaint_notes_table ............................................ 76.85ms DONE
+  2026_11_07_310005_create_operational_complaints_table ................................................ 130.41ms DONE
+  2026_11_07_310004_create_operational_risk_treatments_table ............................................ 80.64ms DONE
+  2026_11_07_310003_create_operational_risks_table ...................................................... 92.60ms DONE
+  2026_11_07_310002_create_operational_complaint_number_sequences_table ................................. 71.98ms DONE
+  2026_11_07_310001_create_operational_risk_number_sequences_table ...................................... 79.53ms DONE
+  2026_11_07_300005_add_season_project_columns_to_tasks_table .......................................... 636.06ms DONE
+  2026_11_07_300004_create_season_project_budget_po_links_table ......................................... 75.59ms DONE
+  2026_11_07_300003_create_season_project_phases_table .................................................. 74.49ms DONE
+  2026_11_07_300002_create_season_projects_table ........................................................ 74.10ms DONE
+  2026_11_07_300001_create_season_project_number_sequences_table ........................................ 64.85ms DONE
+  2026_11_03_290004_add_procurement_fks_to_inventory_movements_table ......................................... 1s DONE
+  2026_11_03_290003_create_goods_receipt_lines_table .................................................... 64.74ms DONE
+  2026_11_03_290002_create_goods_receipts_table ........................................................ 104.35ms DONE
+  2026_11_03_290001_create_goods_receipt_number_sequences_table ......................................... 84.52ms DONE
+  2026_11_03_280004_add_supplier_id_to_contracts_table ................................................. 674.64ms DONE
+  2026_11_03_280003_create_purchase_order_lines_table ................................................... 91.20ms DONE
+
+ROLLBACK_EXIT=0
+
+   INFO  Running migrations.  
+
+  2026_11_03_280003_create_purchase_order_lines_table ........................................................ 1s DONE
+  2026_11_03_280004_add_supplier_id_to_contracts_table ................................................. 969.95ms DONE
+  2026_11_03_290001_create_goods_receipt_number_sequences_table ........................................ 501.08ms DONE
+  2026_11_03_290002_create_goods_receipts_table .............................................................. 1s DONE
+  2026_11_03_290003_create_goods_receipt_lines_table ......................................................... 1s DONE
+  2026_11_03_290004_add_procurement_fks_to_inventory_movements_table ......................................... 3s DONE
+  2026_11_07_300001_create_season_project_number_sequences_table ....................................... 507.33ms DONE
+  2026_11_07_300002_create_season_projects_table ............................................................. 1s DONE
+  2026_11_07_300003_create_season_project_phases_table ....................................................... 1s DONE
+  2026_11_07_300004_create_season_project_budget_po_links_table .............................................. 1s DONE
+  2026_11_07_300005_add_season_project_columns_to_tasks_table ................................................ 3s DONE
+  2026_11_07_310001_create_operational_risk_number_sequences_table ..................................... 654.69ms DONE
+  2026_11_07_310002_create_operational_complaint_number_sequences_table ................................ 601.81ms DONE
+  2026_11_07_310003_create_operational_risks_table ........................................................... 3s DONE
+  2026_11_07_310004_create_operational_risk_treatments_table ................................................. 1s DONE
+  2026_11_07_310005_create_operational_complaints_table ...................................................... 5s DONE
+  2026_11_07_310006_create_operational_complaint_notes_table ................................................. 1s DONE
+  2026_11_07_310007_create_operational_notification_occurrences_table .................................. 485.99ms DONE
+  2026_11_07_320001_create_seasonal_templates_tables ......................................................... 8s DONE
+  2026_11_08_320002_s08_expand_templates_snapshots_and_optional_source ....................................... 2s DONE
+  2026_11_08_320003_create_season_reminder_rules_table ....................................................... 1s DONE
+  2026_11_10_330001_create_executive_alerts_table ............................................................ 1s DONE
+  2026_11_10_340001_create_gps_vehicle_last_known_table ...................................................... 1s DONE
+  2026_11_10_340002_create_gps_ingest_nonces_table ..................................................... 225.87ms DONE
+  2026_11_10_340003_create_gps_device_bindings_table ................................................... 840.49ms DONE
+  2026_11_10_350001_create_season_project_progress_baselines_table ........................................... 1s DONE
+  2026_11_10_350002_create_season_project_progress_checkpoints_table ................................... 776.70ms DONE
+  2026_11_14_360001_fix_executive_alerts_timestamp_defaults ............................................. 24.72ms DONE
+  2026_11_16_360001_create_gps_providers_table ......................................................... 454.07ms DONE
+  2026_11_16_360002_extend_gps_device_bindings_for_providers ................................................. 1s DONE
+  2026_11_16_360003_extend_gps_vehicle_last_known_for_hub .................................................... 2s DONE
+
+REMIGRATE_EXIT=0
+
+---
+exit_code: 0
+elapsed_ms: 333950
+ended_at: 2026-12-24T21:25:46.656Z
+---

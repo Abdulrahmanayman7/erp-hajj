@@ -1,0 +1,321 @@
+---
+pid: 14852
+cwd: "D:\\erp-hajj-security\\backend"
+command: "docker exec erp-hajj-sec01-mysql mysql -uroot -proot -N -e \"SELECT VERSION(); SELECT DATABASE(); SHOW DATABASES;\"\n$env:APP_ENV = \"testing\"\n$env:DB_CONNECTION = \"mysql\"\n$env:DB_HOST = \"127.0.0.1\"\n$env:DB_PORT = \"33118\"\n$env:DB_DATABASE = \"erp_hajj_testing\"\n$env:DB_USERNAME = \"root\"\n$env:DB_PASSWORD = \"root\"\n$env:CACHE_STORE = \"array\"\nSet-Location D:\\erp-hajj-security\\backend\nWrite-Output (\"APP_ENV=\" + $env:APP_ENV)\nWrite-Output (\"DB_HOST=\" + $env:DB_HOST)\nWrite-Output (\"DB_PORT=\" + $env:DB_PORT)\nWrite-Output (\"DB_DATABASE=\" + $env:DB_DATABASE)\n$failed = New-Object System.Collections.Generic.List[string]\nfunction Run-Step([string]$Name, [string]$Cmd) {\n  Write-Output (\"===== START \" + $Name + \" =====\")\n  $start = Get-Date\n  Invoke-Expression $Cmd\n  $code = $LASTEXITCODE\n  $elapsed = [int]((Get-Date) - $start).TotalSeconds\n  Write-Output (\"===== END \" + $Name + \" EXIT=\" + $code + \" ELAPSED=\" + $elapsed + \"s =====\")\n  if ($code -ne 0) { [void]$failed.Add(($Name + \":\" + $code)) }\n}\nRun-Step \"mysql-transport-seasonpilgrims\" \"php vendor/bin/pest -c phpunit.mysql.xml tests/Feature/Transportation tests/Feature/SeasonPilgrims\"\nRun-Step \"mysql-transport-concurrency\" \"php vendor/bin/pest -c phpunit.mysql.xml tests/Concurrency/TransportConcurrencyTest.php\"\nRun-Step \"mysql-accommodation-confirm\" \"php vendor/bin/pest -c phpunit.mysql.xml tests/Concurrency/AccommodationConfirmConcurrencyTest.php\"\nRun-Step \"mysql-accommodation-ops\" \"php vendor/bin/pest -c phpunit.mysql.xml tests/Concurrency/AccommodationOpsConcurrencyTest.php\"\nRun-Step \"mysql-accommodation-pilgrim-lock\" \"php vendor/bin/pest -c phpunit.mysql.xml tests/Concurrency/AccommodationPilgrimLockConcurrencyTest.php\"\nRun-Step \"mysql-s04-feature\" \"php vendor/bin/pest -c phpunit.mysql.xml tests/Feature/SuppliersAndProcurement\"\nRun-Step \"mysql-s04-concurrency\" \"php vendor/bin/pest -c phpunit.mysql.xml tests/Concurrency/SupplierNumberConcurrencyTest.php tests/Concurrency/SupplierDocumentRecordConcurrencyTest.php tests/Concurrency/SupplierBankIbanClaimConcurrencyTest.php tests/Concurrency/SupplierBankActionConcurrencyTest.php tests/Concurrency/SupplierBankDeadlockConcurrencyTest.php tests/Concurrency/SupplierCriteriaPackConcurrencyTest.php tests/Concurrency/SupplierEvaluationConcurrencyTest.php tests/Concurrency/PurchaseRequestNumberConcurrencyTest.php tests/Concurrency/EvaluationNumberConcurrencyTest.php\"\nRun-Step \"mysql-s05-concurrency\" \"php vendor/bin/pest -c phpunit.mysql.xml tests/Concurrency/ProcurementRfqPublishConcurrencyTest.php tests/Concurrency/ProcurementRfqSelectConcurrencyTest.php tests/Concurrency/PurchaseOrderCreateConcurrencyTest.php tests/Concurrency/GoodsReceiptPostConcurrencyTest.php tests/Concurrency/PurchaseOrderCloseConcurrencyTest.php\"\nRun-Step \"mysql-s06-feature\" \"php vendor/bin/pest -c phpunit.mysql.xml tests/Feature/SeasonProjects\"\nRun-Step \"mysql-s07-feature\" \"php vendor/bin/pest -c phpunit.mysql.xml tests/Feature/RisksAndComplaints\"\nRun-Step \"mysql-s06-s07-concurrency\" \"php vendor/bin/pest -c phpunit.mysql.xml tests/Concurrency/SeasonProjectNumberConcurrencyTest.php tests/Concurrency/OperationalRiskNumberConcurrencyTest.php tests/Concurrency/OperationalComplaintNumberConcurrencyTest.php\"\nRun-Step \"mysql-s08-seasonal\" \"php vendor/bin/pest -c phpunit.mysql.xml --filter=SeasonalTemplates\"\nRun-Step \"mysql-contracts-full\" \"php vendor/bin/pest -c phpunit.mysql.xml tests/Feature/Contracts/ContractTest.php\"\nRun-Step \"mysql-s10-gps\" \"php vendor/bin/pest -c phpunit.mysql.xml tests/Feature/Gps/GpsIngestTest.php\"\nRun-Step \"mysql-s10-alerts\" \"php vendor/bin/pest -c phpunit.mysql.xml tests/Feature/ExecutiveAlerts\"\nif ($failed.Count -gt 0) { Write-Output (\"MYSQL_SUITE_FAILED \" + ($failed -join \",\")); exit 1 } else { Write-Output \"MYSQL_SUITE_ALL_PASS\"; exit 0 }\n"
+title: "Run MySQL 8 suites after docker identity check"
+status: aborted  
+started_at: 2026-12-24T21:27:09.312Z
+running_for_ms: 20178495 
+---
+mysql: [Warning] Using a password on the command line interface can be insecure.
+8.0.46
+NULL
+erp_hajj_testing
+information_schema
+mysql
+performance_schema
+sys
+APP_ENV=testing
+DB_HOST=127.0.0.1
+DB_PORT=33118
+DB_DATABASE=erp_hajj_testing
+===== START mysql-transport-seasonpilgrims =====
+
+   PASS  Tests\Feature\Transportation\TransportAssignmentTest
+  ✓ it rejects the same season vehicle on overlapping movements and allows it otherwise                        291.77s  
+  ✓ it re-checks overlaps when a movement window changes                                                         3.35s  
+  ✓ it rejects overlapping internal and external drivers but allows supervisor overlap                           4.19s  
+  ✓ it validates driver payloads and ends a supervisor with null                                                 3.37s  
+  ✓ it requires a reason to substitute a vehicle after execution began and keeps history                         3.19s  
+  ✓ it rejects a replacement vehicle smaller than the occupied seats                                             3.36s  
+  ✓ it validates run capacity overrides against vehicle capacity and occupancy                                   4.02s  
+  ✓ it cancels a planned run with its assigned passengers and blocks cancelling boarded runs                     4.01s  
+  ✓ it cancels a draft movement together with its runs                                                           3.25s  
+  ✓ it requires operate_runs to execute and manage_movements to plan                                             3.60s  
+
+   PASS  Tests\Feature\Transportation\TransportAtomicAssignmentTest
+  ✓ it rejects a pilgrim group with a non-active member and writes nothing                                       3.12s  
+  ✓ it rejects a pilgrim group with a member already on the run and keeps only the existing row                  3.59s  
+  ✓ it rejects a family group that exceeds capacity and writes nothing                                           3.92s  
+  ✓ it rejects a family group with a non-active member and writes nothing                                        3.35s  
+  ✓ it rejects a group with an entitlement-incompatible member unless an authorized override is given            3.70s  
+  ✓ it rejects an individual list containing a participation of another season and writes nothing                3.38s  
+  ✓ it rolls back rows already inserted when a later insert fails                                                3.38s  
+
+   PASS  Tests\Feature\Transportation\TransportBreakdownTest
+  ✓ it records a breakdown on a run and lists it for the season                                                  3.04s  
+  ✓ it rejects breakdown operate without permission and closed season writes                                     3.30s  
+  ✓ it replaces the vehicle when capacity is sufficient without a plan                                           3.58s  
+  ✓ it requires an explicit reassignment plan when replacement capacity is insufficient                          4.55s  
+  ✓ it rejects overlapping replacement vehicles                                                                  3.05s  
+  ✓ it closes and cancels open breakdowns and blocks further replace                                             2.98s  
+  ✓ it isolates breakdowns across tenants                                                                        5.65s  
+  ✓ it rolls back the whole replacement when the reassignment plan is invalid                                    3.65s  
+
+   PASS  Tests\Feature\Transportation\TransportFoundationIntegrationTest
+  ✓ it registers the Transportation contributors on the foundation extension points                              0.07s  
+  ✓ it cancels an assigned passenger on an open run when the participation is cancelled                          3.68s  
+  ✓ it raises a critical review for a boarded passenger and a non-critical one after departure                   4.84s  
+  ✓ it handles a re-delivered cancellation event idempotently                                                    3.75s  
+  ✓ it resolves a review once with a note and never changes the passenger                                        5.54s  
+  ✓ it contributes blocking and warning results to season closing readiness                                  14237.48s  
+  ✓ it reports entitlement overrides and live mismatches as warnings                                             7.04s  
+  ✓ it blocks hard deletion of a season or program referenced by Transportation                                  4.49s  
+  ✓ it treats passenger snapshots as references but never group or family source metadata                        5.07s  
+
+   PASS  Tests\Feature\Transportation\TransportInitialAssignmentTest
+  ✓ it records the initial vehicle as current history and appends on substitution                                6.31s  
+  ✓ it records the initial internal driver as current history and appends on substitution                        6.02s  
+  ✓ it records the initial external driver as current history and appends on substitution                        4.84s  
+  ✓ it records the initial supervisor as current history and appends on substitution                             4.99s  
+  ✓ it creates no crew history rows when the season vehicle has no default crew                                  4.22s  
+  ✓ it summarizes the initial assignments in run_created and records substitutions as their own events           4.75s  
+
+   PASS  Tests\Feature\Transportation\TransportLifecycleTest
+  ✓ it runs a full movement: plan, start, board, depart, arrive, complete                                        6.02s  
+  ✓ it rejects departing a run without a driver                                                                  3.77s  
+  ✓ it requires the movement to be in progress before runs execute                                               3.94s  
+  ✓ it blocks movement completion while runs are not settled                                                     4.69s  
+  ✓ it rejects invalid movement transitions                                                                      3.78s  
+
+   PASS  Tests\Feature\Transportation\TransportPassengerHistoryTest
+  ✓ it keeps the assignment decision when the program changes later and reports the live mismatch                4.82s  
+  ✓ it keeps the assignment decision when the entitlement is edited later                                        4.82s  
+  ✓ it keeps the assignment decision when the vehicle classification or run vehicle changes later                4.57s  
+  ✓ it rejects any model update to the assignment context                                                        4.62s  
+
+   PASS  Tests\Feature\Transportation\TransportPassengerTest
+  ✓ it adds individual active participations and rejects ineligible or duplicate entries                         3.63s  
+  ✓ it validates the add-passengers payload                                                                      4.11s  
+  ✓ it enforces capacity without overbooking                                                                     5.10s  
+  ✓ it assigns an all-active pilgrim group atomically and preserves the source snapshot                          4.60s  
+  ✓ it resolves a family group and rejects sources from another season                                           4.49s  
+  ✓ it locks the manifest once the run departed                                                                  6.19s  
+  ✓ it rejects an entitlement mismatch unless overridden with permission and a reason                            5.14s  
+  ✓ it shows a live mismatch after a vehicle change and allows overriding it on the passenger                    6.02s  
+  ✓ it rejects outcomes outside the allowed passenger and run states                                             6.43s  
+  ✓ it applies the backdating rules to operational facts                                                         4.97s  
+  ✓ it requires manage_manifest to change the manifest                                                           4.91s  
+
+   PASS  Tests\Feature\Transportation\TransportRegistryTest
+  ✓ it creates, lists, updates and deactivates transport points                                                  3.32s  
+  ✓ it validates transport point input                                                                           3.29s  
+  ✓ it rejects duplicate point codes within a tenant only                                                        5.96s  
+  ✓ it blocks deleting a used point and rejects inactive points for movements                                    3.97s  
+  ✓ it generates vehicle numbers and normalizes plates                                                           3.36s  
+  ✓ it ignores client-supplied vehicle numbers and tenant ids                                                    3.44s  
+  ✓ it links a vehicle to a same-tenant asset only and enforces one vehicle per asset                            6.25s  
+  ✓ it blocks deleting a vehicle registered in a season fleet and rejects inactive vehicles                      4.71s  
+  ✓ it manages external drivers and blocks deleting a used one                                                   4.19s  
+  ✓ it requires authentication for transport endpoints                                                           0.16s  
+  ✓ it requires transportation.view to read and manage_registry to write                                         6.56s  
+
+   PASS  Tests\Feature\Transportation\TransportRunPassengersSchemaReconciliationTest
+  ✓ it exposes the reconciled entitlement snapshot columns and FKs after migrate                                 0.30s  
+  ✓ it is a no-op when the create migration already produced the target schema                                   0.35s  
+  ✓ it reconciles a complete legacy passenger schema while preserving snapshot values and FK rules on mysql     10.98s  
+  ✓ it refuses mixed-column partial schemas after a simulated MySQL DDL failure                                460.45s  
+  ✓ it refuses incomplete legacy shapes missing the composite season-vehicle FK                                472.15s  
+  ✓ it refuses incomplete legacy shapes when season_vehicle is already nullable                                468.28s  
+  ✓ it disables migrate:rollback for this reconciliation on mysql                                              450.94s  
+
+   PASS  Tests\Feature\Transportation\TransportSchemaTest
+  ✓ it creates every transport table with a tenant_id column                                                     0.24s  
+  ✓ it has no GPS, QR, offline, seat or current-vehicle columns on transport tables                              0.23s  
+  ✓ it exposes no GPS, QR, offline or seat routes                                                                0.13s  
+  ✓ it defines the transportation permissions without granting them beyond tenant_owner                          3.65s  
+  ✓ it enforces one occupying passenger row per participation and run at the database level                      4.46s  
+  ✓ it enforces one current vehicle assignment per run at the database level                                     3.99s  
+  ✓ it rejects cross-tenant and cross-season references at the database level                                    7.90s  
+  ✓ it stores passenger rows only as season-owned tenant data                                                    4.85s  
+  ✓ it uses entitlement snapshot columns without the legacy required_* names or assigned season-vehicle FK       0.33s  
+
+   PASS  Tests\Feature\Transportation\TransportSeasonFleetTest
+  ✓ it adds a vehicle to the season fleet once per season                                                        3.83s  
+  ✓ it validates default crew and copies it to new runs                                                          4.24s  
+  ✓ it blocks capacity below occupied seats and removal of a used season vehicle                                 5.36s  
+  ✓ it rejects inactive season vehicles for new runs                                                             4.18s  
+  ✓ it manages one entitlement per program with at least one criterion                                           3.75s  
+  ✓ it rejects an entitlement for a program of another season                                                    3.43s  
+  ✓ it rejects every transport write in a closed season but keeps it readable                                    4.44s  
+  ✓ it requires the season fleet and entitlement permissions                                                     3.41s  
+
+   PASS  Tests\Feature\Transportation\TransportTenancyTest
+  ✓ it returns 404 for every tenant-level transport record of another tenant                                     6.04s  
+  ✓ it returns 404 for every season-scoped transport record of another tenant                                    7.96s  
+  ✓ it rejects foreign references in payloads                                                                    7.26s  
+  ✓ it returns 404 for season-owned records of another season of the same tenant                                 4.19s  
+  ✓ it takes the season from the context and ignores payload season ids                                          4.20s  
+  ✓ it returns 404 for foreign-tenant run operate, crew, timeline correct, and review resolve                    8.71s  
+  ✓ it returns 404 for operate verbs on closed-season records under a different active season                    4.09s  
+
+   PASS  Tests\Feature\Transportation\TransportTimelineTest
+  ✓ it corrects a lifecycle event by appending a superseding entry and updating the run                          5.38s  
+  ✓ it rejects non-correctable events, future times, and missing reasons                                         5.69s  
+  ✓ it requires correct_history and an open season to correct                                                    5.86s  
+  ✓ it keeps timeline rows immutable                                                                             5.44s  
+
+   PASS  Tests\Feature\SeasonPilgrims\PilgrimTest
+  ✓ it creates a provisional pilgrim without identity documents                                                  3.26s  
+  ✓ it validates pilgrim payloads and permissions                                                                3.29s  
+  ✓ it adds an identity document and audits it with the number masked                                            3.41s  
+  ✓ it rejects duplicate identity documents within a tenant using normalized numbers                             3.43s  
+  ✓ it allows the same document number for different type or country                                             3.27s  
+  ✓ it allows the same document in different tenants                                                             6.60s  
+  ✓ it enforces identity document uniqueness at the database level                                               3.16s  
+  ✓ it updates and deletes identity documents with audit                                                         3.56s  
+  ✓ it does not mutate the season identity snapshot when the pilgrim identity changes                            3.40s  
+  ✓ it keeps the snapshot when its source document is deleted                                                    3.18s  
+  ✓ it rejects identity document references from another tenant                                                  5.54s  
+  ✓ it rejects a document that belongs to a different pilgrim of the same tenant                                 3.42s  
+  ✓ it deletes a pilgrim only without participations                                                             3.34s  
+  ✓ it searches pilgrims by name and normalized document number                                                  3.45s  
+  ✓ it isolates pilgrims across tenants                                                                          5.54s  
+
+   PASS  Tests\Feature\SeasonPilgrims\SeasonContextTest
+  ✓ it defaults to the tenant Active season when no season is requested                                          3.88s  
+  ✓ it fails with a stable code when there is no Active season and none is requested                             3.20s  
+  ✓ it selects an explicit Draft season for preparation                                                          3.33s  
+  ✓ it allows reading a Closed season but blocks writes                                                          3.55s  
+  ✓ it rejects a malformed season context header                                                                 3.13s  
+  ✓ it gives an explicit header precedence over the Active season                                                3.69s  
+  ✓ it resolves deterministically to SEASON_CONTEXT_MISSING when only Closed seasons exist                       3.41s  
+  ✓ it clears the season context even when the request fails                                                     3.42s  
+  ✓ it returns 404 for another tenant's season or an unknown season                                              5.92s  
+  ✓ it cannot bypass tenancy or the context through payload fields                                               5.91s  
+  ✓ it clears the season context after each request                                                              3.29s  
+  ✓ it refuses to set a season that belongs to another tenant than the tenant context                            0.27s  
+  ✓ it requires a season context and fails closed without one                                                    0.17s  
+  ✓ it restores tenant and season context in season-aware jobs                                                   0.17s  
+  ✓ it captures the season id as server-generated job metadata                                                   0.10s  
+  ✓ it restores each job into its own tenant and season when tenants interleave                                  0.12s  
+  ✓ it fails a season-aware job whose season belongs to another tenant                                           0.14s  
+  ✓ it fails a season-aware job whose season no longer exists                                                    0.16s  
+  ✓ it fails dispatching a season-aware job without season context                                               0.11s  
+
+   PASS  Tests\Feature\SeasonPilgrims\SeasonFamilyGroupTest
+  ✓ it keeps family membership optional                                                                          3.62s  
+  ✓ it never makes the first member primary and keeps at most one family per participation                       3.59s  
+  ✓ it sets and changes the primary member only through the explicit action, audited                             4.59s  
+  ✓ it lets the primary member leave, leaving the group temporarily without a primary                            3.81s  
+  ✓ it does not carry the primary designation into another family when moved                                     4.04s  
+  ✓ it lets a primary member that was registered by mistake be deleted                                           3.95s  
+  ✓ it rejects a primary member who is not in the family                                                         3.62s  
+  ✓ it requires the family manage permission to set the primary member                                           3.92s  
+  ✓ it enforces a single primary member per family at the database level                                         3.69s  
+  ✓ it has a lifecycle independent of the pilgrim group and participation status                                 3.64s  
+  ✓ it deletes only empty family groups                                                                          3.66s  
+  ✓ it rejects a family group from another season                                                                3.29s  
+
+   PASS  Tests\Feature\SeasonPilgrims\SeasonPilgrimGroupTest
+  ✓ it scopes pilgrim groups to their season                                                                     3.58s  
+  ✓ it supports one primary supervisor and multiple assistants, all Employees                                    4.05s  
+  ✓ it replaces the primary supervisor and keeps assignment history                                              3.74s  
+  ✓ it enforces one active primary supervisor per group at the database level                                    3.79s  
+  ✓ it ends supervisor assignments with the primary protected while assistants remain                            3.63s  
+  ✓ it scopes supervisor assignments to their group in the URL                                                   3.29s  
+  ✓ it rejects inactive or foreign employees as supervisors                                                      4.13s  
+  ✓ it grants no application permissions to a pilgrim group supervisor                                           3.33s  
+  ✓ it does not allow changing the group of an Active participation                                              3.77s  
+  ✓ it deletes only groups without members or supervisor history                                                 3.86s  
+
+   PASS  Tests\Feature\SeasonPilgrims\SeasonPilgrimTest
+  ✓ it registers a pilgrim without a group and generates a reference number                                      3.60s  
+  ✓ it generates unique sequential reference numbers per season                                                  4.02s  
+  ✓ it rejects a duplicate participation of the same pilgrim in the same season                                  3.20s  
+  ✓ it enforces participation and reference uniqueness at the database level                                     3.40s  
+  ✓ it allows the same pilgrim to participate in different seasons                                               3.91s  
+  ✓ it requires a pilgrim group to activate a participation                                                      3.48s  
+  ✓ it requires an Active season to activate a participation                                                     3.36s  
+  ✓ it activates a participation, locks the snapshot and audits both                                             3.61s  
+  ✓ it locks the pilgrim group after activation                                                                  3.62s  
+  ✓ it refreshes the snapshot while Registered but never after activation                                        3.86s  
+  ✓ it corrects a locked snapshot with permission and reason, audited, without touching the pilgrim              3.94s  
+  ✓ it requires the correct_snapshot permission for corrections                                                  3.62s  
+  ✓ it completes an Active participation only                                                                    3.78s  
+  ✓ it cancels with a reason, preserves history and dispatches the cancellation event                            3.73s  
+  ✓ it deletes a Registered participation that has no operational reference                                      3.49s  
+  ✓ it forbids deleting a participation after it was activated, even when cancelled                              3.97s  
+  ✓ it forbids deleting a participation referenced by a future operational module                                3.57s  
+  ✓ it blocks all participation writes in a Closed season but keeps it readable                                  3.47s  
+  ✓ it allows the exceptional snapshot correction on a Closed season with permission, reason and audit           3.89s  
+  ✓ it requires a non-empty reason for a Closed-season snapshot correction                                       3.99s  
+  ✓ it requires the correct_snapshot permission on a Closed season too                                           3.57s  
+  ✓ it keeps every other write blocked on a Closed season after a correction                                     4.30s  
+  ✓ it filters season pilgrims by status and group                                                               3.81s  
+
+   PASS  Tests\Feature\SeasonPilgrims\SeasonPilgrimsSchemaTest
+  ✓ it creates the foundation tables with tenant_id on each                                                      0.27s  
+  ✓ it declares the expected unique indexes                                                                      0.14s  
+  ✓ it declares composite foreign keys for child-table integrity                                                 0.16s  
+  ✓ it has no current room, bed or accommodation fields                                                          0.43s  
+  ✓ it keeps foundation season/pilgrim tables free of accommodation or transport columns                         0.15s  
+  ✓ it rejects a snapshot whose tenant differs from its participation                                            0.19s  
+  ✓ it rejects program history rows that cross tenant or season                                                  0.39s  
+  ✓ it rejects a supervisor row whose tenant differs from its group                                              0.28s  
+  ✓ it allows NULL generated flags to repeat while enforcing the non-NULL value once                             0.12s  
+  ✓ it refuses to delete a pilgrim that has a participation at the database level                                0.22s  
+  ✓ it rejects a cross-tenant pilgrim reference at the database level                                            0.13s  
+  ✓ it rejects a cross-season group reference at the database level                                              0.11s  
+
+   PASS  Tests\Feature\SeasonPilgrims\SeasonPilgrimsTenancyTest
+  ✓ it isolates seasons across tenants                                                                           5.96s  
+  ✓ it isolates pilgrims and identity documents across tenants                                                   6.42s  
+  ✓ it isolates season pilgrims across tenants                                                                   6.32s  
+  ✓ it isolates season programs across tenants                                                                   6.28s  
+  ✓ it isolates family groups across tenants                                                                     6.43s  
+  ✓ it isolates pilgrim groups and supervisors across tenants                                                    6.76s  
+  ✓ it ignores tenant_id injected into every create payload                                                      7.15s  
+
+   PASS  Tests\Feature\SeasonPilgrims\SeasonProgramTest
+  ✓ it creates programs per season with a unique code inside the season                                          3.61s  
+  ✓ it keeps exactly one current program per participation and preserves history on change                       4.00s  
+  ✓ it makes program history rows immutable                                                                      3.56s  
+  ✓ it does not allow removing the program after activation                                                      3.69s  
+  ✓ it cannot delete a program that is or was used                                                               3.87s  
+  ✓ it blocks assigning a deactivated program                                                                    3.75s  
+  ✓ it rejects a program from another season of the same tenant                                                  4.03s  
+
+   PASS  Tests\Feature\SeasonPilgrims\SeasonResourceDeletionReferencesTest
+  ✓ it blocks deleting a draft season referenced by an external checker                                          3.31s  
+  ✓ it blocks deleting programs, pilgrim groups and family groups referenced by an external checker with datase… 3.68s  
+  ✓ it blocks deleting programs, pilgrim groups and family groups referenced by an external checker with datase… 3.37s  
+  ✓ it blocks deleting programs, pilgrim groups and family groups referenced by an external checker with datase… 3.43s  
+  ✓ it allows deletion when no checker reports a reference                                                       4.29s  
+
+   PASS  Tests\Feature\SeasonPilgrims\SeasonTest
+  ✓ it creates a season in Draft and audits it                                                                   3.38s  
+  ✓ it ignores a client supplied status and tenant_id on create                                                  3.59s  
+  ✓ it validates season payloads                                                                                 3.41s  
+  ✓ it requires authentication                                                                                   0.25s  
+  ✓ it rejects users without seasons permissions                                                                 3.79s  
+  ✓ it grants the module permissions to tenant_owner only, leaving other templates ungranted                     0.09s  
+  ✓ it denies the general_manager template every season endpoint by default                                      3.31s  
+  ✓ it enforces a unique hajj year per tenant                                                                    3.40s  
+  ✓ it enforces a unique code per tenant                                                                         3.59s  
+  ✓ it allows the same code and hajj year in different tenants                                                   6.24s  
+  ✓ it allows only one Active season per tenant                                                                  3.35s  
+  ✓ it enforces one Active season per tenant at the database level                                               3.21s  
+  ✓ it transitions Draft to Active to Closed with audit                                                          4.07s  
+  ✓ it rejects invalid season transitions                                                                        3.33s  
+  ✓ it requires the reopen permission and a reason to reopen                                                     3.54s  
+  ✓ it reopens a closed season with a reason and audits it                                                       3.75s  
+  ✓ it cannot reopen while another season is Active                                                              3.39s  
+  ✓ it deletes only a never-activated Draft season without participations                                        3.52s  
+  ✓ it cannot delete a Draft season that has participations                                                      3.51s  
+  ✓ it cannot delete a Draft season that was activated once                                                      3.50s  
+  ✓ it blocks closing when a BLOCKING readiness result exists                                                    3.61s  
+  ✓ it reports open participations as a non-blocking warning                                                     3.49s  
+  ✓ it blocks updates to a Closed season                                                                         3.43s  
+  ✓ it updates a season and audits before and after values                                                       3.42s  
+
+  Tests:    240 passed (4036 assertions)
+  Duration: 17253.34s
+
+===== END mysql-transport-seasonpilgrims EXIT=0 ELAPSED=17254s =====
+===== START mysql-transport-concurrency =====
+
+---
+exit_code: unknown
+ended_at: 2026-12-25T04:09:03.250Z
+---

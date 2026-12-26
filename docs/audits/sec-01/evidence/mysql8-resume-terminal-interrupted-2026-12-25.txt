@@ -1,0 +1,182 @@
+---
+pid: 12796
+cwd: "D:\\erp-hajj-security\\backend"
+command: "$env:APP_ENV = \"testing\"\n$env:DB_CONNECTION = \"mysql\"\n$env:DB_HOST = \"127.0.0.1\"\n$env:DB_PORT = \"33118\"\n$env:DB_DATABASE = \"erp_hajj_testing\"\n$env:DB_USERNAME = \"root\"\n$env:DB_PASSWORD = \"root\"\n$env:CACHE_STORE = \"array\"\nSet-Location D:\\erp-hajj-security\\backend\n$log = \"D:\\erp-hajj-security\\docs\\audits\\sec-01\\evidence\\mysql8-resume.log\"\n\"RESUME_START=$(Get-Date -Format o)\" | Out-File -FilePath $log -Encoding utf8\nphp D:\\erp-hajj-security\\docs\\audits\\sec-01\\evidence\\mysql8-identity-check.php | Tee-Object -FilePath $log -Append\nif ($LASTEXITCODE -ne 0) { \"IDENTITY_FAIL=$LASTEXITCODE\" | Tee-Object -FilePath $log -Append; exit 1 }\n$failed = New-Object System.Collections.Generic.List[string]\nfunction Run-Step([string]$Name, [string]$Cmd) {\n  \"===== START $Name =====\" | Tee-Object -FilePath $log -Append\n  $start = Get-Date\n  cmd /c \"$Cmd\" 2>&1 | Tee-Object -FilePath $log -Append\n  $code = $LASTEXITCODE\n  $elapsed = [int]((Get-Date) - $start).TotalSeconds\n  \"===== END $Name EXIT=$code ELAPSED=${elapsed}s =====\" | Tee-Object -FilePath $log -Append\n  if ($code -ne 0) { [void]$failed.Add(\"$Name=$code\") }\n}\nRun-Step \"mysql-transport-concurrency\" \"php vendor/bin/pest -c phpunit.mysql.xml tests/Concurrency/TransportConcurrencyTest.php\"\nRun-Step \"mysql-accommodation-feature\" \"php vendor/bin/pest -c phpunit.mysql.xml tests/Feature/Accommodation\"\nRun-Step \"mysql-accommodation-confirm\" \"php vendor/bin/pest -c phpunit.mysql.xml tests/Concurrency/AccommodationConfirmConcurrencyTest.php\"\nRun-Step \"mysql-accommodation-ops\" \"php vendor/bin/pest -c phpunit.mysql.xml tests/Concurrency/AccommodationOpsConcurrencyTest.php\"\nRun-Step \"mysql-accommodation-pilgrim-lock\" \"php vendor/bin/pest -c phpunit.mysql.xml tests/Concurrency/AccommodationPilgrimLockConcurrencyTest.php\"\nRun-Step \"mysql-s04-feature\" \"php vendor/bin/pest -c phpunit.mysql.xml tests/Feature/SuppliersAndProcurement\"\nRun-Step \"mysql-s04-concurrency\" \"php vendor/bin/pest -c phpunit.mysql.xml tests/Concurrency/SupplierNumberConcurrencyTest.php tests/Concurrency/SupplierDocumentRecordConcurrencyTest.php tests/Concurrency/SupplierBankIbanClaimConcurrencyTest.php tests/Concurrency/SupplierBankActionConcurrencyTest.php tests/Concurrency/SupplierBankDeadlockConcurrencyTest.php tests/Concurrency/SupplierCriteriaPackConcurrencyTest.php tests/Concurrency/SupplierEvaluationConcurrencyTest.php tests/Concurrency/PurchaseRequestNumberConcurrencyTest.php tests/Concurrency/EvaluationNumberConcurrencyTest.php\"\nRun-Step \"mysql-s05-concurrency\" \"php vendor/bin/pest -c phpunit.mysql.xml tests/Concurrency/ProcurementRfqPublishConcurrencyTest.php tests/Concurrency/ProcurementRfqSelectConcurrencyTest.php tests/Concurrency/PurchaseOrderCreateConcurrencyTest.php tests/Concurrency/GoodsReceiptPostConcurrencyTest.php tests/Concurrency/PurchaseOrderCloseConcurrencyTest.php\"\nRun-Step \"mysql-s06-feature\" \"php vendor/bin/pest -c phpunit.mysql.xml tests/Feature/SeasonProjects\"\nRun-Step \"mysql-s07-feature\" \"php vendor/bin/pest -c phpunit.mysql.xml tests/Feature/RisksAndComplaints\"\nRun-Step \"mysql-s06-s07-concurrency\" \"php vendor/bin/pest -c phpunit.mysql.xml tests/Concurrency/SeasonProjectNumberConcurrencyTest.php tests/Concurrency/OperationalRiskNumberConcurrencyTest.php tests/Concurrency/OperationalComplaintNumberConcurrencyTest.php\"\n\"===== START mysql-s08-schema =====\" | Tee-Object -FilePath $log -Append\nphp artisan migrate --force | Tee-Object -FilePath $log -Append\nphp D:\\erp-hajj-security\\docs\\audits\\sec-01\\evidence\\mysql8-s08-schema-assert.php | Tee-Object -FilePath $log -Append\n$schemaCode = $LASTEXITCODE\n\"===== END mysql-s08-schema EXIT=$schemaCode =====\" | Tee-Object -FilePath $log -Append\nif ($schemaCode -ne 0) { [void]$failed.Add(\"mysql-s08-schema=$schemaCode\") }\nRun-Step \"mysql-s08-seasonal\" \"php vendor/bin/pest -c phpunit.mysql.xml --filter=SeasonalTemplates\"\nRun-Step \"mysql-contracts-c17-c18\" \"php vendor/bin/pest -c phpunit.mysql.xml tests/Feature/Contracts/ContractTest.php --filter=C17|C18\"\nRun-Step \"mysql-contracts-full\" \"php vendor/bin/pest -c phpunit.mysql.xml tests/Feature/Contracts/ContractTest.php\"\nRun-Step \"mysql-s10-gps\" \"php vendor/bin/pest -c phpunit.mysql.xml tests/Feature/Gps/GpsIngestTest.php\"\nRun-Step \"mysql-s10-alerts\" \"php vendor/bin/pest -c phpunit.mysql.xml tests/Feature/ExecutiveAlerts\"\nif ($failed.Count -gt 0) { \"MYSQL_SUITE_FAILED $($failed -join ',')\" | Tee-Object -FilePath $log -Append; exit 1 } else { \"MYSQL_SUITE_ALL_PASS\" | Tee-Object -FilePath $log -Append; exit 0 }\n"
+title: "Resume remaining MySQL 8 CI and coverage suites"
+status: failed   
+started_at: 2026-12-25T04:16:05.795Z
+running_for_ms: 6034354  
+---
+APP_ENV=testing
+DB_HOST=127.0.0.1
+DB_PORT=33118
+DB_DATABASE=erp_hajj_testing
+DB_USERNAME=root
+VERSION=8.0.46
+CURRENT_DATABASE=erp_hajj_testing
+IDENTITY_OK
+===== START mysql-transport-concurrency =====
+
+   FAIL  Tests\Concurrency\TransportConcurrencyTest
+  ✓ it lets exactly one of two concurrent adds take the last seat                                              313.54s  
+  ⨯ it assigns one season vehicle to only one of two overlapping runs under concurrency                        316.55s  
+  ✓ it assigns one internal driver to only one of two overlapping runs under concurrency                       270.46s  
+  ✓ it assigns one external driver to only one of two overlapping runs under concurrency                       272.08s  
+  ✓ it lets two overlapping runs take the same supervisor concurrently without a deadlock surfacing            277.01s  
+  ✓ it keeps a single passenger row when the same participation is added twice concurrently                    270.76s  
+  ✓ it lets exactly one concurrent breakdown replacement win for the same open breakdown                       281.36s  
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Concurrency\TransportConcurrencyTest > it assigns one season vehicle to only one of two overlapping…   
+  worker reached the barrier too late to contend
+Failed asserting that 4858 is less than 1500.
+
+  at tests\Concurrency\TransportConcurrencyTest.php:96
+     92▕             }
+     93▕         }
+     94▕         expect($jsonLine)->not->toBeNull($raw);
+     95▕         $outcome = json_decode((string) $jsonLine, true, 512, JSON_THROW_ON_ERROR);
+  ➜  96▕         expect($outcome['late_ms'])->toBeLessThan(TR_RACE_HOLD_MS, 'worker reached the barrier too late to contend');
+     97▕ 
+     98▕         return $outcome;
+     99▕     }, $processes);
+    100▕
+
+  1   tests\Concurrency\TransportConcurrencyTest.php:96
+  2   tests\Concurrency\TransportConcurrencyTest.php:81
+
+
+  Tests:    1 failed, 6 passed (174 assertions)
+  Duration: 2008.93s
+
+===== END mysql-transport-concurrency EXIT=1 ELAPSED=2013s =====
+===== START mysql-accommodation-feature =====
+
+   PASS  Tests\Feature\Accommodation\AccommodationAutomaticCodesTest
+  ✓ it generates codes for facilities, units and positions when omitted                                        276.30s  
+  ✓ it skips legacy codes and does not reuse generated codes after deletion                                      1.45s  
+  ✓ it keeps generated code sequences isolated between tenants                                                   2.48s  
+
+   FAIL  Tests\Feature\Accommodation\AccommodationGateBSchemaTest
+  ✓ it creates pilgrim lock anchors with tenant/season uniqueness and composite FKs                              0.28s  
+  ✓ it exposes overlap indexes on accommodation_assignments                                                      0.04s  
+  ✓ it preserves draft API rows and lock-order helpers without confirming                                        0.09s  
+  ⨯ it rolls back only the Gate B migrations and re-applies them on mysql                                        0.88s  
+
+   PASS  Tests\Feature\Accommodation\AccommodationGateCTest
+  ✓ it confirms an eligible draft and reserves capacity with audit                                             412.87s  
+  ✓ it atomically confirms a family group and rolls back on partial failure                                      5.09s  
+  ✓ it rejects same-pilgrim overlapping confirmed stays                                                          3.13s  
+  ✓ it enforces numeric peak capacity and half-open UTC boundaries                                               3.60s  
+  ✓ it enforces position exclusivity and enabled-position capacity ceiling                                       3.58s  
+  ✓ it rejects cross-season overlapping confirmed stays on the same physical unit                                3.13s  
+  ✓ it enforces family exclusivity and audience/gender validation                                                3.65s  
+  ✓ it rejects closed and draft seasons, missing confirm permission, and missing or revoked scope               10.94s  
+  ✓ it protects capacity decrease and position deactivation against confirmed stays                              4.09s  
+  ✓ it rejects ineligible SeasonPilgrim statuses at confirmation                                                 2.75s  
+  ✓ it confirms a batch using real peak intervals and rolls back an over-capacity batch                          3.06s  
+
+   PASS  Tests\Feature\Accommodation\AccommodationPerformanceTest
+  ✓ it loads shared confirmation references once per batch instead of once per pilgrim                           5.13s  
+  ✓ it does not reject a batch because of a historical peak outside its disjoint windows                         3.59s  
+  ✓ it rolls back all assignments and sensitive audit rows when a batch audit fails                              3.60s  
+
+   PASS  Tests\Feature\Accommodation\AccommodationPhase1Test
+  ✓ it searches Arabic pilgrim names before pagination without exposing unrelated records                        5.11s  
+  ✓ it does not disclose pilgrim labels or name search without the existing pilgrim permission                   4.64s  
+  ✓ it keeps the seasonal and tenant boundaries when searching assignments                                       5.18s  
+  ✓ it keeps manage allocation permission separate from read access                                              4.62s  
+  ✓ it returns Arabic validation and missing-resource messages                                                   2.67s  
+
+   PASS  Tests\Feature\Accommodation\AccommodationSchemaTest
+  ✓ it creates the ten sprint 1 tables with tenant_id                                                            0.32s  
+  ✓ it declares the sprint 1 unique keys                                                                         0.39s  
+  ✓ it rejects a unit that belongs to another tenant facility and a structure from another facility              0.28s  
+  ✓ it rejects a season unit whose unit is not in that season facility                                           0.25s  
+  ✓ it rejects a season allocation that points at another season                                                 0.21s  
+  ✓ it keeps two overlapping drafts, allows valid confirmed rows, and rejects invalid booking shapes             0.28s  
+  ✓ it rejects a draft position that belongs to another season unit                                              0.17s  
+  ✓ it refuses to delete a unit that a season allocation still references                                        0.13s  
+  ✓ it allows one live facility grant and another after revocation                                               0.16s  
+  ✓ it registers accommodation permissions without current-room columns                                          0.10s  
+
+   PASS  Tests\Feature\Accommodation\AccommodationSprint1Test
+  ✓ it registers accommodation permissions without role-template grants                                          2.83s  
+  ✓ it rejects unauthenticated accommodation reads                                                               0.14s  
+  ✓ it bootstraps a facility and scope before any grant exists                                                   3.39s  
+  ✓ it lets a season supervisor see every facility without granting manage permissions                           3.38s  
+  ✓ it keeps master data stable and rejects cycles, cross-facility parents, and referenced deletes               3.65s  
+  ✓ it allocates season inventory in draft and active seasons and rejects closed writes                          3.72s  
+  ✓ it stores overlapping drafts in UTC without consuming capacity                                               3.08s  
+
+   FAIL  Tests\Feature\Accommodation\AccommodationSprint3GateBSchemaTest
+  ✓ it exposes Sprint 3 Gate B columns, events table, indexes, and FKs                                           0.17s  
+  ✓ it preserves Sprint 1 drafts and Sprint 2 confirmed null-ops rows                                            0.25s  
+  ✓ it accepts all approved Sprint 3 booking/ops combinations                                                    0.27s  
+  ✓ it rejects invalid Sprint 3 status combinations and extension past original_ends_at                          0.31s  
+  ✓ it enforces relocate history FK same tenant/season, rejects self-reference, preserves source                 0.33s  
+  ✓ it enforces accommodation_events tenant/season/assignment integrity and type check                           0.40s  
+  ✓ it catalogues Sprint 3 ops permissions with zero role-template grants                                        4.03s  
+  ⨯ it rolls back only Sprint 3 Gate B migrations and re-applies on mysql                                        1.53s  
+
+   PASS  Tests\Feature\Accommodation\AccommodationSprint3GateCTest
+  ✓ it arrives optionally and check-in works with or without arrival                                           446.76s  
+  ✓ it rejects checkout before starts_at and supports early and late checkout                                    4.20s  
+  ✓ it cancels confirmed pre-check-in and rejects after check-in                                                 4.13s  
+  ✓ it relocates atomically with history, B3 self-overlap, and dual facility scope                               4.29s  
+  ✓ it rejects revoked scope on ops and illegal transitions on drafts                                            3.64s  
+  ✓ it keeps completed historical occupancy and cancelled release semantics                                      3.74s  
+  ✓ it enforces position exclusivity, audience, and cross-season protection on relocate                          4.50s  
+  ✓ it keeps ops idempotent and rolls back events/audit on failed relocate                                       3.96s  
+
+   PASS  Tests\Feature\Accommodation\AccommodationTenancyTest
+  ✓ it returns 404 for cross-tenant accommodation assignment mutate verbs and leaves source unchanged            8.57s  
+  ✓ it returns 404 for cross-tenant facility-scope revoke and leaves grant intact                                7.89s  
+  ✓ it returns 404 when mutating a foreign-season assignment under the same tenant                               3.72s  
+  ✓ it prohibits client-supplied tenant_id and season_id on assignment create                                    3.92s  
+  ✓ it rejects cross-tenant season_pilgrim_id on draft create without revealing or writing                       7.52s  
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\Accommodation\AccommodationGateBSchemaTest > it rolls back only the Gate B migrations and r…   
+  Failed asserting that true is false.
+
+  at tests\Feature\Accommodation\AccommodationGateBSchemaTest.php:155
+    151▕ 
+    152▕     // Sprint 3 Gate B adds three migrations after Sprint 2 Gate B; peel those first.
+    153▕     if (Schema::hasTable('accommodation_events')) {
+    154▕         $this->artisan('migrate:rollback', ['--step' => 3, '--force' => true])->assertSuccessful();
+  ➜ 155▕         expect(Schema::hasTable('accommodation_events'))->toBeFalse();
+    156▕     }
+    157▕ 
+    158▕     $this->artisan('migrate:rollback', ['--step' => 2, '--force' => true])->assertSuccessful();
+    159▕
+
+  1   tests\Feature\Accommodation\AccommodationGateBSchemaTest.php:155
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\Accommodation\AccommodationSprint3GateBSchemaTest > it rolls back only Sprint 3 Gate B migr…   
+  Failed asserting that true is false.
+
+  at tests\Feature\Accommodation\AccommodationSprint3GateBSchemaTest.php:428
+    424▕         ->and(Schema::hasTable('accommodation_pilgrim_locks'))->toBeTrue();
+    425▕ 
+    426▕     $this->artisan('migrate:rollback', ['--step' => 3, '--force' => true])->assertSuccessful();
+    427▕ 
+  ➜ 428▕     expect(Schema::hasTable('accommodation_events'))->toBeFalse()
+    429▕         ->and(Schema::hasColumn('accommodation_assignments', 'actual_departed_at'))->toBeFalse()
+    430▕         ->and(Schema::hasTable('accommodation_pilgrim_locks'))->toBeTrue();
+    431▕ 
+    432▕     $this->artisan('migrate', ['--force' => true])->assertSuccessful();
+
+  1   tests\Feature\Accommodation\AccommodationSprint3GateBSchemaTest.php:428
+
+
+  Tests:    2 failed, 62 passed (884 assertions)
+  Duration: 1314.90s
+
+===== END mysql-accommodation-feature EXIT=1 ELAPSED=1318s =====
+===== START mysql-accommodation-confirm =====
+
+---
+exit_code: 1073807364
+elapsed_ms: 6034353
+ended_at: 2026-12-25T05:56:40.148Z
+---

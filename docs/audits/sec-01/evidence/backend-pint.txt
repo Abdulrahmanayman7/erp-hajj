@@ -1,0 +1,16 @@
+---
+pid: 29560
+cwd: "D:\\erp-hajj-security\\backend"
+command: "Set-Location D:\\erp-hajj-security\\backend\n.\\vendor\\bin\\pint --test\nWrite-Host \"PINT_EXIT=$LASTEXITCODE\"\n"
+title: "Run Laravel Pint style check on remediated backend"
+status: succeeded
+started_at: 2026-12-26T17:37:18.142Z
+running_for_ms: 93130    
+---
+{"tool":"pint","result":"passed"}PINT_EXIT=0
+
+---
+exit_code: 0
+elapsed_ms: 93129
+ended_at: 2026-12-26T17:38:51.271Z
+---
