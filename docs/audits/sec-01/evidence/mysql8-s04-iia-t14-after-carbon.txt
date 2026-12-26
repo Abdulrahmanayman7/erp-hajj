@@ -1,0 +1,16 @@
+IIA_T14_AFTER_CARBON_START=2026-12-26T21:36:58.1723410+02:00
+APP_ENV=testing
+DB_HOST=127.0.0.1
+DB_PORT=33118
+DB_DATABASE=erp_hajj_testing
+PHP=8.2.12
+CARBON=3.17.0
+IDENTITY=8.0.46 erp_hajj_testing
+FIXTURE=cr.txt / hello-document
+IIA_T14_EXIT=0 ELAPSED=265s
+
+PASS  Tests\Feature\SuppliersAndProcurement\SupplierPhase2AEligibilityTest
+  OK IIA-T14 supplier morph alias is registered and linkable through the Documents API  264.26s
+
+Tests:    1 passed (9 assertions)
+Duration: 264.52s

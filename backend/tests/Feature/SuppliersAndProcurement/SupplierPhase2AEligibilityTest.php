@@ -859,7 +859,7 @@ test('IIA-T14 supplier morph alias is registered and linkable through the Docume
         ->withoutMiddleware(ValidateCsrfToken::class)
         ->withHeaders(['Origin' => 'http://localhost:5173', 'Referer' => 'http://localhost:5173/', 'Accept' => 'application/json'])
         ->post('/api/v1/documents', [
-            'file' => UploadedFile::fake()->createWithContent('cr.txt', 'cr'),
+            'file' => UploadedFile::fake()->createWithContent('cr.txt', 'hello-document'),
             'title' => 'سجل تجاري',
             'linkable_type' => 'supplier',
             'linkable_id' => $linkId,

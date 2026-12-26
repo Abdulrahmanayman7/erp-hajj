@@ -1,0 +1,145 @@
+---
+pid: 27352
+cwd: "D:\\erp-hajj-security\\backend"
+command: "$env:APP_ENV = \"testing\"\n$env:DB_CONNECTION = \"mysql\"\n$env:DB_HOST = \"127.0.0.1\"\n$env:DB_PORT = \"33118\"\n$env:DB_DATABASE = \"erp_hajj_testing\"\n$env:DB_USERNAME = \"root\"\n$env:DB_PASSWORD = \"root\"\n$env:CACHE_STORE = \"array\"\nSet-Location D:\\erp-hajj-security\\backend\nphp D:\\erp-hajj-security\\docs\\audits\\sec-01\\evidence\\mysql8-identity-check.php\nphp vendor/bin/pest -c phpunit.mysql.xml tests/Feature/SuppliersAndProcurement/SupplierPhase2AEligibilityTest.php --filter=\"IIA-T14 supplier morph alias\"\nWrite-Host \"IIA_T14_EXIT=$LASTEXITCODE\"\n"
+title: "Rerun failed S04 IIA-T14 MySQL document upload test"
+status: failed   
+started_at: 2026-12-26T17:37:15.780Z
+running_for_ms: 443341   
+---
+APP_ENV=testing
+DB_HOST=127.0.0.1
+DB_PORT=33118
+DB_DATABASE=erp_hajj_testing
+DB_USERNAME=root
+VERSION=8.0.46
+CURRENT_DATABASE=erp_hajj_testing
+IDENTITY_OK
+
+   FAIL  Tests\Feature\SuppliersAndProcurement\SupplierPhase2AEligibilityTest
+  ⨯ IIA-T14 supplier morph alias is registered and linkable through the Documents API                          440.25s  
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\SuppliersAndProcurement\SupplierPhase2AEligibilityTest > IIA-T14 supplier morph alias is re…   
+  Expected response status code [201] but received 422.
+Failed asserting that 422 is identical to 201.
+
+The following exception occurred during the last request:
+
+App\Modules\Documents\Exceptions\DocumentDomainException: نوع الملف غير مسموح أو غير متوافق. in D:\erp-hajj-security\backend\app\Modules\Documents\Exceptions\DocumentDomainException.php:45
+Stack trace:
+#0 D:\erp-hajj-security\backend\app\Modules\Documents\Support\DocumentFileStore.php(55): App\Modules\Documents\Exceptions\DocumentDomainException::invalidFile()
+#1 D:\erp-hajj-security\backend\app\Modules\Documents\Actions\UploadDocument.php(38): App\Modules\Documents\Support\DocumentFileStore->store(Object(Illuminate\Http\Testing\File))
+#2 D:\erp-hajj-security\backend\app\Modules\Documents\Controllers\DocumentController.php(66): App\Modules\Documents\Actions\UploadDocument->execute(Object(App\Models\User), Object(Illuminate\Http\Testing\File), Array, Object(App\Modules\Documents\Requests\UploadDocumentRequest))
+#3 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Routing\ControllerDispatcher.php(46): App\Modules\Documents\Controllers\DocumentController->store(Object(App\Modules\Documents\Requests\UploadDocumentRequest), Object(App\Modules\Documents\Actions\UploadDocument))
+#4 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Routing\Route.php(265): Illuminate\Routing\ControllerDispatcher->dispatch(Object(Illuminate\Routing\Route), Object(App\Modules\Documents\Controllers\DocumentController), 'store')
+#5 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Routing\Route.php(211): Illuminate\Routing\Route->runController()
+#6 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Routing\Router.php(822): Illuminate\Routing\Route->run()
+#7 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(180): Illuminate\Routing\Router->Illuminate\Routing\{closure}(Object(Illuminate\Http\Request))
+#8 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Routing\Middleware\SubstituteBindings.php(50): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#9 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Routing\Middleware\SubstituteBindings->handle(Object(Illuminate\Http\Request), Object(Closure))
+#10 D:\erp-hajj-security\backend\app\Core\Tenancy\Middleware\EnsureTenantIsActive.php(38): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#11 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Core\Tenancy\Middleware\EnsureTenantIsActive->handle(Object(Illuminate\Http\Request), Object(Closure))
+#12 D:\erp-hajj-security\backend\app\Core\Tenancy\Middleware\ResolveTenantContext.php(35): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#13 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Core\Tenancy\Middleware\ResolveTenantContext->handle(Object(Illuminate\Http\Request), Object(Closure))
+#14 D:\erp-hajj-security\backend\app\Core\Auth\Middleware\EnsureUserIsActive.php(34): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#15 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Core\Auth\Middleware\EnsureUserIsActive->handle(Object(Illuminate\Http\Request), Object(Closure))
+#16 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Auth\Middleware\Authenticate.php(63): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#17 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Auth\Middleware\Authenticate->handle(Object(Illuminate\Http\Request), Object(Closure), 'sanctum')
+#18 D:\erp-hajj-security\backend\vendor\laravel\sanctum\src\Http\Middleware\EnsureFrontendRequestsAreStateful.php(26): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#19 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(180): Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful->Laravel\Sanctum\Http\Middleware\{closure}(Object(Illuminate\Http\Request))
+#20 D:\erp-hajj-security\backend\vendor\laravel\sanctum\src\Http\Middleware\AuthenticateSession.php(60): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#21 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Laravel\Sanctum\Http\Middleware\AuthenticateSession->handle(Object(Illuminate\Http\Request), Object(Closure))
+#22 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(202): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#23 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): class@anonymous->handle(Object(Illuminate\Http\Request), Object(Closure))
+#24 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php(120): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#25 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php(63): Illuminate\Session\Middleware\StartSession->handleStatefulRequest(Object(Illuminate\Http\Request), Object(Illuminate\Session\Store), Object(Closure))
+#26 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Session\Middleware\StartSession->handle(Object(Illuminate\Http\Request), Object(Closure))
+#27 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse.php(36): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#28 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse->handle(Object(Illuminate\Http\Request), Object(Closure))
+#29 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Cookie\Middleware\EncryptCookies.php(74): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#30 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Cookie\Middleware\EncryptCookies->handle(Object(Illuminate\Http\Request), Object(Closure))
+#31 D:\erp-hajj-security\backend\vendor\laravel\sanctum\src\Http\Middleware\EnsureFrontendRequestsAreStateful.php(61): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#32 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(201): Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful->Laravel\Sanctum\Http\Middleware\{closure}(Object(Illuminate\Http\Request), Object(Closure))
+#33 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(137): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#34 D:\erp-hajj-security\backend\vendor\laravel\sanctum\src\Http\Middleware\EnsureFrontendRequestsAreStateful.php(25): Illuminate\Pipeline\Pipeline->then(Object(Closure))
+#35 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful->handle(Object(Illuminate\Http\Request), Object(Closure))
+#36 D:\erp-hajj-security\backend\app\Core\Shared\Middleware\AssignCorrelationId.php(33): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#37 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Core\Shared\Middleware\AssignCorrelationId->handle(Object(Illuminate\Http\Request), Object(Closure))
+#38 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(137): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#39 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Routing\Router.php(821): Illuminate\Pipeline\Pipeline->then(Object(Closure))
+#40 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Routing\Router.php(800): Illuminate\Routing\Router->runRouteWithinStack(Object(Illuminate\Routing\Route), Object(Illuminate\Http\Request))
+#41 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Routing\Router.php(764): Illuminate\Routing\Router->runRoute(Object(Illuminate\Http\Request), Object(Illuminate\Routing\Route))
+#42 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Routing\Router.php(753): Illuminate\Routing\Router->dispatchToRoute(Object(Illuminate\Http\Request))
+#43 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(200): Illuminate\Routing\Router->dispatch(Object(Illuminate\Http\Request))
+#44 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(180): Illuminate\Foundation\Http\Kernel->Illuminate\Foundation\Http\{closure}(Object(Illuminate\Http\Request))
+#45 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(38): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#46 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull.php(31): Illuminate\Foundation\Http\Middleware\TransformsRequest->handle(Object(Illuminate\Http\Request), Object(Closure))
+#47 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull->handle(Object(Illuminate\Http\Request), Object(Closure))
+#48 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(38): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#49 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TrimStrings.php(51): Illuminate\Foundation\Http\Middleware\TransformsRequest->handle(Object(Illuminate\Http\Request), Object(Closure))
+#50 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\TrimStrings->handle(Object(Illuminate\Http\Request), Object(Closure))
+#51 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePostSize.php(27): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#52 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\ValidatePostSize->handle(Object(Illuminate\Http\Request), Object(Closure))
+#53 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance.php(109): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#54 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance->handle(Object(Illuminate\Http\Request), Object(Closure))
+#55 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Http\Middleware\HandleCors.php(74): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#56 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\HandleCors->handle(Object(Illuminate\Http\Request), Object(Closure))
+#57 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Http\Middleware\TrustProxies.php(60): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#58 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\TrustProxies->handle(Object(Illuminate\Http\Request), Object(Closure))
+#59 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks.php(22): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#60 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks->handle(Object(Illuminate\Http\Request), Object(Closure))
+#61 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePathEncoding.php(26): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#62 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\ValidatePathEncoding->handle(Object(Illuminate\Http\Request), Object(Closure))
+#63 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(137): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#64 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(175): Illuminate\Pipeline\Pipeline->then(Object(Closure))
+#65 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(144): Illuminate\Foundation\Http\Kernel->sendRequestThroughRouter(Object(Illuminate\Http\Request))
+#66 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(607): Illuminate\Foundation\Http\Kernel->handle(Object(Illuminate\Http\Request))
+#67 D:\erp-hajj-security\backend\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(397): Illuminate\Foundation\Testing\TestCase->call('POST', '/api/v1/documen...', Array, Array, Array, Array)
+#68 D:\erp-hajj-security\backend\tests\Feature\SuppliersAndProcurement\SupplierPhase2AEligibilityTest.php(861): Illuminate\Foundation\Testing\TestCase->post('/api/v1/documen...', Array)
+#69 D:\erp-hajj-security\backend\tests\Feature\SuppliersAndProcurement\SupplierPhase2AEligibilityTest.php(868): P\Tests\Feature\SuppliersAndProcurement\SupplierPhase2AEligibilityTest->{closure}(1)
+#70 D:\erp-hajj-security\backend\vendor\pestphp\pest\src\Factories\TestCaseMethodFactory.php(171): P\Tests\Feature\SuppliersAndProcurement\SupplierPhase2AEligibilityTest->{closure}()
+#71 [internal function]: P\Tests\Feature\SuppliersAndProcurement\SupplierPhase2AEligibilityTest->Pest\Factories\{closure}()
+#72 D:\erp-hajj-security\backend\vendor\pestphp\pest\src\Concerns\Testable.php(419): call_user_func_array(Object(Closure), Array)
+#73 D:\erp-hajj-security\backend\vendor\pestphp\pest\src\Support\ExceptionTrace.php(26): P\Tests\Feature\SuppliersAndProcurement\SupplierPhase2AEligibilityTest->Pest\Concerns\{closure}()
+#74 D:\erp-hajj-security\backend\vendor\pestphp\pest\src\Concerns\Testable.php(419): Pest\Support\ExceptionTrace::ensure(Object(Closure))
+#75 D:\erp-hajj-security\backend\vendor\pestphp\pest\src\Concerns\Testable.php(321): P\Tests\Feature\SuppliersAndProcurement\SupplierPhase2AEligibilityTest->__callClosure(Object(Closure), Array)
+#76 D:\erp-hajj-security\backend\vendor\pestphp\pest\src\Factories\TestCaseFactory.php(173) : eval()'d code(260): P\Tests\Feature\SuppliersAndProcurement\SupplierPhase2AEligibilityTest->__runTest(Object(Closure))
+#77 D:\erp-hajj-security\backend\vendor\phpunit\phpunit\src\Framework\TestCase.php(1667): P\Tests\Feature\SuppliersAndProcurement\SupplierPhase2AEligibilityTest->__pest_evaluable_IIA_T14_supplier_morph_alias_is_registered_and_linkable_through_the_Documents_API()
+#78 D:\erp-hajj-security\backend\vendor\phpunit\phpunit\src\Framework\TestCase.php(519): PHPUnit\Framework\TestCase->runTest()
+#79 D:\erp-hajj-security\backend\vendor\phpunit\phpunit\src\Framework\TestRunner\TestRunner.php(87): PHPUnit\Framework\TestCase->runBare()
+#80 D:\erp-hajj-security\backend\vendor\phpunit\phpunit\src\Framework\TestCase.php(365): PHPUnit\Framework\TestRunner->run(Object(P\Tests\Feature\SuppliersAndProcurement\SupplierPhase2AEligibilityTest))
+#81 D:\erp-hajj-security\backend\vendor\phpunit\phpunit\src\Framework\TestSuite.php(369): PHPUnit\Framework\TestCase->run()
+#82 D:\erp-hajj-security\backend\vendor\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+#83 D:\erp-hajj-security\backend\vendor\phpunit\phpunit\src\TextUI\Application.php(211): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+#84 D:\erp-hajj-security\backend\vendor\pestphp\pest\src\Kernel.php(103): PHPUnit\TextUI\Application->run(Array)
+#85 D:\erp-hajj-security\backend\vendor\pestphp\pest\bin\pest(184): Pest\Kernel->handle(Array, Array)
+#86 D:\erp-hajj-security\backend\vendor\pestphp\pest\bin\pest(192): {closure}()
+#87 D:\erp-hajj-security\backend\vendor\bin\pest(119): include('D:\\erp-hajj-sec...')
+#88 {main}
+
+----------------------------------------------------------------------------------
+
+نوع الملف غير مسموح أو غير متوافق.
+
+  at tests\Feature\SuppliersAndProcurement\SupplierPhase2AEligibilityTest.php:868
+    864▕             'linkable_type' => 'supplier',
+    865▕             'linkable_id' => $linkId,
+    866▕         ]);
+    867▕ 
+  ➜ 868▕     $upload($supplier->id)->assertCreated();
+    869▕     expect(withTenant($ctx['tenant'], fn () => Document::query()
+    870▕         ->where('linkable_type', 'supplier')->where('linkable_id', $supplier->id)->count()))->toBe(1);
+    871▕ 
+    872▕     // Another tenant's supplier cannot be linked.
+
+
+  Tests:    1 failed (6 assertions)
+  Duration: 441.02s
+
+IIA_T14_EXIT=1
+
+---
+exit_code: 1
+elapsed_ms: 443340
+ended_at: 2026-12-26T17:44:39.120Z
+---

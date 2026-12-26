@@ -1,0 +1,43 @@
+RERUN_START=2026-12-26T03:09:40.7191254+02:00
+APP_ENV=testing
+DB_HOST=127.0.0.1
+DB_PORT=33118
+DB_DATABASE=erp_hajj_testing
+DB_USERNAME=root
+VERSION=8.0.46
+CURRENT_DATABASE=erp_hajj_testing
+IDENTITY_OK
+===== START mysql-transport-concurrency-rerun =====
+
+   FAIL  Tests\Concurrency\TransportConcurrencyTest
+  ⨯ it lets exactly one of two concurrent adds take the last seat                                              327.76s  
+  ✓ it assigns one season vehicle to only one of two overlapping runs under concurrency                        285.06s  
+  ✓ it assigns one internal driver to only one of two overlapping runs under concurrency                       266.77s  
+  ✓ it assigns one external driver to only one of two overlapping runs under concurrency                       377.18s  
+  ✓ it lets two overlapping runs take the same supervisor concurrently without a deadlock surfacing            272.10s  
+  ✓ it keeps a single passenger row when the same participation is added twice concurrently                    270.73s  
+  ✓ it lets exactly one concurrent breakdown replacement win for the same open breakdown                       265.97s  
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Concurrency\TransportConcurrencyTest > it lets exactly one of two concurrent adds take the last sea…   
+  worker reached the barrier too late to contend
+Failed asserting that 5212 is less than 1500.
+
+  at tests\Concurrency\TransportConcurrencyTest.php:96
+     92▕             }
+     93▕         }
+     94▕         expect($jsonLine)->not->toBeNull($raw);
+     95▕         $outcome = json_decode((string) $jsonLine, true, 512, JSON_THROW_ON_ERROR);
+  ➜  96▕         expect($outcome['late_ms'])->toBeLessThan(TR_RACE_HOLD_MS, 'worker reached the barrier too late to contend');
+     97▕ 
+     98▕         return $outcome;
+     99▕     }, $processes);
+    100▕
+
+  1   tests\Concurrency\TransportConcurrencyTest.php:96
+  2   tests\Concurrency\TransportConcurrencyTest.php:81
+
+
+  Tests:    1 failed, 6 passed (173 assertions)
+  Duration: 2072.32s
+
+===== END mysql-transport-concurrency-rerun EXIT=1 ELAPSED=2077s =====
