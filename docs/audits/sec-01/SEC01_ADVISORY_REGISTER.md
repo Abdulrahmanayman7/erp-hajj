@@ -1,6 +1,6 @@
 # SEC-01 Advisory Register
 
-> Status: Local remediation evidence. SEC-01 is not merged or closed.
+> Status: Remediation evidence. SEC-01 is merged; see [SEC01_COMPLETION_STATUS.md](SEC01_COMPLETION_STATUS.md).
 > Baseline: `b59681019fc87a86bd41a465a54301e5615e7814`
 > Counting rule: Composer counts unique package advisories. npm counts unique GHSA identifiers, not npm meta-vulnerability package rows.
 

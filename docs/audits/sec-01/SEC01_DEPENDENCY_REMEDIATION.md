@@ -1,6 +1,6 @@
 # SEC-01 Dependency Remediation
 
-> Status: Local changes on `fix/security-dependency-remediation`. Not pushed, not merged.
+> Status: Changes from `fix/security-dependency-remediation` merged via PR #85.
 
 ## Method
 

@@ -30,6 +30,7 @@
 - [x] DoR re-validated
 - [x] Tasks 1–11 completed per local DoD
 - [x] Push / PR authorized (`#84`)
-- [ ] S01 MySQL 8 + concurrency remote CI green (hardening run pending)
+- [x] S01 MySQL 8 + concurrency remote CI green (`52030101468`, post-merge `52182241203`)
+- [x] Other-developer approval and merge to `develop` (`30ddafca3f2d18bf6badc3437315845f86abfde2`)
 - [x] Existing Laravel / frontend / MySQL regression coverage preserved
 - [x] No scope expansion

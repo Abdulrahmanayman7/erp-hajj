@@ -1,6 +1,6 @@
 # P3-S01 — CI Verification Procedure
 
-> Remote CI for the hardening commit is **pending** until the new GitHub Actions run on PR `#84` completes. Do not treat local success as remote proof.
+> Remote S01 MySQL CI is **verified**. Synchronized PR run `52030101468` and post-merge develop run `52182241203` both passed.
 
 ## Previous coverage gap
 
@@ -57,6 +57,9 @@ Existing tenants need this synchronization so newly catalogued `phase3.features.
 ## Status
 
 - Local implementation verification: previously recorded
-- CI hardening commit: this change set
-- New remote CI run: **PENDING**
-- Merge / Owner acceptance / sprint close / production deploy: **NO**
+- CI hardening commit: `8e57884453ec77e0b84b6ce4fee6546f41330179`
+- Hardening PR CI `51644639712`: **PASS**
+- Synchronized PR CI `52030101468` on `709fca94529958a4467c6fe2602996e233982e68`: **PASS** — S01 MySQL 8.0.46, 33 passed, 109 assertions, concurrency PASS
+- Post-merge develop CI `52182241203` on `30ddafca3f2d18bf6badc3437315845f86abfde2`: **PASS** — S01 MySQL 8.0.46, 33 passed, 109 assertions, concurrency PASS
+- Merge / Owner acceptance: **YES** — see [P3-S01_OWNER_CLOSURE.md](P3-S01_OWNER_CLOSURE.md)
+- Production deploy: **NO**
