@@ -1,6 +1,6 @@
 # SEC-01 Compatibility Assessment
 
-> Status: Local assessment for the develop-based security branch. Combined S01 regression was not executed.
+> Status: Assessment for the develop-based security branch. Combined S01 regression later passed; see the S01 compatibility boundary below.
 
 ## Framework and runtime
 
@@ -44,9 +44,9 @@ happy-dom 21.0.4 is the only authorized major upgrade, recorded as SEC-01-OD-001
 
 ## S01 compatibility boundary
 
-PR #84 / `p3/s01-shared-technical-foundation` remains separate. S01 was not merged or cherry-picked into the security branch.
+During SEC-01 remediation, PR #84 / `p3/s01-shared-technical-foundation` remained separate. S01 was not merged or cherry-picked into the security branch.
 
-Read-only assessment against S01 approved shared foundation:
+Pre-integration read-only assessment against S01 approved shared foundation:
 
 | S01 concern | Assessment |
 |---|---|
@@ -62,7 +62,9 @@ Read-only assessment against S01 approved shared foundation:
 
 Actual combined S01 verification must occur only after security changes are integrated into `develop` and S01 is separately authorized to synchronize with the new baseline.
 
-S01_COMBINED_REGRESSION_EXECUTED = NO
+S01_COMBINED_REGRESSION_EXECUTED = YES
+
+The assessment above was recorded before integration. After SEC-01 merged, S01 was synchronized with `develop` and the combined suites passed on PR run `52030101468` and post-merge run `52182241203`.
 
 ## Source compatibility corrections
 

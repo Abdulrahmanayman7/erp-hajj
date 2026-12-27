@@ -1,6 +1,6 @@
 # SEC-01 Security Baseline
 
-> Status: Local evidence only. SEC-01 is not merged, closed, or deployed.  
+> Status: Baseline evidence. SEC-01 is merged and not deployed; see [SEC01_COMPLETION_STATUS.md](SEC01_COMPLETION_STATUS.md).  
 > Independent security branch. Not a Phase 3 product sprint.
 
 ## Owner authorization

@@ -12,7 +12,7 @@ Statuses: `IMPLEMENTED_AND_VERIFIED` · `IMPLEMENTED_PENDING_VERIFICATION` · `P
 | P3-REQ-G006 | T002,T008–T010 | Season override isolation on flags | Season override tests | Season A enable does not enable B | — | IMPLEMENTED_AND_VERIFIED |
 | P3-REQ-G007 | T002,T004 | Flags/stubs; no live gov/SMS/Push | Notify stub + flag fail-closed | No unauthorized integrations activated | Live adapters later | IMPLEMENTED_AND_VERIFIED |
 | P3-REQ-G008 | T011 | Docs/roadmap actual status only | Doc review | Phase 2 carryover remains separate | — | IMPLEMENTED_AND_VERIFIED |
-| P3-REQ-G009 | T009–T011 | Security/acceptance evidence pack | S01 security scenarios | Local gates recorded | Remote CI pending | IMPLEMENTED_AND_VERIFIED |
+| P3-REQ-G009 | T009–T011 | Security/acceptance evidence pack | S01 security scenarios | Local and remote CI gates recorded | Independent human security review remains carryover | IMPLEMENTED_AND_VERIFIED |
 | P3-REQ-G010 | T003–T005 | Monolith shared contracts only | Architecture inspection | No microservices | — | IMPLEMENTED_AND_VERIFIED |
 | P3-REQ-G011 | T011 | No new UI; existing RTL/i18n preserved | Frontend Vitest/tsc | Frontend NA for new pages | — | IMPLEMENTED_AND_VERIFIED |
 | P3-REQ-G012 | T003,T005,T006 | Correlation + audit on flag changes; event envelope | Audit + event unit/feature | Secrets excluded from audit/events | — | IMPLEMENTED_AND_VERIFIED |

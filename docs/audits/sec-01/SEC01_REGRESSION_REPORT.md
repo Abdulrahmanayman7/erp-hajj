@@ -1,6 +1,6 @@
 # SEC-01 Regression Report
 
-> Status: Local evidence. SEC-01 is not merged or closed.
+> Status: Local evidence. SEC-01 is merged; see [SEC01_COMPLETION_STATUS.md](SEC01_COMPLETION_STATUS.md).
 > Baseline: `b59681019fc87a86bd41a465a54301e5615e7814`
 > Security worktree: `D:\erp-hajj-security`
 > Branch: `fix/security-dependency-remediation`
@@ -123,10 +123,10 @@ Accommodation Feature tests were executed as extra local coverage and are not a 
 
 ## S01 combined regression
 
-S01_COMBINED_REGRESSION_EXECUTED = NO
+S01_COMBINED_REGRESSION_EXECUTED = YES
+
+Combined regression passed on synchronized PR #84 run `52030101468` and post-merge develop run `52182241203`.
 
 ## Remaining verification limits
 
-- Independent other-developer review remains required before merge.
 - Permanent security CI gates were not activated.
-- Combined S01 regression remains pending and is not claimed.

@@ -1,4 +1,4 @@
-# P3-S01 — Verification Design (Executed locally; remote S01 MySQL CI pending)
+# P3-S01 — Verification Design (Executed locally and in remote CI)
 
 | ID | Scenario | Maps to | Suite | Result |
 |---|---|---|---|---|
@@ -24,4 +24,4 @@ cd frontend && npm test
 cd frontend && npm run type-check
 ```
 
-Remote CI procedure: [CI_VERIFICATION.md](CI_VERIFICATION.md). The dedicated job `Backend (MySQL 8 — Phase 3 S01)` must execute the S01 MySQL command, including concurrency. New remote run status remains pending until logs confirm the suite actually ran.
+Remote CI procedure: [CI_VERIFICATION.md](CI_VERIFICATION.md). The dedicated job `Backend (MySQL 8 — Phase 3 S01)` must execute the S01 MySQL command, including concurrency. Runs `52030101468` and `52182241203` confirmed 33 passed, including concurrency.

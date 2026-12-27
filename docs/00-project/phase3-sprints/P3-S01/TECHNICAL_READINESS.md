@@ -26,4 +26,5 @@
 | Explicit Owner implementation authorization | **YES** |
 | Implementation branch created | **YES** (`p3/s01-shared-technical-foundation`) |
 | Local implementation + verification | **YES** |
-| Push / PR / merge / Owner acceptance | **NO** |
+| Push / PR / merge / Owner acceptance | **YES** (PR #84 @ `30ddafca3f2d18bf6badc3437315845f86abfde2`) |
+| Release / production deployment | **NO** |

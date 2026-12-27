@@ -26,7 +26,8 @@ Establish shared Phase 3 infrastructure (events, idempotency, feature flags, not
 | [BACKLOG.md](BACKLOG.md) | Task list |
 | [DEPENDENCIES.md](DEPENDENCIES.md) | Deps |
 | [ACCEPTANCE.md](ACCEPTANCE.md) | ACs |
-| [IMPLEMENTATION_COMPLETION_REPORT.md](IMPLEMENTATION_COMPLETION_REPORT.md) | Local completion report |
+| [IMPLEMENTATION_COMPLETION_REPORT.md](IMPLEMENTATION_COMPLETION_REPORT.md) | Completion report |
+| [P3-S01_OWNER_CLOSURE.md](P3-S01_OWNER_CLOSURE.md) | Owner closure record |
 | [REQUIREMENT_TRACEABILITY.md](REQUIREMENT_TRACEABILITY.md) | REQ coverage |
 | [ACCEPTANCE_EVIDENCE.md](ACCEPTANCE_EVIDENCE.md) | AC evidence |
 | [SECURITY_VERIFICATION_REPORT.md](SECURITY_VERIFICATION_REPORT.md) | Security scenarios |
@@ -40,4 +41,4 @@ No module business tables beyond shared support · No pilgrim OTP · No paid SMS
 
 ## Readiness
 
-**Technical:** READY · **Implementation authorized:** YES · **Locally implemented + verified:** YES · **Pushed / PR:** YES (`#84`) · **S01 MySQL remote CI:** PENDING hardening run · **Merged / Owner accepted / Released / Deployed:** NO
+**Technical:** READY · **Implementation authorized:** YES · **Locally implemented + verified:** YES · **Pushed / PR:** YES (`#84`) · **S01 MySQL remote CI:** PASS · **Merged / Owner accepted:** YES (`30ddafca3f2d18bf6badc3437315845f86abfde2`) · **Released / Deployed:** NO
