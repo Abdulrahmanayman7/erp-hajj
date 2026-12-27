@@ -60,6 +60,9 @@ enum NotificationType: string
     /** S08 season reminder rules (D15): tenant-configured, fired by the daily scanner only. */
     case SeasonReminderDue = 'SEASON_REMINDER_DUE';
 
+    /** P3-S01 shared NotificationPort in-app channel. */
+    case Phase3Generic = 'PHASE3_GENERIC';
+
     /** S10-A4 executive operational alerts. */
     case ExecutiveAlertRiskHigh = 'EXECUTIVE_ALERT_RISK_HIGH';
     case ExecutiveAlertProcurementOverdue = 'EXECUTIVE_ALERT_PROCUREMENT_OVERDUE';

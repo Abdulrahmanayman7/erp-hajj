@@ -11,6 +11,9 @@ use App\Core\Authorization\EffectivePlatformPermissions;
 use App\Core\Authorization\Events\AuthorizationSecurityEvent;
 use App\Core\Authorization\Listeners\LogAuthorizationSecurityEvent;
 use App\Core\Shared\CorrelationId;
+use App\Core\Shared\Idempotency\IdempotencyStore;
+use App\Core\Shared\Idempotency\IdempotencyStoreInterface;
+use App\Core\Shared\Policies\Phase3FeaturePolicy;
 use App\Core\Tenancy\Models\Tenant;
 use App\Models\User;
 use App\Modules\Assets\Models\Asset;
@@ -59,8 +62,10 @@ use App\Modules\Inventory\Policies\InventoryStockPolicy;
 use App\Modules\Inventory\Policies\WarehousePolicy;
 use App\Modules\Meetings\Models\Meeting;
 use App\Modules\Meetings\Policies\MeetingPolicy;
+use App\Modules\Notifications\Contracts\NotificationPort;
 use App\Modules\Notifications\Models\Notification;
 use App\Modules\Notifications\Policies\NotificationPolicy;
+use App\Modules\Notifications\Support\LaravelNotificationPort;
 use App\Modules\OperationalKpis\Policies\OperationalKpiPolicy;
 use App\Modules\OrganizationStructure\Models\OrganizationUnit;
 use App\Modules\OrganizationStructure\Policies\OrganizationUnitPolicy;
@@ -116,6 +121,8 @@ class AppServiceProvider extends ServiceProvider
         $this->app->scoped(CorrelationId::class);
         $this->app->scoped(EffectivePermissions::class);
         $this->app->scoped(EffectivePlatformPermissions::class);
+        $this->app->singleton(IdempotencyStoreInterface::class, IdempotencyStore::class);
+        $this->app->singleton(NotificationPort::class, LaravelNotificationPort::class);
 
         // G0: default NullGpsProvider. G4 Live vendor binding remains BLOCKED —
         // unknown GPS_PROVIDER keys fail closed (do not silently degrade to null).
@@ -229,6 +236,8 @@ class AppServiceProvider extends ServiceProvider
         Gate::define('viewExecutiveReports', [ExecutiveReportPolicy::class, 'view']);
         Gate::define('viewTenantSettings', [TenantSettingsPolicy::class, 'view']);
         Gate::define('updateTenantSettings', [TenantSettingsPolicy::class, 'update']);
+        Gate::define('viewPhase3Features', [Phase3FeaturePolicy::class, 'view']);
+        Gate::define('managePhase3Features', [Phase3FeaturePolicy::class, 'manage']);
 
         Relation::enforceMorphMap([
             'contract' => Contract::class,

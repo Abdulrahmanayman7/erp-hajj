@@ -46,6 +46,7 @@ final class PermissionCatalog
         'executive_reports' => 'التقارير التنفيذية',
         'gps' => 'الخريطة الحية',
         'tenant_settings' => 'إعدادات المنشأة',
+        'phase3_features' => 'تفعيل المرحلة الثالثة',
         'platform_tenants' => 'إدارة المنشآت (المنصة)',
     ];
 
@@ -323,6 +324,8 @@ final class PermissionCatalog
             ['name' => 'gps.devices.manage', 'display_name' => 'إدارة أجهزة GPS', 'module' => 'gps', 'description' => 'ربط وفك وربط أجهزة GPS بالمركبات'],
             ['name' => 'tenant_settings.view', 'display_name' => 'عرض إعدادات المنشأة', 'module' => 'tenant_settings', 'description' => 'عرض إعدادات المنشأة'],
             ['name' => 'tenant_settings.update', 'display_name' => 'تحديث إعدادات المنشأة', 'module' => 'tenant_settings', 'description' => 'تحديث إعدادات المنشأة'],
+            ['name' => 'phase3.features.view', 'display_name' => 'عرض أعلام تفعيل المرحلة الثالثة', 'module' => 'phase3_features', 'description' => 'عرض أعلام تفعيل وحدات المرحلة الثالثة'],
+            ['name' => 'phase3.features.manage', 'display_name' => 'إدارة أعلام تفعيل المرحلة الثالثة', 'module' => 'phase3_features', 'description' => 'تمكين أو تعطيل أعلام المرحلة الثالثة دون تجاوز الصلاحيات'],
         ];
     }
 

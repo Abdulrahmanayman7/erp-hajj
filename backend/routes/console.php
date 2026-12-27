@@ -28,3 +28,6 @@ Schedule::command('gps:sync-providers')->everyMinute();
 // S06 E-Q05 — persist delay_state projection daily (authoritative calc on write + this job).
 // External cron / scheduler runner remains an ops prerequisite; this only registers the app schedule.
 Schedule::command('tasks:recompute-delay')->daily();
+
+// P3-S01: expire shared idempotency keys (72h TTL).
+Schedule::command('phase3:purge-idempotency')->hourly();

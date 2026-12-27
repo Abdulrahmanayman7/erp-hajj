@@ -841,6 +841,8 @@ final class AuthorizationSecurityEvent
 
     public const TENANT_SETTINGS_UPDATED = 'TENANT_SETTINGS_UPDATED';
 
+    public const PHASE3_FEATURE_FLAG_UPDATED = 'PHASE3_FEATURE_FLAG_UPDATED';
+
     public const TENANT_EMAIL_TEST_SENT = 'TENANT_EMAIL_TEST_SENT';
 
     public const TENANT_CREATED = 'TENANT_CREATED';

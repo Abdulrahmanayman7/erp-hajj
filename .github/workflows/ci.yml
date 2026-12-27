@@ -334,6 +334,130 @@ jobs:
       - name: S10 deferred alerts U01/U02/U03 tests (MySQL 8)
         run: php vendor/bin/pest -c phpunit.mysql.xml tests/Feature/ExecutiveAlerts
 
+  # Dedicated isolation: S01 MySQL verification requires port 33117, empty CI
+  # password, phpunit.phase3.mysql.xml, and the Phase 3 disposable identity gate.
+  # The existing backend-mysql job stays on 3306 / phpunit.mysql.xml and keeps
+  # Transport, Accommodation, S04+ coverage unchanged.
+  backend-mysql-p3-s01:
+    name: Backend (MySQL 8 — Phase 3 S01)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      DB_CONNECTION: mysql
+      DB_HOST: 127.0.0.1
+      DB_PORT: 33117
+      DB_DATABASE: erp_hajj_testing
+      DB_USERNAME: root
+      DB_PASSWORD: ""
+      CACHE_STORE: array
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, xml, ctype, json, curl, pdo_mysql
+          coverage: none
+
+      - name: Get Composer cache directory
+        id: composer-cache
+        run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Composer packages
+        uses: actions/cache@v4
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: composer-${{ runner.os }}-${{ hashFiles('backend/composer.lock') }}
+          restore-keys: composer-${{ runner.os }}-
+
+      - name: Install dependencies
+        run: composer install --prefer-dist --no-progress --no-interaction
+
+      - name: Prepare environment
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+
+      - name: Assert S01 MySQL suite paths exist
+        run: |
+          test -d tests/Unit/Phase3
+          test -d tests/Feature/Phase3
+          test -f tests/Concurrency/Phase3IdempotencyConcurrencyTest.php
+          test -f tests/Concurrency/phase3_idempotency_worker.php
+          test -f phpunit.phase3.mysql.xml
+          test -f tests/Performance/bootstrap.php
+
+      - name: Start disposable MySQL 8 on port 33117
+        run: |
+          DATADIR_HOST="${GITHUB_WORKSPACE}/backend/storage/framework/testing/phase3-mysql-ci"
+          mkdir -p "${DATADIR_HOST}"
+          sudo chown -R 999:999 "${DATADIR_HOST}" || chmod -R 777 "${DATADIR_HOST}"
+          docker rm -f erp-hajj-p3-s01-mysql8 >/dev/null 2>&1 || true
+          docker run -d --name erp-hajj-p3-s01-mysql8 \
+            -e MYSQL_ALLOW_EMPTY_PASSWORD=yes \
+            -e MYSQL_DATABASE=erp_hajj_testing \
+            -p 33117:33117 \
+            -v "${DATADIR_HOST}:/storage/framework/testing/phase3-mysql-ci" \
+            mysql:8.0 \
+            --port=33117 \
+            --datadir=/storage/framework/testing/phase3-mysql-ci \
+            --character-set-server=utf8mb4 \
+            --collation-server=utf8mb4_unicode_ci
+
+      - name: Wait for disposable MySQL 8 readiness
+        run: |
+          for i in $(seq 1 40); do
+            if docker exec erp-hajj-p3-s01-mysql8 mysqladmin ping -h 127.0.0.1 -P 33117 --silent; then
+              echo "MySQL ready after ${i} attempts"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "MySQL 8 did not become ready on port 33117"
+          docker logs erp-hajj-p3-s01-mysql8 || true
+          exit 1
+
+      - name: Assert disposable MySQL 8 identity
+        run: |
+          test "${DB_DATABASE}" = "erp_hajj_testing"
+          test "${DB_PORT}" = "33117"
+          php -r '
+            $pdo = new PDO("mysql:host=127.0.0.1;port=33117;dbname=erp_hajj_testing", "root", "");
+            $row = $pdo->query("select database() as db, @@port as port, @@datadir as datadir, version() as version")->fetch(PDO::FETCH_ASSOC);
+            echo "DB={$row["db"]}\nPORT={$row["port"]}\nDATADIR={$row["datadir"]}\nVERSION={$row["version"]}\n";
+            if ($row["db"] !== "erp_hajj_testing" || (int) $row["port"] !== 33117) {
+              fwrite(STDERR, "Expected erp_hajj_testing on port 33117\n");
+              exit(1);
+            }
+            if (stripos((string) $row["version"], "mariadb") !== false || !preg_match("/^8\\./", (string) $row["version"])) {
+              fwrite(STDERR, "Expected MySQL 8.x disposable service, got [{$row["version"]}]\n");
+              exit(1);
+            }
+          '
+
+      - name: Prepare S01 MySQL schema
+        run: php artisan migrate:fresh --force
+
+      - name: S01 MySQL 8 suite including concurrency
+        run: |
+          echo "::group::P3-S01 MySQL 8 + concurrency"
+          START=$SECONDS
+          php vendor/bin/pest -c phpunit.phase3.mysql.xml tests/Unit/Phase3 tests/Feature/Phase3 tests/Concurrency/Phase3IdempotencyConcurrencyTest.php
+          echo "elapsed=$((SECONDS-START))s"
+          echo "::endgroup::"
+
+      - name: Cleanup S01 MySQL container and workers
+        if: always()
+        run: |
+          pkill -f 'tests/Concurrency/phase3_idempotency_worker.php' 2>/dev/null || true
+          docker rm -f erp-hajj-p3-s01-mysql8 >/dev/null 2>&1 || true
+          echo "S01 MySQL cleanup attempted"
+
   frontend:
     name: Frontend (Vue)
     runs-on: ubuntu-latest

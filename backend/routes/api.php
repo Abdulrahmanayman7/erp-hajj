@@ -4,6 +4,7 @@ use App\Core\Auth\Controllers\AuthController;
 use App\Core\Auth\Middleware\EnsureUserIsActive;
 use App\Core\BrowserUat\BrowserUatAttestationController;
 use App\Core\Health\HealthController;
+use App\Core\Shared\Http\Controllers\Phase3FeatureController;
 use App\Modules\Accommodation\Controllers\AccommodationAllocationController;
 use App\Modules\Accommodation\Controllers\AccommodationAssignmentController;
 use App\Modules\Accommodation\Controllers\AccommodationMasterDataController;
@@ -171,6 +172,12 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
         Route::get('/tenant-settings', [TenantSettingsController::class, 'show'])->name('tenant-settings.show');
         Route::patch('/tenant-settings', [TenantSettingsController::class, 'update'])->name('tenant-settings.update');
         Route::post('/tenant-settings/test-email', [TenantSettingsController::class, 'testEmail'])->name('tenant-settings.test-email');
+
+        Route::get('/phase3/features', [Phase3FeatureController::class, 'index'])->name('phase3.features.index');
+        Route::put('/phase3/features/{flag_key}', [Phase3FeatureController::class, 'update'])
+            ->where('flag_key', 'p3\.[A-Za-z0-9_.]+')
+            ->middleware('idempotency.optional')
+            ->name('phase3.features.update');
 
         // GPS Integration Hub — provider admin + device mapping (G4 Live outbound still gated).
         Route::get('/gps/providers', [GpsProviderController::class, 'index'])->name('gps.providers.index');
