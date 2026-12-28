@@ -1,9 +1,11 @@
-import { apiGet, apiPatch, apiPost } from '@/shared/api/http'
+import { apiDownloadBlob, apiGet, apiPatch, apiPost, apiPostFormData } from '@/shared/api/http'
+import { triggerBrowserDownload } from '@/modules/documents/api/documentsApi'
 
 import type {
   CreatePilgrimPayload,
   ListPilgrimsParams,
   Pilgrim,
+  PilgrimImportResult,
   PilgrimsListMeta,
   UpdatePilgrimPayload,
 } from '../types/pilgrims'
@@ -44,5 +46,24 @@ export async function updatePilgrim(
   payload: UpdatePilgrimPayload,
 ): Promise<Pilgrim> {
   const response = await apiPatch<Pilgrim>(`/api/v1/pilgrims/${id}`, payload)
+  return response.data
+}
+
+export async function downloadPilgrimImportTemplate(): Promise<void> {
+  const result = await apiDownloadBlob('/api/v1/pilgrims/import/template.xlsx')
+  triggerBrowserDownload(
+    result.blob,
+    result.filename || 'توزيع-الحجاج-على-المشرفين-قالب.xlsx',
+  )
+}
+
+export async function importPilgrimsFromSupervisorSheet(
+  seasonId: number,
+  file: File,
+): Promise<PilgrimImportResult> {
+  const formData = new FormData()
+  formData.append('season_id', String(seasonId))
+  formData.append('file', file)
+  const response = await apiPostFormData<PilgrimImportResult>('/api/v1/pilgrims/import', formData)
   return response.data
 }

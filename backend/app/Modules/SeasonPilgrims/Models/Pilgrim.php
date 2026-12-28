@@ -21,6 +21,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property string $full_name
  * @property PilgrimGender|null $gender
  * @property string|null $nationality
+ * @property string|null $city
+ * @property \Illuminate\Support\Carbon|null $date_of_birth
  */
 class Pilgrim extends Model implements TenantOwned
 {
@@ -33,6 +35,8 @@ class Pilgrim extends Model implements TenantOwned
         'full_name',
         'gender',
         'nationality',
+        'city',
+        'date_of_birth',
         'phone',
         'notes',
         'created_by',
@@ -45,6 +49,7 @@ class Pilgrim extends Model implements TenantOwned
     {
         return [
             'gender' => PilgrimGender::class,
+            'date_of_birth' => 'date',
         ];
     }
 

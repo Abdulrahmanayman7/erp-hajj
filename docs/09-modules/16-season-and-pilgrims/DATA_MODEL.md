@@ -12,7 +12,7 @@ All tables are **tenant-owned** (`tenant_id` NOT NULL, server-set, immutable, `O
 | Table | Purpose |
 |---|---|
 | `seasons` | Hajj season under a tenant; Draft / Active / Closed |
-| `pilgrims` | Stable identity (`full_name`, `gender`, `nationality`, `phone`, `notes`) |
+| `pilgrims` | Stable identity (`full_name`, `gender`, `nationality`, `city`, `date_of_birth`, `phone`, `notes`) |
 | `pilgrim_identity_documents` | Identity documents of a Pilgrim (`document_type`, `issuing_country`, `document_number`, `normalized_number`) |
 | `season_programs` | Season-specific programs (packages); `is_active` |
 | `season_pilgrim_groups` | Season-specific operational pilgrim groups |
@@ -83,4 +83,4 @@ Migrations are additive and reversible (`down()` drops each table in reverse ord
 
 ## Identity document types
 
-`passport`, `national_id`, `residence_permit` are the **currently supported** values (enum `IdentityDocumentType`). New types require a documented business decision; no generic or key/value type exists. Date of birth and document expiry are out of the schema.
+`passport`, `national_id`, `residence_permit` are the **currently supported** values (enum `IdentityDocumentType`). New types require a documented business decision; no generic or key/value type exists. Document expiry remains out of the schema. **`date_of_birth` and `city` were added** under [CHANGE_REQUEST_PILGRIM_SUPERVISOR_SHEET_IMPORT.md](../../00-project/CHANGE_REQUEST_PILGRIM_SUPERVISOR_SHEET_IMPORT.md) (2026-11-30).

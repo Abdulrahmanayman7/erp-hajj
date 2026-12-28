@@ -10,7 +10,7 @@ Binding: [PERMISSION_MODEL.md](../../06-security/PERMISSION_MODEL.md). Names are
 | Namespace | Permissions |
 |---|---|
 | `seasons` | `view`, `create`, `update`, `delete`, `activate`, `close`, `reopen` |
-| `pilgrims` | `view`, `create`, `update`, `delete`, `manage_identity_documents` |
+| `pilgrims` | `view`, `create`, `update`, `delete`, `manage_identity_documents`, `import` |
 | `season_pilgrims` | `view`, `register`, `activate`, `complete`, `cancel`, `delete`, `refresh_snapshot`, `correct_snapshot`, `change_program` |
 | `season_programs` | `view`, `manage`, `delete` |
 | `season_family_groups` | `view`, `manage`, `assign_members` |
